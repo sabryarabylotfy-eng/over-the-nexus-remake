@@ -668,3 +668,16 @@ body.title-on #title-screen { visibility: visible !important; }
 @keyframes so-bob { 0%,100% { transform: translateY(0); opacity: 0.6; } 50% { transform: translateY(3px); opacity: 1; } }
 .story-overlay .so-hint { position: absolute; right: 14px; top: 12px; font: 10px/1 'DejaVu Sans', system-ui, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(200, 225, 255, 0.5); }
 #prompt-text.bad { color: #ffb4b4; }
+
+/* Result screen: same panel language as the rest of the board - one cyan edge,
+   the same dim text, the same button shapes. Only the heading colour differs,
+   and it uses the existing accent and the existing warning red. */
+.banner .result { min-width: 340px; }
+.banner .result h1 { color: var(--accent, #3ee7ff); }
+.banner .result.loss h1 { color: #ff8b8b; }
+.banner .result.draw h1 { color: #d8e6f5; }
+.banner .result .r-line { margin-top: 2px; color: #a8c8e4; font-size: 13px; letter-spacing: 1px; }
+.banner .result .r-line b { color: #eaf4ff; font-weight: 700; }
+.banner .result .r-reason { margin-top: 6px; color: var(--dim, #7f9ab5); font-size: 11px; letter-spacing: 0.5px; }
+.banner .result .r-btns { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+.banner .result .r-btns .btn { min-width: 132px; }

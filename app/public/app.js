@@ -234,6 +234,7 @@ function buildView(raw) {
     pendingPlayer: st.pending ? st.pending.player : null,
     ended: !!st.ended,
     winner: st.winner ?? null,
+    reason: st.reason ?? '',
     log: raw.log ?? [],
     version: raw.version ?? 0,
   };
@@ -712,12 +713,52 @@ function render() {
     }
   }
 
+  renderResult();
+}
+
+
+
+/* ── the end of a duel ────────────────────────────────────────
+   The engine's state carries `ended`, `winner` and `reason`. winner 0 is the
+   player, 1 is the opponent, and anything else - including the field being
+   absent - is a draw, which is how a deck-out or a simultaneous burn ends.
+   The screen says which of the three it was, the life points it ended on, the
+   turn, and the engine's own reason when it sent one. */
+let resultKey = '';
+function renderResult() {
   const banner = document.getElementById('banner');
-  if (view.ended) {
-    banner.hidden = false;
-    banner.innerHTML = `<div class="inner"><h1>${view.winner === 0 ? 'YOU WIN' : view.winner === 1 ? 'JACK WINS' : 'DRAW'}</h1>
-      <p>Duel over · turn ${view.turn} · press R to duel again</p></div>`;
-  } else banner.hidden = true;
+  if (!banner) return;
+  if (!view || !view.ended) { banner.hidden = true; resultKey = ''; return; }
+  const w = view.winner;
+  const outcome = w === 0 ? 'win' : w === 1 ? 'loss' : 'draw';
+  const reason = (view.reason || '').trim();
+  const key = `${outcome}|${view.turn}|${view.you?.lp}|${view.opp?.lp}|${reason}`;
+  banner.hidden = false;
+  if (key === resultKey) return;
+  resultKey = key;
+  const title = outcome === 'win' ? 'YOU WIN' : outcome === 'loss' ? 'YOU LOSE' : 'DRAW';
+  const youLp = view.you ? view.you.lp : 0;
+  const oppLp = view.opp ? view.opp.lp : 0;
+  banner.innerHTML = `<div class="inner result ${outcome}">
+      <h1>${title}</h1>
+      <p class="r-line">Life Points <b>${youLp}</b> — <b>${oppLp}</b>${view.turn ? ` · turn ${view.turn}` : ''}</p>
+      ${reason ? `<p class="r-reason">${escapeHtml(reason)}</p>` : ''}
+      <div class="r-btns">
+        <button type="button" class="btn" data-result="rematch">REMATCH</button>
+        <button type="button" class="btn ghost" data-result="title">BACK TO TITLE</button>
+      </div>
+    </div>`;
+  banner.querySelector('[data-result="rematch"]').addEventListener('click', (e) => {
+    e.stopPropagation();
+    banner.hidden = true; resultKey = '';
+    restart();
+  });
+  banner.querySelector('[data-result="title"]').addEventListener('click', (e) => {
+    e.stopPropagation();
+    banner.hidden = true; resultKey = '';
+    const ts = document.getElementById('title-screen');
+    if (ts) { ts.hidden = false; document.body.classList.add('title-on'); }
+  });
 }
 
 const PROMPTS = {
