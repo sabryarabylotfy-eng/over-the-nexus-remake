@@ -1,0 +1,47 @@
+{
+ "map": "bad02",
+ "title": "CRASH TOWN",
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": -59.66,
+   "z": 34.48,
+   "lines": [
+    "I'm glad we got here in one piece.",
+    "This isn't a very safe part of town. Watch yourself.",
+    "We'll meet up here when you're finished shopping, okay?"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -10.92,
+   "z": 23.6,
+   "lines": [
+    "Hey, you over there. Come over here.",
+    "Have you seen Crow around?",
+    "Huh? You don't know Crow? He's got orange pointy hair."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -63.14,
+   "z": 34.48,
+   "lines": [
+    "That's the direction I came from! Crow isn't over there!",
+    "What are we going to do outside? Crow's gotta be somewhere in the town!",
+    "Oh, what, seriously...?"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -10.92,
+   "z": 1.84,
+   "lines": [
+    "You don't see many duelists as good as me.",
+    "That looked like an awesome duel! I just can't help myself when I see something like that... ",
+    "It's been a long time since I had such a tense duel! Yeah, I'm completely satisfied!"
+   ]
+  }
+ ],
+ "note": "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own."
+}

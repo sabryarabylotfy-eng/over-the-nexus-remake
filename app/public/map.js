@@ -292,8 +292,31 @@ Promise.all([
 let playerImg = null;
 
 /* ── the walk grid, from the map's own floor ──────────────── */
+// Where he stands when the map opens. The camera sits behind him, so the spot
+// needs room behind as well as under his feet: prefer open cells with clearance,
+// and of those the one nearest the middle of the map.
 function findStart() {
   const n = walk.n;
+  const cx = (n - 1) / 2, cz = (n - 1) / 2;
+  const clear = (c, r, k) => {
+    for (let dr = -k; dr <= k; dr++)
+      for (let dc = -k; dc <= k; dc++) {
+        const rr = r + dr, cc = c + dc;
+        if (rr < 0 || cc < 0 || rr >= n || cc >= n || !walk.walk[rr][cc]) return false;
+      }
+    return true;
+  };
+  for (const k of [8, 6, 5, 4, 3, 2, 1]) {
+    let best = null;
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (!clear(c, r, k)) continue;
+        const d = (c - cx) * (c - cx) + (r - cz) * (r - cz);
+        if (!best || d < best.d) best = { d, c, r };
+      }
+    }
+    if (best) return cellCentre(best.c, best.r);
+  }
   for (let r = Math.floor(n / 2); r < n; r++) {
     for (let c = Math.floor(n / 2); c < n; c++) {
       if (walk.walk[r][c]) return cellCentre(c, r);
@@ -339,8 +362,29 @@ function loop(t) {
   requestAnimationFrame(loop);
 }
 
+
+// Is this spot on ground he can stand on? Used to keep the camera out of walls.
+function walkableAt(x, z) {
+  const n = walk.n;
+  const c = Math.floor((x - walk.min[0]) / (walk.max[0] - walk.min[0]) * n);
+  const r = Math.floor((z - walk.min[1]) / (walk.max[1] - walk.min[1]) * n);
+  if (r < 0 || c < 0 || r >= n || c >= n) return false;
+  return !!walk.walk[r][c];
+}
+
+// How far the camera can sit behind him before it would be inside a wall.
+// The camera looks north, so it only needs to check the line it retreats along.
+function camBack() {
+  for (let t = 0.2; t <= 1.0001; t += 0.05) {
+    if (!walkableAt(camAt.x, camAt.z + CAM.dist * t)) {
+      return Math.max(22, CAM.dist * (t - 0.05));
+    }
+  }
+  return CAM.dist;
+}
+
 function camera() {
-  const eye = [camAt.x, CAM.height, camAt.z + CAM.dist];
+  const eye = [camAt.x, CAM.height, camAt.z + camBack()];
   const target = [camAt.x, CAM.aim, camAt.z];
   const up = [0, 1, 0];
   const view = lookAt(eye, target, up);
