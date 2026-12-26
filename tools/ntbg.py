@@ -140,15 +140,50 @@ def render(d, palette, graphics, head, map_size, tiles, cols, rows):
     return img
 
 
+def trim(img):
+    """Crop the fully transparent margin the texture pads the art with.
+
+    The margin is measured from the pixels, not assumed: the outer rows and
+    columns that are transparent all the way across are padding the sprite cell
+    adds, and what is left is the card art itself. Returns the image and the
+    number of pixels removed from the left, top, right and bottom.
+    """
+    w, h = img.size
+    px = img.load()
+
+    def clear_row(y):
+        return all(px[x, y][3] == 0 for x in range(w))
+
+    def clear_col(x):
+        return all(px[x, y][3] == 0 for y in range(h))
+
+    left = 0
+    while left < w and clear_col(left):
+        left += 1
+    right = 0
+    while right < w - left and clear_col(w - 1 - right):
+        right += 1
+    top = 0
+    while top < h and clear_row(top):
+        top += 1
+    bottom = 0
+    while bottom < h - top and clear_row(h - 1 - bottom):
+        bottom += 1
+    return img.crop((left, top, w - right, h - bottom)), (left, top, right, bottom)
+
+
 def main():
     src, out = sys.argv[1], sys.argv[2]
     cols, rows = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (12, 17)
     d = unlz(open(src, "rb").read())
     palette, graphics, head, map_size, tiles = parse(d)
     img = render(d, palette, graphics, head, map_size, tiles, cols, rows)
+    print(f"{src}: header {head}B, map {map_size}B, tiles {tiles}B, "
+          f"{len(palette)} colours, {img.width}x{img.height} decoded")
+    img, (l, t, r, b) = trim(img)
     img.save(out)
-    print(f"{out} {img.width}x{img.height} from {src} "
-          f"(header {head}B, map {map_size}B, tiles {tiles}B, {len(palette)} colours)")
+    print(f"{out}: cropped {l} left, {t} top, {r} right, {b} bottom -> "
+          f"{img.width}x{img.height} (aspect {img.width / img.height:.4f})")
 
 
 if __name__ == "__main__":
