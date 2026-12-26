@@ -227,7 +227,11 @@ function buildView(raw) {
     phase: st.phase ?? 0,
     phaseName: PHASES[st.phase] ?? '',
     chain: (st.chain ?? []).map((l) => ({ code: l.code, name: nameOf(l.code), text: describe(l.desc) || nameOf(l.code), ctrl: l.ctrl })),
-    pending: st.pending && st.pending.player === 0 && !st.ended ? pendingView(st.pending) : null,
+    // The prompt is shown whenever the engine asks something. Gating it on the
+    // player field (it used to require player === 0) silently killed the whole
+    // command path when that field did not mean what we assumed.
+    pending: st.pending && !st.ended ? pendingView(st.pending) : null,
+    pendingPlayer: st.pending ? st.pending.player : null,
     ended: !!st.ended,
     winner: st.winner ?? null,
     log: raw.log ?? [],
@@ -464,12 +468,37 @@ function pickIndex(index) {
   }
 }
 
+// Every answer goes to the engine and the engine always answers back:
+// {"ok":true} when it took the move, {"ok":false,"error":"..."} when it refused.
+// That reply used to be dropped on the floor, which is why a refused move looked
+// exactly like a dead button. It is now printed, in the prompt card and the log.
+let lastEngineReply = '';
+function engineSaid(text, bad) {
+  lastEngineReply = text;
+  const t = document.getElementById('prompt-text');
+  if (t) { t.textContent = text; t.classList.toggle('bad', !!bad); }
+  const log = document.getElementById('log');
+  if (log) {
+    const row = el('div', `l ${bad ? 'system' : 'system'}`, text);
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+  }
+  console.log('[engine]', text);
+}
 function send(answer) {
   fetch('/api/respond', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ answer }),
-  }).catch(() => {});
+  }).then((r) => r.text().then((body) => {
+    let ok = r.ok, err = '';
+    try {
+      const j = JSON.parse(body);
+      if (j && j.ok === false) { ok = false; err = j.error || 'refused'; }
+    } catch (e) { if (!body) err = `empty reply (HTTP ${r.status})`; }
+    if (!ok) engineSaid(`Engine refused the move: ${err || body || r.status}`, true);
+    else engineSaid(`Engine took: ${answer.action || (answer.indices ? 'selection' : 'answer')}`, false);
+  })).catch((e) => engineSaid(`Engine did not answer: ${e.message}`, true));
   picked = [];
   closeMenu();
 }
@@ -479,8 +508,10 @@ function restart() {
 }
 
 /* ── inspector ────────────────────────────────────────────── */
+let lastInspected = null;
 function showInspector(code, c) {
   const d = cards[String(code)];
+  if (d) lastInspected = { code, card: c };
   const box = document.getElementById('inspector');
   if (!d) { box.innerHTML = '<div class="insp-empty">Hover a card to inspect it.</div>'; return; }
   const line = d.t & T.MONSTER
@@ -814,9 +845,26 @@ async function boot() {
   if (phaseBtn) phaseBtn.addEventListener('click', (ev) => {
     ev.stopPropagation();
     const p = view && view.pending;
-    if (!p || p.kind !== 'idle') return;         // the engine is asking something else
-    if (p.toBattle) { send({ action: 'battle' }); return; }
-    if (p.toEnd) { send({ action: 'end' }); return; }
+    if (p && p.kind === 'idle') {
+      if (p.toBattle) { send({ action: 'battle' }); return; }
+      if (p.toEnd) { send({ action: 'end' }); return; }
+    }
+    if (p && p.kind === 'battle' && p.toEnd) { send({ action: 'end' }); return; }
+    // Never a click that does nothing: say what the engine is waiting for.
+    engineSaid(p ? `The engine is asking: ${PROMPTS[p.kind] ?? p.kind}` : 'The engine has not asked for a move yet.', true);
+  });
+  // The i button used to have no handler at all, so it did nothing. It now brings
+  // back the card the inspector last showed - hovering a card sets that - and says
+  // so when nothing has been inspected yet.
+  const infoBtn = document.getElementById('btn-info');
+  if (infoBtn) infoBtn.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    if (lastInspected) { showInspector(lastInspected.code, lastInspected.card); return; }
+    const first = document.querySelector('#you-hand .card img');
+    const m = first && first.getAttribute('src') && first.getAttribute('src').match(/\/(\d+)\.jpg/);
+    if (m) { showInspector(m[1], null); return; }
+    const box = document.getElementById('inspector');
+    if (box) box.innerHTML = '<div class="insp-empty">Point at a card, then press i.</div>';
   });
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) closeMenu(); });
   document.addEventListener('keydown', (e) => {
@@ -847,7 +895,7 @@ boot();
     const b = e.target.closest('.ts-item');
     if (!b) return;
     document.body.classList.remove('title-on');
-    if (b.dataset.go === 'story') { location.href = '/story.html'; return; }
+    if (b.dataset.go === 'story') { openStory(); return; }
     hide();
   });
   document.addEventListener('keydown', (e) => {
@@ -856,3 +904,84 @@ boot();
     if (e.key === 'Escape') hide();
   });
 })();
+
+/* ── story, inside this page ─────────────────────────────────
+   It used to navigate to /story.html. That is a second document the engine's own
+   static server may or may not serve, and on his machine it did not open. The
+   story now runs as an overlay in the one page the engine definitely serves, from
+   the same story.json the separate page used, so the only thing that can fail is
+   the file itself, and that failure is printed. */
+let storyData = null, storyCh = 0, storyLine = 0, storyOverlay = null;
+
+function storyArt(src) {
+  if (!src) return src;
+  if (storyData.art === 'hd' && src.startsWith('/story/')) {
+    return src.replace('/story/', '/story/hd/').replace(/\.png$/, '.webp');
+  }
+  return src;
+}
+
+function storyRender() {
+  const ch = storyData.chapters[storyCh];
+  const line = ch.lines[storyLine];
+  if (!line) return;
+  const bg = storyOverlay.querySelector('.so-bg');
+  const bust = storyOverlay.querySelector('.so-bust');
+  const box = storyOverlay.querySelector('.so-text');
+  const cap = storyOverlay.querySelector('.so-chapter');
+  const want = storyArt(ch.background);
+  if (bg.getAttribute('src') !== want) bg.src = want;
+  cap.textContent = ch.title || '';
+  box.textContent = line.text;
+  const src = storyArt(ch.portraits && ch.portraits[String(line.speaker)]);
+  if (src) { if (bust.getAttribute('src') !== src) bust.src = src; bust.hidden = false; }
+  else bust.hidden = true;
+}
+
+function storyAdvance() {
+  const ch = storyData.chapters[storyCh];
+  if (storyLine < ch.lines.length - 1) { storyLine++; storyRender(); return; }
+  if (storyCh < storyData.chapters.length - 1) { storyCh++; storyLine = 0; storyRender(); return; }
+  storyClose();
+}
+
+function storyClose() {
+  if (storyOverlay) { storyOverlay.remove(); storyOverlay = null; }
+  const ts = document.getElementById('title-screen');
+  if (ts) { ts.hidden = false; document.body.classList.add('title-on'); }
+}
+
+function openStory() {
+  if (storyOverlay) return;
+  const ts = document.getElementById('title-screen');
+  if (ts) { ts.hidden = true; document.body.classList.remove('title-on'); }
+  storyOverlay = el('div', 'story-overlay');
+  storyOverlay.innerHTML = '<img class="so-bg" alt=""><div class="so-shade"></div>'
+    + '<img class="so-bust" alt=""><div class="so-chapter"></div>'
+    + '<div class="so-box"><div class="so-text"></div><div class="so-arrow">▼</div></div>'
+    + '<div class="so-hint">click or space to continue · esc for the title</div>';
+  document.getElementById('stage').appendChild(storyOverlay);
+  const load = () => {
+    if (storyData) { storyCh = 0; storyLine = 0; storyRender(); return; }
+    fetch('/story.json').then((r) => {
+      if (!r.ok) throw new Error(`story.json: HTTP ${r.status}`);
+      return r.json();
+    }).then((j) => {
+      storyData = j; storyCh = 0; storyLine = 0; storyRender();
+    }).catch((e) => {
+      storyOverlay.querySelector('.so-text').textContent =
+        `The story file did not load (${e.message}). The duel is behind CONTINUE on the title.`;
+    });
+  };
+  load();
+}
+
+document.addEventListener('click', (e) => {
+  if (!storyOverlay || e.target.closest('.so-hint')) return;
+  storyAdvance();
+});
+document.addEventListener('keydown', (e) => {
+  if (!storyOverlay) return;
+  if (e.key === 'Escape') { e.preventDefault(); storyClose(); return; }
+  if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); storyAdvance(); }
+});

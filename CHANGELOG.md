@@ -2,6 +2,14 @@
 
 One entry per build, newest first. Each line is a change, not a task.
 
+## Build 30
+- Title is the game's own frame again: title-rest.png drawn at 1024x768, whole multiples only, nearest neighbour, letterboxed beyond that. The Wi-Fi row and the copyright lines are the frame's own.
+- NEW GAME now opens the story inside the game page instead of navigating to a second HTML file, which is what failed to load on his machine.
+- Every move prints what the engine answered: taken, or the engine's own refusal text. It used to be thrown away, so a refused move looked like a dead button.
+- The prompt is no longer discarded when the engine's player field is not what we assumed; that one check could silence the whole command path.
+- End Turn and the phase button always do something: send the move, or say what the engine is waiting for.
+- The i button reopens the card inspector instead of doing nothing.
+
 ## Build 29
 - All 13 character tracks in `app/public/themes/` under their keys, copied byte for byte.
 - Removed `ramon.mp3`, which was his Dark Signers track sitting on an NPC's key.
