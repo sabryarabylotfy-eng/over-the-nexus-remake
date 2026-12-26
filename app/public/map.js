@@ -63,16 +63,17 @@ function lightMatrix(min, max) {
 const VS = `#version 300 es
 in vec3 aPos; in vec2 aUV; in vec4 aCol;
 uniform mat4 uVP; uniform mat4 uLightVP; uniform vec3 uEye;
-out vec2 vUV; out vec4 vCol; out float vDist; out vec4 vShadow;
+out vec2 vUV; out vec4 vCol; out float vDist; out vec4 vShadow; out vec3 vWorld;
 void main() {
-  vUV = aUV; vCol = aCol; vDist = distance(aPos, uEye);
+  vUV = aUV; vCol = aCol; vDist = distance(aPos, uEye); vWorld = aPos;
   vShadow = uLightVP * vec4(aPos, 1.0);
   gl_Position = uVP * vec4(aPos, 1.0);
 }`;
 const FS = `#version 300 es
 precision mediump float;
-in vec2 vUV; in vec4 vCol; in float vDist; in vec4 vShadow;
-uniform sampler2D uTex; uniform sampler2D uShadowMap;
+in vec2 vUV; in vec4 vCol; in float vDist; in vec4 vShadow; in vec3 vWorld;
+uniform sampler2D uTex; uniform sampler2D uNormalMap; uniform sampler2D uShadowMap;
+uniform float uHasNormal;
 uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar; uniform float uShadowOn;
 out vec4 outColor;
 float shade(vec4 sp) {
@@ -88,6 +89,18 @@ void main() {
   vec4 t = texture(uTex, vUV);
   if (t.a < 0.5) discard;
   vec3 c = t.rgb * vCol.rgb * mix(1.0, shade(vShadow), uShadowOn);
+  if (uHasNormal > 0.5) {
+    // the relief the upscaled texture carries, bent by the same sun the shadows use
+    vec3 n = normalize(texture(uNormalMap, vUV).xyz * 2.0 - 1.0);
+    vec3 T = normalize(dFdx(vWorld)); vec3 B = normalize(dFdy(vWorld));
+    vec3 N = normalize(cross(T, B));
+    vec3 bent = normalize(T * n.x + B * n.y + N * n.z);
+    vec3 L = normalize(vec3(-0.45, 0.8, 0.4));
+    // flat relief must come out at exactly the brightness it had before, so the
+    // only thing the normal map changes is the angle
+    float base = max(dot(N, L), 0.25);
+    c *= mix(1.0, clamp(dot(bent, L) / base, 0.55, 1.45), 0.7);
+  }
   float f = clamp((vDist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
   outColor = vec4(mix(c, uFog, f), 1.0);
 }`;
@@ -145,7 +158,7 @@ function program(vs, fs, attribs) {
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   const loc = {};
   for (const a of attribs) loc[a] = gl.getAttribLocation(p, a);
-  for (const u of ['uVP', 'uLightVP', 'uEye', 'uTex', 'uShadowMap', 'uFog', 'uFogNear', 'uFogFar', 'uShadowOn', 'uCentre', 'uSize', 'uRight', 'uUp']) {
+  for (const u of ['uVP', 'uLightVP', 'uEye', 'uTex', 'uNormalMap', 'uHasNormal', 'uShadowMap', 'uFog', 'uFogNear', 'uFogFar', 'uShadowOn', 'uCentre', 'uSize', 'uRight', 'uUp']) {
     const l = gl.getUniformLocation(p, u);
     if (l) loc[u] = l;
   }
@@ -228,9 +241,18 @@ Promise.all([
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
 
+  // Two sets of the same textures: the game's own pixels in /map/tex, and the
+  // upscaled set with a normal map beside each in /map/tex-hd. The game's own
+  // files stay in the build, so this is one constant to switch back.
   const texNames = header.textures;
-  const imgs = await Promise.all(texNames.map(nm => loadImage('/map/tex/' + nm)));
-  texNames.forEach((nm, i) => { textures[nm] = makeTexture(imgs[i]); });
+  const HD = !/[?&]hd=0/.test(location.search);   // ?hd=0 shows the game's own pixels
+  const base = HD ? '/map/tex-hd/' : '/map/tex/';
+  const imgs = await Promise.all(texNames.map(nm => loadImage(base + nm)));
+  const normals = HD ? await Promise.all(texNames.map(nm => loadImage(base + nm.replace('.png', '-n.png')))) : [];
+  texNames.forEach((nm, i) => {
+    textures[nm] = makeTexture(imgs[i]);
+    if (HD) textures[nm + ':n'] = makeTexture(normals[i]);
+  });
   for (const npc of npcs) npc.img = await loadImage(`/map/${npc.model}.png`);
   playerImg = await loadImage('/map/player.png');
 
@@ -354,6 +376,12 @@ function draw() {
     if (!tex) continue;
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniform1i(mapProg.loc.uTex, 0);
+    const nrm = textures[prim.tex + ':n'];
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, nrm || tex);
+    gl.uniform1i(mapProg.loc.uNormalMap, 2);
+    gl.uniform1f(mapProg.loc.uHasNormal, nrm ? 1 : 0);
+    gl.activeTexture(gl.TEXTURE0);
     gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
   }
 
