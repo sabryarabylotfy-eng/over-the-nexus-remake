@@ -1,0 +1,47 @@
+{
+ "map": "bad01",
+ "title": "CRASH TOWN",
+ "note": "Positions are the remake's. Models and lines are the game's own, from RPG3D and bad01_txt_e.bin.",
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 58.65,
+   "z": -60.23,
+   "lines": [
+    "Lilie! I was worried about you!\nYou weren't at home and all...",
+    "...What?!",
+    "Why you...!\nHow could you kidnap\nsuch a small child?!"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 103.69,
+   "z": -71.02,
+   "lines": [
+    "Come on!\nGet your guard up, kidnapper!",
+    "Take that, you kidnapper!\nBut that's not enough to\npunish you for what you did!",
+    "Crow, why are you so stupid!\nWhat are you talking about?!"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": 53.65,
+   "z": -96.17,
+   "lines": [
+    "This person helped me get here!",
+    "Oh, what, seriously...?",
+    "It's 'cause you're crying so much!\nJust explain what's going on!"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 103.69,
+   "z": -110.55,
+   "lines": [
+    "Hey you, sorry about that...\nYou were so kind, and I mistook\nyou for a someone nasty.",
+    "Let me apologize, okay?",
+    "Hey, hey...\nThis has gotten serious..."
+   ]
+  }
+ ]
+}

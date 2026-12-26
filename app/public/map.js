@@ -13,6 +13,9 @@ const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });   //
 const W = canvas.width, H = canvas.height;
 
 const CAM = { fov: 44, dist: 78, height: 50, aim: 6, follow: 0.18 };
+// Which map this page shows: /map.html?map=bad01. The map's own id is its ROM file
+// name, and every file below is named after it.
+const MAP = (new URLSearchParams(location.search).get('map') || 'crs01').replace(/[^a-z0-9_]/gi, '');
 const FOG = [0.02, 0.027, 0.047];
 const FLAT = /[?&]flat=1/.test(location.search);   // comparison shot only
 
@@ -188,12 +191,14 @@ function loadImage(src) {
 
 /* ── boot ─────────────────────────────────────────────────── */
 Promise.all([
-  fetch('/map/crs01-walk.json').then(r => r.json()),
-  fetch('/map/crs01-npcs.json').then(r => r.json()),
-  fetch('/map/crs01-mesh.json').then(r => r.json()),
-  fetch('/map/crs01-mesh.bin').then(r => r.arrayBuffer()),
+  fetch(`/map/${MAP}-walk.json`).then(r => r.json()),
+  fetch(`/map/${MAP}-npcs.json`).then(r => r.json()),
+  fetch(`/map/${MAP}-mesh.json`).then(r => r.json()),
+  fetch(`/map/${MAP}-mesh.bin`).then(r => r.arrayBuffer()),
 ]).then(async ([w, n, header, buf]) => {
   walk = w; npcs = n.npcs || [];
+  const title = document.querySelector('.mh-title');
+  if (title && n.title) title.textContent = n.title;
   const start = findStart();
   player.x = start.x; player.z = start.z;
   camAt.x = player.x; camAt.z = player.z;
