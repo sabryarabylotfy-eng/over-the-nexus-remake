@@ -2,6 +2,12 @@
 
 One entry per build, newest first. Each line is a change, not a task.
 
+## Build 32
+- The game opens on Crash Town, South Gate (crs01), the map a new game writes into the save. It is drawn from the map's own geometry and textures through apicula, with 4x upscaled textures, 2x supersampling and a shadow map.
+- Walking on that map with the arrow keys or WASD, with collision taken from the map's own floor geometry. The screen says in words that the walkable area is derived, not from the game's scripts.
+- The player is one of the game's own character models, drawn where he stands.
+- Textures: the game's own textures upscaled 4x with a Lanczos filter. Nothing redrawn.
+
 ## Build 31
 - Battle Phase: the phase button advances to Main Phase 2 when the engine offers it, instead of ending the turn and skipping that phase.
 - Duel over: the phase button says the duel is over and how to start another, instead of claiming the engine has not asked for a move.
