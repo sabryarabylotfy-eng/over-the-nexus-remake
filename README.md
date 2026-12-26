@@ -1,8 +1,15 @@
 # Over the Nexus - PC remake
 
-A PC rebuild of *Yu-Gi-Oh! 5D's World Championship 2011: Over the Nexus*.
-The original game's own art, scripts and data are the base; this project is
-assembly, decode and refinement around them.
+A PC remake of *Yu-Gi-Oh! 5D's World Championship 2011: Over the Nexus*.
+
+This is a remake, not a port: a new engine, and the models are being replaced by
+new 3D models built from the game's own designs. The game's own art, scripts, data,
+story, names and designs are the base and the reference; this project is assembly,
+decode and refinement around them, and nothing on any screen is invented - a name,
+a place, a line or a design that is not in the game does not appear in the build.
+
+`handover/characters/` carries the game's own character models, and the contract a
+replacement model has to meet, for the work on new character models.
 
 ## What runs what
 

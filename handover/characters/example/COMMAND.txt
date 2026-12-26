@@ -1,0 +1,33 @@
+The exact commands that produced the two pictures in this folder, from the ROM's
+own file to the PNG the build draws. Run from the repository root.
+
+1. Decompress the ROM file (the ROM stores it LZ-compressed):
+
+   python3 -c "import sys; sys.path.insert(0,'/workspace/ygopro/remake/tools'); import lz; \
+   open('/tmp/npc07.nsbmd','wb').write(lz.decompress(open('handover/characters/originals/npc07/npc07.lznsbmd','rb').read()))"
+
+2. Decode it to glTF with apicula (the same converter the maps go through):
+
+   /tmp/apicula/target/release/apicula convert /tmp/npc07.nsbmd -o /tmp/npc07 -f glb --overwrite
+
+   -> /tmp/npc07/npc07.glb and /tmp/npc07/npc07_b_cmp4.png (the body),
+      npc07_h_cmp4.png (the head), npc07_f_cmp4.png (the face)
+
+3. Render it to the sprite the build draws (one front view, magenta keyed):
+
+   python3 tools/map/charsprite.py example/npc07.png /tmp/npc07/npc07.glb
+
+Yusei is three parts joined at the neck joint, so the same path takes all three:
+
+   python3 tools/map/charsprite.py example/yusei.png \
+     originals/yusei/player01_body/player01_body.glb \
+     originals/yusei/player01_head/player01_head.glb \
+     originals/yusei/player01_face/player01_face.glb
+
+charsprite.py reads the neck's world position out of the body's own joint chain
+(root -> hip -> spine -> neck = y 11.18 in the game's units) and places the head
+and the face there, which is the same join the game does.
+
+To check a replacement model before sending it:
+
+   python3 handover/characters/check_model.py your-model.glb
