@@ -73,8 +73,11 @@
     color: #041018; background: linear-gradient(120deg, #7ff4ff, #35d0ff); border-color: transparent;
   }
   #res-panel {
-    position: absolute; right: 14px; bottom: 62px; z-index: 211;
-    min-width: 186px; padding: 8px; border-radius: 10px;
+    /* Top left, not bottom right: down there it covered the duel log and the
+       phase button, and the right column belongs to the log. */
+    position: absolute; left: 14px; top: 62px; z-index: 211;
+    min-width: 186px; max-height: 62vh; overflow-y: auto;
+    padding: 8px; border-radius: 10px;
     background: rgba(10, 18, 32, 0.97); border: 1px solid rgba(120, 200, 255, 0.28);
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.66);
     font: 12px/1.4 'DejaVu Sans', system-ui, 'Segoe UI', sans-serif;

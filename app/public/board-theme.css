@@ -411,7 +411,10 @@ html[data-wide="0"] .sidebar { display: none; }
 .log .l.error { color: #ff8080; }
 
 /* ── actions & menu ───────────────────────────────────────── */
-.actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+/* Leave room for the round corner buttons: the actions row sits at the same
+   right edge, and without this gap the gear and the i sit on top of its last
+   button and cut it in half. */
+.actions { margin-left: auto; margin-right: 116px; display: flex; gap: 8px; align-items: center; }
 .btn {
   font-family: var(--font); font-size: 11px; letter-spacing: 1.3px; font-weight: 700;
   padding: 9px 15px; border-radius: 4px; cursor: pointer; color: #041018; border: 0;
