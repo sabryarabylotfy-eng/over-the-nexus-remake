@@ -250,13 +250,30 @@ and a different field layout behind it. apicula therefore fails a stamp check on
 variant it was not written for, rather than failing to understand the data.
 
 Our own reader is `tools/map/nsbca.py`, ported from apicula's parser. It reads the
-BCA0 header correctly (one animation per file, frame count, chunk size - for
-`cha_m01`, 256 frames in a 792-byte chunk) and it decodes the per-object TRS curve
-formats the same way apicula does, including both rotation encodings (pivot and
-basis). What is NOT solved is where the per-object offset table starts inside a
-`JNT0` chunk: the first 0x20 bytes are mapped, and three readings of the object
-table have been tried and none confirmed. Until that is pinned down, nothing is
-sampled and no character animates.
+BCA0 header correctly and decodes the per-object TRS curve formats the same way
+apicula does, including both rotation encodings (pivot and basis). What is NOT
+solved is the layout of the `JNT0` body.
+
+What is measured, over all 992 `.lznsbca` in the tree:
+
+- 876 decode to exactly one section, stamped `JNT0`, at the section offset the
+  BCA0 header names. There is no `J\0AC` chunk anywhere in this ROM, so the whole
+  animation is inside `JNT0`.
+- 91 more carry a single `0x10` byte before the stamp at that same offset, and 23
+  are empty or do not decode to a chunk at all.
+- The apicula struct - num_frames, num_objects, unknown, pivot offset, basis
+  offset, then the per-object offsets - is NOT at any byte offset in the first 68
+  bytes of a `JNT0` body. A scan over 109 files tested every offset in that range
+  and accepted a reading only when the object-offset array that follows was
+  increasing, inside the chunk, and the right length: no offset qualified once.
+- The bodies come in two variants that differ by single inserted bytes, and the
+  candidate object table in `cha_m01` sits at an odd byte offset. A fixed struct
+  cannot do either.
+
+That points at the body being packed rather than a plain struct - the NNS G3D
+chunk form with a flags byte, a dictionary and a token stream - and that is where
+the next attempt goes, not another hunt for a struct offset. Until it is read,
+nothing is sampled and no character animates.
 
 ## Character models - what is built
 
