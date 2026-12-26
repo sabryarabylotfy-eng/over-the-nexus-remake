@@ -176,6 +176,14 @@ html[data-wide="0"] .sidebar { display: none; }
 }
 .zone > * { position: relative; z-index: 1; }
 .zone.field { --zone-outline: rgba(255, 214, 120, 0.30); --zone-wash: rgba(255, 214, 120, 0.04); }
+/* The FIELD caption stays readable with a card in the slot: it rides the bottom
+   edge of the slot on its own dark strip, above the card. */
+.zone.field .slot-label {
+  z-index: 4; display: grid; align-items: end; justify-items: center;
+  padding-bottom: 2px; font-size: 8px; letter-spacing: 1.2px; color: #d8ecff;
+  background: linear-gradient(180deg, transparent 58%, rgba(3, 8, 16, 0.86) 100%);
+  pointer-events: none;
+}
 .zone .slot-label {
   position: absolute; inset: 0; display: grid; place-items: center;
   font-size: 9px; letter-spacing: 1.6px; color: rgba(150, 190, 230, 0.35);
