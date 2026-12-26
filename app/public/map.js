@@ -205,7 +205,11 @@ Promise.all([
     if (typeof n.cam.aim === 'number') CAM.aim = n.cam.aim;
   }
   const title = document.querySelector('.mh-title');
-  if (title && n.title) title.textContent = n.title;
+  // the place name comes from the map's own data; a map with none shows none
+  if (title) {
+    if (n.title) title.textContent = n.title;
+    else title.style.display = 'none';
+  }
   const start = findStart();
   player.x = start.x; player.z = start.z;
   camAt.x = player.x; camAt.z = player.z;
