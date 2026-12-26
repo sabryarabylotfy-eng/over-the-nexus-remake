@@ -315,8 +315,11 @@ html[data-wide="0"] .sidebar { display: none; }
 
 /* ── hands ────────────────────────────────────────────────── */
 .hand { display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 4; }
-.opp-hand { grid-row: 2; grid-column: 1; }
-.you-hand { grid-row: 4; grid-column: 1; padding-bottom: 4px; }
+/* Both hands line up with the board's play column, not with the window: the
+   board's own right rail (54px) and its 5px gap are inside .board, so the
+   hand gets the same 10px left and 69px right inset the play column has. */
+.opp-hand { grid-row: 2; grid-column: 1; padding: 0 69px 0 10px; }
+.you-hand { grid-row: 4; grid-column: 1; padding: 2px 69px 0 10px; align-items: flex-start; }
 .opp-hand .card { position: relative; width: 40px; height: 56px; }
 .you-hand .card { position: relative; width: 86px; height: 122px; flex: none; }
 .you-hand .card .c-name { font-size: 7px; }

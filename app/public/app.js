@@ -133,9 +133,10 @@ function sideView(p, mine) {
   if (!p) return null;
   const zone = (c, loc, seq) => {
     if (!c) return null;
-    const faceUp = (c.position & 0x5) !== 0;
-    // A field spell is always public: the field zone (loc 8) never hides its card.
-    const hidden = !mine && !faceUp && loc !== 8;
+    // A field spell is always public and never set: the field zone (loc 8) is
+    // face up whatever the position byte says.
+    const faceUp = loc === 8 ? true : (c.position & 0x5) !== 0;
+    const hidden = !mine && !faceUp;
     return {
       code: hidden ? 0 : c.code,
       name: hidden ? 'Set card' : nameOf(c.code),
