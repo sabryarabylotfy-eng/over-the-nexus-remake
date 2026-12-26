@@ -15,8 +15,8 @@
   },
   {
    "model": "npc17",
-   "x": 103.69,
-   "z": -71.02,
+   "x": 108.69,
+   "z": -67.42,
    "lines": [
     "Come on!\nGet your guard up, kidnapper!",
     "Take that, you kidnapper!\nBut that's not enough to\npunish you for what you did!",
@@ -35,8 +35,8 @@
   },
   {
    "model": "npc24",
-   "x": 103.69,
-   "z": -110.55,
+   "x": 123.7,
+   "z": -81.8,
    "lines": [
     "Hey you, sorry about that...\nYou were so kind, and I mistook\nyou for a someone nasty.",
     "Let me apologize, okay?",

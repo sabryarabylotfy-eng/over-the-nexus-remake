@@ -19,7 +19,7 @@ const MAP = (new URLSearchParams(location.search).get('map') || 'crs01').replace
 const FOG = [0.02, 0.027, 0.047];
 const FLAT = /[?&]flat=1/.test(location.search);   // comparison shot only
 
-let walk = null, npcs = [], mesh = null, ready = false;
+let walk = null, npcs = [], npcDoc = null, mesh = null, ready = false;
 let player = { x: 0, z: 0, speed: 9.0 };
 let camAt = { x: 0, z: 0 };
 let keys = new Set();
@@ -196,7 +196,7 @@ Promise.all([
   fetch(`/map/${MAP}-mesh.json`).then(r => r.json()),
   fetch(`/map/${MAP}-mesh.bin`).then(r => r.arrayBuffer()),
 ]).then(async ([w, n, header, buf]) => {
-  walk = w; npcs = n.npcs || [];
+  walk = w; npcs = n.npcs || []; npcDoc = n;
   const title = document.querySelector('.mh-title');
   if (title && n.title) title.textContent = n.title;
   const start = findStart();
@@ -292,31 +292,16 @@ Promise.all([
 let playerImg = null;
 
 /* ── the walk grid, from the map's own floor ──────────────── */
-// Where he stands when the map opens. The camera sits behind him, so the spot
-// needs room behind as well as under his feet: prefer open cells with clearance,
-// and of those the one nearest the middle of the map.
+// Where he stands when the map opens: the walkable cell nearest the middle of the
+// map. The camera looks north and pulls itself in when a wall is behind him, so a
+// tight spot is handled by the camera, not by moving him.
 function findStart() {
-  const n = walk.n;
-  const cx = (n - 1) / 2, cz = (n - 1) / 2;
-  const clear = (c, r, k) => {
-    for (let dr = -k; dr <= k; dr++)
-      for (let dc = -k; dc <= k; dc++) {
-        const rr = r + dr, cc = c + dc;
-        if (rr < 0 || cc < 0 || rr >= n || cc >= n || !walk.walk[rr][cc]) return false;
-      }
-    return true;
-  };
-  for (const k of [8, 6, 5, 4, 3, 2, 1]) {
-    let best = null;
-    for (let r = 0; r < n; r++) {
-      for (let c = 0; c < n; c++) {
-        if (!clear(c, r, k)) continue;
-        const d = (c - cx) * (c - cx) + (r - cz) * (r - cz);
-        if (!best || d < best.d) best = { d, c, r };
-      }
-    }
-    if (best) return cellCentre(best.c, best.r);
+  // A map can name its own opening spot, for maps whose middle sits inside a
+  // building; otherwise he starts on the walkable cell nearest the middle.
+  if (npcDoc && npcDoc.start && typeof npcDoc.start.x === 'number') {
+    return { x: npcDoc.start.x, z: npcDoc.start.z };
   }
+  const n = walk.n;
   for (let r = Math.floor(n / 2); r < n; r++) {
     for (let c = Math.floor(n / 2); c < n; c++) {
       if (walk.walk[r][c]) return cellCentre(c, r);
@@ -324,6 +309,7 @@ function findStart() {
   }
   return cellCentre(0, 0);
 }
+
 function cellCentre(c, r) {
   const [x0, z0] = walk.min, [x1, z1] = walk.max;
   return { x: x0 + (c + 0.5) * (x1 - x0) / walk.n, z: z0 + (r + 0.5) * (z1 - z0) / walk.n };

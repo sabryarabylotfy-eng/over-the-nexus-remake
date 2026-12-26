@@ -24,7 +24,7 @@
   },
   {
    "model": "npc22",
-   "x": -63.14,
+   "x": -80.55,
    "z": 34.48,
    "lines": [
     "That's the direction I came from! Crow isn't over there!",
@@ -43,5 +43,9 @@
    ]
   }
  ],
- "note": "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own."
+ "note": "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own.",
+ "start": {
+  "x": -35.29,
+  "z": 72.6
+ }
 }
