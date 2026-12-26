@@ -24,10 +24,25 @@ copy() { # copy one file, retrying on a read error
 }
 
 rm -rf "$OUT"; mkdir -p "$OUT"
-for f in OverTheNexus-core.exe OverTheNexus.vbs READ-ME.txt; do copy "$ROOT/$f" "$OUT/$f"; done
+for f in OverTheNexus.exe OverTheNexus-core.exe OverTheNexus.vbs READ-ME.txt; do copy "$ROOT/$f" "$OUT/$f"; done
 if [ -f "$ROOT/OverTheNexus-decks.exe" ]; then copy "$ROOT/OverTheNexus-decks.exe" "$OUT/OverTheNexus-decks.exe"; fi
 mkdir -p "$OUT/tools"
 for f in "$ROOT"/tools/*; do copy "$f" "$OUT/tools/$(basename "$f")"; done
+
+# The game's own window: the Electron app that draws it, and the Chromium it is
+# drawn with. Without runtime/ the launcher falls back to a browser window, so a
+# build with no runtime is a build that did not finish.
+if [ ! -f "$ROOT/runtime/electron.exe" ]; then
+  echo "runtime/ is missing: run tools/fetch_runtime.sh first" >&2
+  exit 1
+fi
+mkdir -p "$OUT/desktop"
+for f in "$ROOT"/desktop/*; do copy "$f" "$OUT/desktop/$(basename "$f")"; done
+mkdir -p "$OUT/runtime"
+( cd "$ROOT/runtime" && find . -type f ) | while read -r rel; do
+  mkdir -p "$OUT/runtime/$(dirname "$rel")"
+  copy "$ROOT/runtime/$rel" "$OUT/runtime/$rel" || exit 1
+done
 
 ( cd "$ROOT" && find app -type f ) | while read -r rel; do
   mkdir -p "$OUT/$(dirname "$rel")"

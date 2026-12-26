@@ -1,0 +1,7 @@
+{
+  "name": "over-the-nexus",
+  "productName": "Yu-Gi-Oh! 5D's - Over the Nexus",
+  "version": "1.0.0",
+  "main": "main.js",
+  "private": true
+}

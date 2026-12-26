@@ -1,7 +1,19 @@
-Yu-Gi-Oh! 5D's - Over the Nexus (rebuilt) - build 21
+Yu-Gi-Oh! 5D's - Over the Nexus (rebuilt) - build 33
 
-Double-click start.bat. The first run unpacks the card data (a few seconds), then
-the duel opens in your browser. Leave the black window open while you play.
+Double-click OverTheNexus.exe. The game opens in its own window: no browser, no
+address bar, no tabs, and nothing to install. The screen is drawn by the Chromium
+that ships inside the game's own runtime folder, so it works on a Windows machine
+that has never had a browser opened on it. Closing the window closes the game -
+the server and the deck writer stop with it, so there is only ever one thing to
+start and one thing to close.
+
+The old way still works: OverTheNexus.vbs starts the same server and opens the
+same game in a window using Microsoft Edge. Use it if the game's own window ever
+refuses to open; it is also what the launcher falls back to by itself.
+
+Everything the game shows is in the folder it came in. Unzip the whole package,
+keeping every file together - the runtime folder is part of the game, not an
+optional extra.
 
 STORY MODE: the button at the top of the board opens the story screen - the game's
 own backgrounds and character portraits, rendered from the data, with its dialogue
@@ -16,9 +28,9 @@ table, checks the 40-60 / 15 / 15 / 3-copy rules, and saves straight to app\deck
 a small writer that starts with the game - so a deck saved as "human" is the deck the next duel
 deals. If that writer is missing, Save exports the .ydk instead and you drop it into app\decks.
 
-OverTheNexus.exe on its own works too: it unpacks the same way and opens the
-browser. If it cannot start it shows a message box with the reason and writes
-OverTheNexus.log next to itself.
+If the game's window cannot start, OverTheNexus.exe falls back to a browser window
+and writes the reason to OverTheNexus.log next to itself; a missing file shows a
+message box saying which one.
 
 diagnose.bat checks the files, the unpacked card data and the port, and shows the
 result in a message box.
