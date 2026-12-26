@@ -100,6 +100,13 @@ OverTheNexus-decks.exe, started hidden by OverTheNexus.vbs on 127.0.0.1:8788. It
 only answers the game's own page, refuses any other origin, and exits after three
 hours with no request. If it is missing or the port is taken, the deck editor says
 so and exports the .ydk instead, so nothing else breaks.
+## The map's own mesh ends where the game's map ends
+
+The camera follows him and the old letterboxed picture is gone, but the map is a
+bounded mesh: walk to its northern edge and there is dark beyond the last building.
+The game's own camera never shows that because the town is enclosed where it ends
+in the data we have. Filling it would mean adding geometry the game does not have.
+
 ## The people on the map are one picture each
 
 The camera now follows him on the game's own mesh, but every person is a single

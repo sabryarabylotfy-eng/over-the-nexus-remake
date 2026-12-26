@@ -14,6 +14,7 @@ const W = canvas.width, H = canvas.height;
 
 const CAM = { fov: 44, dist: 78, height: 50, aim: 6, follow: 0.18 };
 const FOG = [0.02, 0.027, 0.047];
+const FLAT = /[?&]flat=1/.test(location.search);   // comparison shot only
 
 let walk = null, npcs = [], mesh = null, ready = false;
 let player = { x: 0, z: 0, speed: 9.0 };
@@ -43,48 +44,94 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
+function ortho(l, r, b, t, n, f) {
+  return new Float32Array([2 / (r - l), 0, 0, 0, 0, 2 / (t - b), 0, 0, 0, 0, -2 / (f - n), 0,
+    -(r + l) / (r - l), -(t + b) / (t - b), -(f + n) / (f - n), 1]);
+}
+// The still render's own light, unchanged: a sun at (-0.45, 0.8, 0.4), with the
+// shadow map covering the whole map at 0.75 of its largest side.
+function lightMatrix(min, max) {
+  const c = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2];
+  const size = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
+  const L = norm([-0.45, 0.8, 0.4]);
+  const eye = [c[0] - L[0] * size * 2, c[1] - L[1] * size * 2, c[2] - L[2] * size * 2];
+  const half = size * 0.75;
+  return mul(ortho(-half, half, -half, half, 1, size * 5), lookAt(eye, c, [0, 1, 0]));
+}
+
 /* ── shaders ──────────────────────────────────────────────── */
 const VS = `#version 300 es
 in vec3 aPos; in vec2 aUV; in vec4 aCol;
-uniform mat4 uVP; uniform vec3 uEye;
-out vec2 vUV; out vec4 vCol; out float vDist;
+uniform mat4 uVP; uniform mat4 uLightVP; uniform vec3 uEye;
+out vec2 vUV; out vec4 vCol; out float vDist; out vec4 vShadow;
 void main() {
   vUV = aUV; vCol = aCol; vDist = distance(aPos, uEye);
+  vShadow = uLightVP * vec4(aPos, 1.0);
   gl_Position = uVP * vec4(aPos, 1.0);
 }`;
 const FS = `#version 300 es
 precision mediump float;
-in vec2 vUV; in vec4 vCol; in float vDist;
-uniform sampler2D uTex; uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar;
+in vec2 vUV; in vec4 vCol; in float vDist; in vec4 vShadow;
+uniform sampler2D uTex; uniform sampler2D uShadowMap;
+uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar; uniform float uShadowOn;
 out vec4 outColor;
+float shade(vec4 sp) {
+  vec3 p = sp.xyz / sp.w * 0.5 + 0.5;
+  if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) return 1.0;
+  // four taps, so an edge is a soft line and not a staircase
+  vec2 t = vec2(1.0 / 2048.0, 1.0 / 2048.0) * 1.5;
+  float d = 0.25 * (texture(uShadowMap, p.xy + vec2(-t.x, -t.y)).r + texture(uShadowMap, p.xy + vec2(t.x, -t.y)).r
+                  + texture(uShadowMap, p.xy + vec2(-t.x, t.y)).r + texture(uShadowMap, p.xy + vec2(t.x, t.y)).r);
+  return (p.z - 0.0022 > d) ? 0.72 : 1.0;   // the still render's own shadow strength
+}
 void main() {
   vec4 t = texture(uTex, vUV);
   if (t.a < 0.5) discard;
-  vec3 c = t.rgb * vCol.rgb;
+  vec3 c = t.rgb * vCol.rgb * mix(1.0, shade(vShadow), uShadowOn);
   float f = clamp((vDist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
   outColor = vec4(mix(c, uFog, f), 1.0);
 }`;
 const SVS = `#version 300 es
 in vec2 aCorner;
-uniform mat4 uVP; uniform vec3 uEye; uniform vec3 uCentre; uniform vec2 uSize; uniform vec3 uRight; uniform vec3 uUp;
-out vec2 vUV; out float vDist;
+uniform mat4 uVP; uniform mat4 uLightVP; uniform vec3 uEye;
+uniform vec3 uCentre; uniform vec2 uSize; uniform vec3 uRight; uniform vec3 uUp;
+out vec2 vUV; out float vDist; out vec4 vShadow;
 void main() {
   vec3 p = uCentre + uRight * (aCorner.x - 0.5) * uSize.x + uUp * (0.5 - aCorner.y) * uSize.y;
   vUV = vec2(aCorner.x, aCorner.y);
   vDist = distance(p, uEye);
+  vShadow = uLightVP * vec4(uCentre + uRight * (aCorner.x - 0.5) * uSize.x, 1.0);
   gl_Position = uVP * vec4(p, 1.0);
 }`;
 const SFS = `#version 300 es
 precision mediump float;
-in vec2 vUV; in float vDist;
-uniform sampler2D uTex; uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar;
+in vec2 vUV; in float vDist; in vec4 vShadow;
+uniform sampler2D uTex; uniform sampler2D uShadowMap;
+uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar; uniform float uShadowOn;
 out vec4 outColor;
+float shade(vec4 sp) {
+  vec3 p = sp.xyz / sp.w * 0.5 + 0.5;
+  if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) return 1.0;
+  vec2 t = vec2(1.0 / 2048.0, 1.0 / 2048.0) * 1.5;
+  float d = 0.25 * (texture(uShadowMap, p.xy + vec2(-t.x, -t.y)).r + texture(uShadowMap, p.xy + vec2(t.x, -t.y)).r
+                  + texture(uShadowMap, p.xy + vec2(-t.x, t.y)).r + texture(uShadowMap, p.xy + vec2(t.x, t.y)).r);
+  return (p.z - 0.004 > d) ? 0.72 : 1.0;
+}
 void main() {
   vec4 t = texture(uTex, vUV);
   if (t.a < 0.45) discard;
+  vec3 c = t.rgb * mix(1.0, shade(vShadow), uShadowOn);
   float f = clamp((vDist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
-  outColor = vec4(mix(t.rgb, uFog, f), t.a);
+  outColor = vec4(mix(c, uFog, f), t.a);
 }`;
+
+const DVS = `#version 300 es
+in vec3 aPos;
+uniform mat4 uLightVP;
+void main() { gl_Position = uLightVP * vec4(aPos, 1.0); }`;
+const DFS = `#version 300 es
+precision mediump float;
+void main() {}`;
 
 function program(vs, fs, attribs) {
   const p = gl.createProgram();
@@ -98,22 +145,23 @@ function program(vs, fs, attribs) {
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   const loc = {};
   for (const a of attribs) loc[a] = gl.getAttribLocation(p, a);
-  for (const u of ['uVP', 'uEye', 'uTex', 'uFog', 'uFogNear', 'uFogFar', 'uCentre', 'uSize', 'uRight', 'uUp']) {
+  for (const u of ['uVP', 'uLightVP', 'uEye', 'uTex', 'uShadowMap', 'uFog', 'uFogNear', 'uFogFar', 'uShadowOn', 'uCentre', 'uSize', 'uRight', 'uUp']) {
     const l = gl.getUniformLocation(p, u);
     if (l) loc[u] = l;
   }
   return { p, loc };
 }
 
-let mapProg, spriteProg, quadBuf;
+let mapProg, spriteProg, shadowProg, quadBuf;
+let shadowFB = null, shadowTex = null, lightVP = null;
+const SHADOW = 2048;
 const textures = {};
 
 function makeTexture(img) {
   const t = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, t);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-  gl.generateMipmap(gl.TEXTURE_2D);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -150,6 +198,32 @@ Promise.all([
 
   mapProg = program(VS, FS, ['aPos', 'aUV', 'aCol']);
   spriteProg = program(SVS, SFS, ['aCorner']);
+  shadowProg = program(DVS, DFS, ['aPos']);
+  lightVP = lightMatrix(header.bboxMin, header.bboxMax);
+
+  // the shadow map: the same sun the still render used, drawn once per frame from
+  // the light's point of view, then read back in both drawing passes
+  shadowTex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SHADOW, SHADOW, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  shadowFB = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFB);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTex, 0);
+  gl.drawBuffers([gl.NONE]);
+  gl.readBuffer(gl.NONE);
+  const fbStatus = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+  if (fbStatus !== gl.FRAMEBUFFER_COMPLETE) console.error('shadow framebuffer incomplete: 0x' + fbStatus.toString(16));
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  window.__shadowInfo = () => ({
+    complete: fbStatus === gl.FRAMEBUFFER_COMPLETE,
+    err: gl.getError(),
+    lightVP: Array.from(lightVP || []),
+    hasSampler: !!mapProg.loc.uShadowMap,
+  });
   quadBuf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
@@ -232,6 +306,22 @@ function camera() {
 function draw() {
   if (!ready) return;
   const cam = camera();
+
+  // pass one: the map's depth from the sun
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFB);
+  gl.viewport(0, 0, SHADOW, SHADOW);
+  gl.enable(gl.DEPTH_TEST);
+  gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(shadowProg.p);
+  gl.uniformMatrix4fv(shadowProg.loc.uLightVP, false, lightVP);
+  gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+  gl.enableVertexAttribArray(shadowProg.loc.aPos);
+  gl.vertexAttribPointer(shadowProg.loc.aPos, 3, gl.FLOAT, false, mesh.stride, 0);
+  for (const prim of mesh.prims) gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
+
+  // pass two: the map and the people, lit by the sun's shadow
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gl.viewport(0, 0, W, H);
   gl.clearColor(FOG[0], FOG[1], FOG[2], 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -245,6 +335,11 @@ function draw() {
   gl.uniform3fv(mapProg.loc.uFog, FOG);
   gl.uniform1f(mapProg.loc.uFogNear, 220);
   gl.uniform1f(mapProg.loc.uFogFar, 620);
+  gl.uniform1f(mapProg.loc.uShadowOn, FLAT ? 0 : 1);
+  gl.uniformMatrix4fv(mapProg.loc.uLightVP, false, lightVP);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+  gl.uniform1i(mapProg.loc.uShadowMap, 1);
   gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
   gl.enableVertexAttribArray(mapProg.loc.aPos);
@@ -269,6 +364,11 @@ function draw() {
   gl.uniform3fv(spriteProg.loc.uFog, FOG);
   gl.uniform1f(spriteProg.loc.uFogNear, 220);
   gl.uniform1f(spriteProg.loc.uFogFar, 620);
+  gl.uniform1f(spriteProg.loc.uShadowOn, FLAT ? 0 : 1);
+  gl.uniformMatrix4fv(spriteProg.loc.uLightVP, false, lightVP);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+  gl.uniform1i(spriteProg.loc.uShadowMap, 1);
   gl.uniform3fv(spriteProg.loc.uRight, cam.right);
   gl.uniform3fv(spriteProg.loc.uUp, cam.up);
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);

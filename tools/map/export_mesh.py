@@ -124,9 +124,17 @@ def main(glb, outdir, name):
         p['vcount'] = int(mask.sum())
     vbuf = vbuf[used]
     ibuf = remap[ibuf].astype(np.uint32)
+    allpos = vbuf['pos']
     header = json.dumps({'name': name, 'stride': vbuf.dtype.itemsize,
+                         'bboxMin': [float(x) for x in allpos.min(0)],
+                         'bboxMax': [float(x) for x in allpos.max(0)],
                          'vertexCount': int(len(vbuf)), 'indexCount': int(len(ibuf)),
                          'prims': prims, 'textures': tex_files}, indent=1).encode()
+
+    # the browser reads the index block straight out of the buffer as 32-bit
+    # words, so the header is padded to keep it 4-byte aligned
+    if len(header) % 4:
+        header = header + b' ' * (4 - len(header) % 4)
 
     with open(os.path.join(outdir, name + '-mesh.bin'), 'wb') as f:
         f.write(struct.pack('<II', len(header), vbuf.dtype.itemsize))

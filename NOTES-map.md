@@ -34,8 +34,11 @@ read out of the ROM.
 - **The camera**: it follows him. The map is no longer a picture: the map's own
   mesh and its own 26 textures are drawn live, every frame, with the camera 50
   units up and 78 back at 44 degrees, trailing him so it never snaps. Depth is
-  real, so a building hides a person standing behind it, and the map's edge is
-  never on screen.
+  real, so a building hides a person standing behind it.
+- **The lighting**: the still render's own sun, at (-0.45, 0.8, 0.4), with a
+  2048 shadow map over the whole map, four taps for a soft edge, and the same
+  0.72 shadow strength the still render used. Unlit textures times the model's
+  own vertex colours, exactly as the game shades its maps.
 - **The people's sprites**: rendered from the game's models, one view each, and
   always turned to the camera. The game turns a character to face the way he
   walks; drawing the other directions is the next step for this map.

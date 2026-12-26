@@ -1,6 +1,16 @@
 {
  "name": "crs01",
  "stride": 24,
+ "bboxMin": [
+  -229.1015625,
+  -1.9609375,
+  -221.0
+ ],
+ "bboxMax": [
+  239.171875,
+  55.171875,
+  181.0
+ ],
  "vertexCount": 3250,
  "indexCount": 5790,
  "prims": [
@@ -229,4 +239,4 @@
   "crs_yane.png",
   "crs_saku.png"
  ]
-}
+}  
