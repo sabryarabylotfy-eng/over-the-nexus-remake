@@ -197,3 +197,24 @@ is checked on a capture for the two faults before it is kept.
 crs01's chosen spot is (-148.6, 111.9): 15 cells open north, 16 south, 44 east,
 16 west, 69 units from the nearest boundary. Its four townsfolk are placed around
 it the same way as on bad01 and bad02.
+
+## The duel board's card back is not the game's texture yet
+
+The hand, the face-down cards and the set cards are drawn from a CSS card back
+(navy with a soft radial glow), because the ROM's own back has not been decoded
+yet. The candidates are `Data_arc_pac/duel2d/card_frame128_back.lz5bg` and
+`card_frame48_back.lz5bg`, plus the per-card banks `Data_arc_pac/card/
+card_5bg24x32.bin` and `card_5bg64x64.bin`. The `.lz5bg` files are LZ11-wrapped
+`NTBG` resources: the first section (`PALT`, 130 colours) parses, the graphics
+section after it does not yet, so no pixels have been taken from them. Until
+that is solved the back is drawn, not decoded, and the theme's invented "5D's"
+wordmark has been removed from it so nothing on it is a name of ours.
+
+## The hand under the real engine is unverified
+
+The board renders both hands from the engine's own state, and with a state
+supplied the near hand shows its five cards and the far hand five backs. The
+empty hands seen in earlier captures were the test harness, which stood in for
+the engine without serving its event stream, not a fault in the board. The
+engine itself is a Windows binary and cannot be run here, so this is checked
+against a supplied state only.

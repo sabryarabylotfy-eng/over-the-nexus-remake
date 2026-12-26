@@ -5,6 +5,7 @@
 <title>Yu-Gi-Oh! 5D's — Over the Nexus · Rebuilt</title>
 <link rel="icon" href="/icon.ico" sizes="any">
 <link rel="stylesheet" href="/board-theme.css">
+  <link rel="stylesheet" href="/board-layout.css">
 </head>
 <body>
 <div id="stage">
@@ -47,17 +48,18 @@
     </div>
     <div class="actions" id="actions"></div>
   </footer>
+  <button class="phase-btn" id="phase-btn" type="button" title="Next phase">
+    <span class="pb-chev">›</span>
+    <span class="pb-text"><span class="pb-turn" id="pb-turn">TURN 1</span><span class="pb-phase" id="pb-phase">Main Phase 1</span></span>
+    <span class="pb-badge" id="pb-badge">1</span>
+  </button>
+
   <div class="corner-btns">
     <button class="icon-btn" id="btn-info" type="button" title="Card info">i</button>
     <button class="icon-btn" id="btn-settings" type="button" title="Settings">⚙</button>
   </div>
 
   <aside class="sidebar">
-    <button class="phase-btn" id="phase-btn" type="button" title="Next phase">
-      <span class="pb-chev">›</span>
-      <span class="pb-text"><span class="pb-turn" id="pb-turn">TURN 1</span><span class="pb-phase" id="pb-phase">Main Phase 1</span></span>
-      <span class="pb-badge" id="pb-badge">1</span>
-    </button>
     <div class="prompt-card">
       <div class="prompt-label">ACTION</div>
       <div class="prompt-text" id="prompt-text">Waiting…</div>

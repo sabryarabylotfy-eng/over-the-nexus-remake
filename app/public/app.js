@@ -288,8 +288,8 @@ function renderBoard() {
   // that show a deck count (DS 32 near / 30 far, Tag Force 34 near / 37 far)
   // put it there, so the far side is a point mirror, not the same order.
   stack('pc-you-left', 'you', ['field', 'extra']);
-  stack('pc-you-right', 'you', ['grave', 'deck']);
-  stack('pc-opp-left', 'opp', ['deck', 'grave']);
+  stack('pc-you-right', 'you', ['grave', 'banish', 'deck']);
+  stack('pc-opp-left', 'opp', ['deck', 'banish', 'grave']);
   stack('pc-opp-right', 'opp', ['extra', 'field']);
 
   for (const [id, side, loc] of ROWS) {
@@ -598,6 +598,8 @@ function render() {
         grave.querySelector('.pile-stack').style.opacity = '0';
       } else if (img) img.remove();
     }
+    const banish = pileMap.get(`${side}:banish`);
+    if (banish) banish.querySelector('.pile-count').textContent = data.banished.length;
     if (deck) deck.querySelector('.pile-count').textContent = data.deckCount;
     if (extra) extra.querySelector('.pile-count').textContent = data.extraCount;
   }
@@ -874,8 +876,22 @@ function renderPrompt(p) {
 }
 
 /* ── boot ─────────────────────────────────────────────────── */
+// Wide or narrow is decided by the board's own displayed width, not the
+// window's: the stage is sized to the window, so what matters is how much room
+// the field ends up with. The wide layout centres a 756px field and floats a
+// 246px sidebar on the right edge, so it needs 756 + 2 * 254 = 1264px before the
+// sidebar would start eating into the field. Below that the narrow layout wins.
+const WIDE_MIN_PX = 1264;
+function setWide() {
+  const stage = document.getElementById('stage');
+  const w = stage ? stage.getBoundingClientRect().width : window.innerWidth;
+  document.documentElement.setAttribute('data-wide', w >= WIDE_MIN_PX ? '1' : '0');
+}
+window.addEventListener('resize', setWide);
+
 async function boot() {
   renderBoard();
+  setWide();
   const res = await fetch('/api/cards');
   cards = await res.json();
   const es = new EventSource('/api/events');

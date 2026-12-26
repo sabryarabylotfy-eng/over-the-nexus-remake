@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Board layout layer.
+
+   Loaded after board-theme.css and never edits it: everything here is an
+   override on top of the theme the way it was handed to us. Geometry and the
+   distinctions the mockup asks for live here; the theme keeps its colours.
+   ========================================================================== */
+
+/* 1. The play area is centred on the stage. The sidebar is lifted out of the
+      stage grid and floats on the right edge, so its width can no longer pull
+      the field off centre. */
+#stage {
+  grid-template-columns: 1fr;
+}
+/* The board's second column held a phase strip that no longer lives there; the
+   chain strip and attack beat are absolutely placed, so the field can have the
+   full width and land exactly on the stage's centre line. */
+.board { grid-template-columns: 1fr; }
+.sidebar {
+  position: absolute;
+  right: 8px;
+  top: 440px;
+  bottom: 8px;
+  width: 246px;
+  max-height: none;
+  transform: none;
+  grid-row: auto;
+  grid-column: auto;
+  padding: 0;
+}
+.sidebar .prompt-card { padding: 8px 10px; }
+.sidebar .prompt-text { min-height: 0; font-size: 12px; }
+.sidebar .inspector { flex: 1 1 auto; }
+.sidebar .log { height: 104px; }
+
+/* 6. Turn and phase pill sits beside the field, not on top of the right-hand
+      column. 400px is half the field plus the board's own padding, so the pill
+      starts exactly where the field stops. */
+.phase-btn {
+  position: absolute;
+  left: auto;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 246px;
+  z-index: 6;
+}
+
+/* 2. A clear band between the opponent's two rows and the player's two rows.
+      The field grows a fifth row that holds nothing but the seam. */
+.field {
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 34px minmax(0, 1fr) minmax(0, 1fr);
+}
+#opp-st { grid-row: 1; }
+#opp-mz { grid-row: 2; }
+#you-mz { grid-row: 4; }
+#you-st { grid-row: 5; }
+#half-opp { grid-row: 1 / span 2; }
+#half-you { grid-row: 4 / span 2; }
+#pc-opp-left, #pc-opp-right { grid-row: 1 / span 2; }
+#pc-you-left, #pc-you-right { grid-row: 4 / span 2; }
+
+/* Each player's panel is washed in its own tone, the way the mockup reads:
+   the far side cooler and greener, the near side warmer. The band between them
+   is the empty fifth row, plus the panels' own edges. */
+.half {
+  border-radius: 16px;
+}
+#half-opp {
+  background: linear-gradient(180deg, rgba(214, 226, 186, 0.34), rgba(198, 212, 168, 0.22));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.30), 0 0 0 1px rgba(0, 0, 0, 0.10);
+}
+#half-you {
+  background: linear-gradient(180deg, rgba(230, 208, 168, 0.32), rgba(214, 188, 148, 0.22));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.30), 0 0 0 1px rgba(0, 0, 0, 0.10);
+}
+
+/* 3. Monster zones and spell/trap zones do not look the same. The monster rows
+      are drawn as a heavier, filled frame; the spell/trap rows as a lighter
+      dashed frame with a wider inner margin. Both keep the theme's white line
+      and the theme's wash, only weighted differently. */
+#opp-mz .zone, #you-mz .zone {
+  --zone-outline: rgba(255, 255, 255, 0.96);
+  --zone-wash: rgba(255, 246, 214, 0.46);
+}
+#opp-mz .zone::before, #you-mz .zone::before { border-width: 3px; border-radius: 7px; }
+#opp-mz .zone::after, #you-mz .zone::after { inset: 6px; border-radius: 4px; }
+
+#opp-st .zone, #you-st .zone {
+  --zone-outline: rgba(226, 244, 255, 0.88);
+  --zone-wash: rgba(168, 212, 255, 0.26);
+}
+#opp-st .zone::before, #you-st .zone::before { border-width: 2px; border-style: dashed; border-radius: 10px; }
+#opp-st .zone::after, #you-st .zone::after { inset: 12px; border-radius: 8px; }
+
+#opp-mz .zone.vacant, #you-mz .zone.vacant { --zone-outline: rgba(255, 255, 255, 0.86); --zone-wash: rgba(255, 246, 214, 0.30); }
+#opp-st .zone.vacant, #you-st .zone.vacant { --zone-outline: rgba(226, 244, 255, 0.72); --zone-wash: rgba(168, 212, 255, 0.16); }
+#opp-mz .zone.legal, #opp-mz .zone.vacant.legal, #you-mz .zone.legal, #you-mz .zone.vacant.legal,
+#opp-st .zone.legal, #opp-st .zone.vacant.legal, #you-st .zone.legal, #you-st .zone.vacant.legal {
+  --zone-outline: #3ee7ff;
+  --zone-wash: rgba(62, 231, 255, 0.35);
+}
+
+/* 4. Portraits sit fully inside the frame. The diagonal is a chamfer cut on one
+      outer corner, so the cut lands on background and never across the face. */
+.plate .portrait {
+  width: 208px;
+  height: 236px;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.opp-plate .portrait {
+  right: 0;
+  top: 100%;
+  clip-path: polygon(0 0, 84% 0, 100% 16%, 100% 100%, 0 100%);
+}
+.you-plate .portrait {
+  left: 0;
+  bottom: 100%;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%, 0 16%);
+}
+
+/* 5. The hand: the far hand is face down, so it must actually show a back. The
+      near hand clears the portrait and stays inside the frame. */
+.opp-hand .card .c-back { display: block; }
+.opp-hand { padding: 0 208px 0 12px; }
+.you-hand { padding: 0 208px 0 208px; }
+
+/* 7. Banish pile: same slot language as the other piles, so a count reads at a
+      glance. The count is the engine's banished length. */
+.pile-slot.banish {
+  --c: #ff9d5c;
+  --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2014h40l-4%2042H16z%27/%3E%3Cpath%20d%3D%27M8%2014h48M24%2014V8h16v6%27/%3E%3C/svg%3E");
+}
+
+/* Narrow stages keep the same order but give up the side art. */
+html[data-wide="0"] .phase-btn {
+  position: absolute; left: auto; right: 6px; top: 86px;
+  width: 186px; transform: none; padding: 6px 8px; gap: 6px;
+}
+html[data-wide="0"] .phase-btn .pb-phase { font-size: 14px; }
+html[data-wide="0"] .phase-btn .pb-turn { font-size: 9px; }
+html[data-wide="0"] .sidebar {
+  position: absolute; right: 6px; top: 178px; bottom: 6px;
+  width: 186px; max-height: none; transform: none; padding: 0;
+}
+html[data-wide="0"] .sidebar .log { display: none; }
+/* narrow keeps the corner art small and inside its plate, as the theme set it */
+html[data-wide="0"] .plate .portrait {
+  position: static; width: 66px; height: 62px; clip-path: none;
+  align-self: center; object-position: 50% 10%;
+}
+html[data-wide="0"] .opp-plate, html[data-wide="0"] .you-plate { height: 62px; }
+html[data-wide="0"] .opp-hand, html[data-wide="0"] .you-hand { padding: 0 8px; }
+/* narrow: the stage keeps its second column for the floating right column, so
+   the board already stops before it. Nothing else to reserve. */
+html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 18px minmax(0, 1fr) minmax(0, 1fr); }
+
+/* The card back carries no wordmark of ours. The theme wrote "5D's" across it as
+   text; that name is ours, not the game's, so it comes off. The back art itself
+   (dark navy, radial glow) matches the mockup's own card back. */
+.c-back::after { content: none; }
+
+/* Three piles in a corner column (grave, banish, deck) stack in thirds instead
+   of spilling out of the two-row grid. */
+#pc-you-right, #pc-opp-left { grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; }
