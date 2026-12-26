@@ -198,17 +198,30 @@ crs01's chosen spot is (-148.6, 111.9): 15 cells open north, 16 south, 44 east,
 16 west, 69 units from the nearest boundary. Its four townsfolk are placed around
 it the same way as on bad01 and bad02.
 
-## The duel board's card back is not the game's texture yet
+## The duel board's card back is the game's own texture
 
-The hand, the face-down cards and the set cards are drawn from a CSS card back
-(navy with a soft radial glow), because the ROM's own back has not been decoded
-yet. The candidates are `Data_arc_pac/duel2d/card_frame128_back.lz5bg` and
-`card_frame48_back.lz5bg`, plus the per-card banks `Data_arc_pac/card/
-card_5bg24x32.bin` and `card_5bg64x64.bin`. The `.lz5bg` files are LZ11-wrapped
-`NTBG` resources: the first section (`PALT`, 130 colours) parses, the graphics
-section after it does not yet, so no pixels have been taken from them. Until
-that is solved the back is drawn, not decoded, and the theme's invented "5D's"
-wordmark has been removed from it so nothing on it is a name of ours.
+The hand, the face-down cards and the set cards draw `app/assets/cardback.png`,
+decoded from the game's own `Data_arc_pac/duel2d/card_frame128_back.lz5bg` at
+its native 96x136 pixels. Nothing is drawn or upscaled.
+
+The format is Nitro `NTBG`, and `tools/ntbg.py` decodes it:
+
+- header: `NTBG`, byte order, version, file size, header size (16), section count
+- `PALT` section: colour count, then that many RGB555 entries (index 0 is the
+  magenta transparency key)
+- a second, unnamed graphics section: map size in bytes, file-specific fields,
+  tile data size, then the tile map (`u16` per entry: index, flip bits, palette
+  bank), then the tiles
+
+In `card_frame128_back` the graphics header is 20 bytes, the map is 408 bytes
+(17 x 12 entries), the tiles are 12288 bytes, and the map's top index is 191, so
+each tile is 64 bytes: 8bpp. Twelve tiles across by seventeen down is 96 x 136.
+
+`card_frame48_back.lz5bg` is not decoded. Its graphics header is 24 bytes, its
+map is 128 bytes and its tiles are 2048 bytes, so it is 4bpp; but every offset
+that adds up to the file size renders black, which means its palette bank or
+palette location is not the same as the 128 variant's. It is not needed: the 128
+variant is the same art at the size the hand already draws.
 
 ## The hand under the real engine is unverified
 

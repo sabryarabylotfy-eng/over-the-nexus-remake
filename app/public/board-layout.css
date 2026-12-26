@@ -20,7 +20,7 @@
   position: absolute;
   right: 8px;
   top: 440px;
-  bottom: 8px;
+  bottom: auto;
   width: 246px;
   max-height: none;
   transform: none;
@@ -28,10 +28,13 @@
   grid-column: auto;
   padding: 0;
 }
-.sidebar .prompt-card { padding: 8px 10px; }
+.sidebar .prompt-card { flex: 0 0 auto; padding: 8px 10px; }
 .sidebar .prompt-text { min-height: 0; font-size: 12px; }
-.sidebar .inspector { flex: 1 1 auto; }
-.sidebar .log { height: 104px; }
+/* The inspector only has something to say while a card is under the pointer, so
+   it takes the height it needs; the duel log is always real and takes the rest
+   of the column, so the space is used instead of standing empty. */
+.sidebar .inspector { flex: 0 0 auto; max-height: 150px; }
+.sidebar .log { flex: 0 1 auto; height: auto; min-height: 0; max-height: 232px; }
 
 /* 6. Turn and phase pill sits beside the field, not on top of the right-hand
       column. 400px is half the field plus the board's own padding, so the pill
@@ -123,7 +126,10 @@
 /* 5. The hand: the far hand is face down, so it must actually show a back. The
       near hand clears the portrait and stays inside the frame. */
 .opp-hand .card .c-back { display: block; }
-.opp-hand { padding: 0 208px 0 12px; }
+/* The far hand belongs to the far side: it is right-aligned in the opponent's
+   own strip so it ends at their plate and portrait instead of floating over the
+   middle of the board. */
+.opp-hand { justify-content: flex-end; padding: 0 270px 0 12px; }
 .you-hand { padding: 0 208px 0 208px; }
 
 /* 7. Banish pile: same slot language as the other piles, so a count reads at a
@@ -141,7 +147,7 @@ html[data-wide="0"] .phase-btn {
 html[data-wide="0"] .phase-btn .pb-phase { font-size: 14px; }
 html[data-wide="0"] .phase-btn .pb-turn { font-size: 9px; }
 html[data-wide="0"] .sidebar {
-  position: absolute; right: 6px; top: 178px; bottom: 6px;
+  position: absolute; right: 6px; top: 178px; bottom: auto;
   width: 186px; max-height: none; transform: none; padding: 0;
 }
 html[data-wide="0"] .sidebar .log { display: none; }
@@ -151,7 +157,8 @@ html[data-wide="0"] .plate .portrait {
   align-self: center; object-position: 50% 10%;
 }
 html[data-wide="0"] .opp-plate, html[data-wide="0"] .you-plate { height: 62px; }
-html[data-wide="0"] .opp-hand, html[data-wide="0"] .you-hand { padding: 0 8px; }
+html[data-wide="0"] .opp-hand { justify-content: flex-end; padding: 0 8px; }
+html[data-wide="0"] .you-hand { padding: 0 8px; }
 /* narrow: the stage keeps its second column for the floating right column, so
    the board already stops before it. Nothing else to reserve. */
 html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 18px minmax(0, 1fr) minmax(0, 1fr); }
@@ -164,3 +171,14 @@ html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 1
 /* Three piles in a corner column (grave, banish, deck) stack in thirds instead
    of spilling out of the two-row grid. */
 #pc-you-right, #pc-opp-left { grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px; }
+
+/* The card back is the game's own texture: duel2d/card_frame128_back.lz5bg,
+   decoded to app/assets/cardback.png at its native 96x136 (a 12x17 map of
+   eight-pixel tiles, 8bpp, the file's own 256-entry palette). No drawing, and
+   no wordmark of ours on it. */
+.c-back {
+  background: #140d08 url(/assets/cardback.png) center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 3px;
+}
+.c-back::after { content: none; }
