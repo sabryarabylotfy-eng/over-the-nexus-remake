@@ -43,8 +43,11 @@
   position: absolute;
   left: auto;
   right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
+  /* Low, not at the vertical middle: at the middle it sat on top of the ACTION
+     prompt card, and the prompt is the one thing on that panel a player has to
+     read. Down here the column above it stays clear. */
+  bottom: 74px;
+  top: auto;
   width: 246px;
   z-index: 6;
 }
