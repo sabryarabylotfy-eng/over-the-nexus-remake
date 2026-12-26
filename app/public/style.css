@@ -29,8 +29,8 @@ html, body {
   transform-origin: center center;
   transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
   display: grid;
-  grid-template-columns: 1fr minmax(280px, 356px);
-  grid-template-rows: minmax(80px, 104px) minmax(38px, 48px) 1fr minmax(108px, 126px) minmax(80px, 104px);
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 272px);
+  grid-template-rows: minmax(74px, 96px) minmax(36px, 46px) 1fr minmax(106px, 122px) minmax(74px, 96px);
   background: radial-gradient(1300px 760px at 46% 48%, #10233c 0%, #081426 46%, #030710 100%);
   overflow: hidden;
 }
@@ -38,8 +38,7 @@ html, body {
 /* Narrow stages drop the sidebar so the board keeps its card size instead of
    everything shrinking. The prompt and log move into the board's mid strip. */
 html[data-wide="0"] #stage { grid-template-columns: 1fr; }
-html[data-wide="0"] .sidebar { display: block; }
-html[data-wide="0"] .board { grid-column: 1; }
+html[data-wide="0"] .sidebar { display: none; }
 
 .bg-glow {
   position: absolute; inset: 0; pointer-events: none;
@@ -103,7 +102,19 @@ html[data-wide="0"] .board { grid-column: 1; }
   display: grid; grid-template-columns: 1fr 54px;
   gap: 5px; padding: 6px 10px 4px;
 }
-.field { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 0.95vw, 13px); min-height: 0; }
+.field {
+  display: grid;
+  grid-template-columns: minmax(58px, 92px) minmax(0, 1fr) minmax(52px, 76px);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: clamp(7px, 0.8vw, 11px); min-height: 0;
+}
+.pile-col { display: grid; grid-template-rows: 1fr 1fr; gap: clamp(7px, 0.8vw, 11px); min-height: 0; }
+.pile-col.left { grid-column: 1; }
+.pile-col.right { grid-column: 3; }
+#pc-opp-left, #pc-opp-right { grid-row: 1 / span 2; }
+#pc-you-left, #pc-you-right { grid-row: 3 / span 2; }
+.pile-col .pile-slot { min-height: 0; }
+.pile-col .zone.field .slot-label { font-size: 8px; letter-spacing: 1.2px; }
 .mat {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: min(1120px, 100%); height: calc(100% - 14px);
@@ -122,9 +133,9 @@ html[data-wide="0"] .board { grid-column: 1; }
 
 .row {
   display: grid;
-  grid-template-columns: minmax(46px, 76px) repeat(5, minmax(58px, 112px)) minmax(58px, 112px) minmax(46px, 76px) minmax(46px, 76px);
-  gap: clamp(8px, 0.95vw, 13px);
-  justify-content: center;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(7px, 0.8vw, 11px);
+  grid-column: 2;
   align-items: stretch;
   position: relative;
 }
@@ -282,7 +293,7 @@ html[data-wide="0"] .board { grid-column: 1; }
 /* ── hands ────────────────────────────────────────────────── */
 .hand { display: flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 4; }
 .opp-hand { grid-row: 2; grid-column: 1; }
-.you-hand { grid-row: 4; grid-column: 1; padding-bottom: 4px; padding-right: 306px; }
+.you-hand { grid-row: 4; grid-column: 1; padding-bottom: 4px; }
 .opp-hand .card { position: relative; width: 40px; height: 56px; }
 .you-hand .card { position: relative; width: 86px; height: 122px; flex: none; }
 .you-hand .card .c-name { font-size: 7px; }
@@ -321,7 +332,8 @@ html[data-wide="0"] .board { grid-column: 1; }
 .sidebar {
   grid-row: 2 / 6; grid-column: 2;
   display: flex; flex-direction: column; gap: 9px;
-  padding: 8px 14px 10px 2px; position: relative; z-index: 5;
+  padding: 10px 12px 12px 8px; position: relative; z-index: 5;
+  border-left: 1px solid rgba(120, 200, 255, 0.10);
 }
 .prompt-card { background: var(--panel); border: 1px solid var(--panel-line); border-radius: 7px; padding: 10px 12px; }
 .prompt-label { font-size: 8.5px; letter-spacing: 2px; color: var(--cyan); }
@@ -490,19 +502,15 @@ html[data-wide="0"] .board { grid-column: 1; }
   box-shadow: 0 0 26px rgba(62, 231, 255, 0.20) inset;
 }
 
-/* Narrow stages: the sidebar folds away, but the prompt is how the player knows
-   what the game is asking for, so it stays - as a small card above the player's
-   HUD. The inspector and the log are the parts that go. */
-html[data-wide="0"] .sidebar { display: block; position: static; }
+/* Narrow stages keep the rail, because the rail is where the phase button and
+   the action panel live. The inspector and the log are the parts that go. */
+html[data-wide="0"] #stage { grid-template-columns: minmax(0, 1fr) minmax(176px, 200px); }
+html[data-wide="0"] .sidebar { display: flex; position: static; }
 html[data-wide="0"] .sidebar .inspector,
 html[data-wide="0"] .sidebar .log { display: none; }
-html[data-wide="0"] .sidebar .prompt-card {
-  position: absolute; right: 12px; bottom: 84px; width: 300px; z-index: 60;
-  padding: 8px 12px; background: rgba(10, 18, 32, 0.92);
-  border: 1px solid rgba(120, 200, 255, 0.28); border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
+html[data-wide="0"] .sidebar .prompt-card { position: static; width: auto; padding: 8px 10px; }
 html[data-wide="0"] .sidebar .prompt-card .prompt-text { font-size: 12px; min-height: 0; }
+html[data-wide="0"] .phase-btn { font-size: 12px; }
 
 /* While the title screen is up it is the only thing on screen: the duel board
    behind it must not bleed through. */
@@ -538,9 +546,12 @@ body.title-on #title-screen { visibility: visible !important; }
 /* A card stands over its zone: the card is the object you see, the zone is a
    marking underneath it, so the card runs past the zone top and bottom. */
 .zone > .card {
-  left: 3%; right: 3%; top: -8%; bottom: auto; height: 116%;
+  left: 50%; right: auto; top: -13%; bottom: auto;
+  transform: translateX(-50%);
+  height: 126%; width: auto; aspect-ratio: 110 / 154;
   border-radius: 3px; z-index: 3;
 }
+.zone > .card:hover { transform: translateX(-50%) translateY(-7px) scale(1.10); }
 .zone { overflow: visible; }
 
 /* No life point bar: the total is a number, the way the original shows it. */
@@ -596,10 +607,15 @@ body.title-on #title-screen { visibility: visible !important; }
 
 /* The phase button sits in the top bar, out of the play area entirely. */
 .phase-btn {
-  position: absolute; top: 50%; left: 24px; transform: translateY(-50%);
-  z-index: 60; padding: 4px 6px 4px 8px; border-radius: 22px; gap: 9px;
+  position: static; transform: none; z-index: 1; width: 100%;
+  justify-content: flex-start; padding: 7px 8px 7px 9px; border-radius: 22px; gap: 9px;
 }
 
 /* A zone with nothing in it reads as switched off. */
 .zone.vacant { --zone-outline: rgba(200, 220, 240, 0.10); --zone-wash: rgba(190, 210, 235, 0.018); }
 .zone.vacant.legal { --zone-outline: rgba(62, 231, 255, 0.9); --zone-wash: rgba(70, 170, 225, 0.22); }
+
+#opp-st { grid-row: 1; }
+#opp-mz { grid-row: 2; }
+#you-mz { grid-row: 3; }
+#you-st { grid-row: 4; }

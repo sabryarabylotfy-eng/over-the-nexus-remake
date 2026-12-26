@@ -12,11 +12,6 @@
   <div class="bg-grid"></div>
 
   <header class="hud opp" id="hud-opp">
-    <button class="phase-btn" id="phase-btn" type="button" title="Next phase">
-      <span class="pb-chev">›</span>
-      <span class="pb-text"><span class="pb-turn" id="pb-turn">TURN 1</span><span class="pb-phase" id="pb-phase">Main Phase 1</span></span>
-      <span class="pb-badge" id="pb-badge">1</span>
-    </button>
     <div class="hand-count" id="opp-handcount">5 IN HAND</div>
     <div class="plate opp-plate">
       <div class="lp-wrap"><span class="lp-lab">LP</span><span class="lp-num">8000</span></div>
@@ -29,10 +24,14 @@
   <main class="board" id="board">
     <div class="mat"></div>
     <div class="field">
+      <div class="pile-col left" id="pc-opp-left"></div>
       <section class="row zones opp-st" id="opp-st"></section>
       <section class="row zones opp-mz" id="opp-mz"></section>
+      <div class="pile-col right" id="pc-opp-right"></div>
+      <div class="pile-col left" id="pc-you-left"></div>
       <section class="row zones you-mz" id="you-mz"></section>
       <section class="row zones you-st" id="you-st"></section>
+      <div class="pile-col right" id="pc-you-right"></div>
     </div>
     <div class="chain-strip" id="chain-strip"></div>
     <div class="attack-beat" id="attack-beat"><span class="ab-who"></span><span class="ab-what"></span></div>
@@ -53,6 +52,11 @@
   </div>
 
   <aside class="sidebar">
+    <button class="phase-btn" id="phase-btn" type="button" title="Next phase">
+      <span class="pb-chev">›</span>
+      <span class="pb-text"><span class="pb-turn" id="pb-turn">TURN 1</span><span class="pb-phase" id="pb-phase">Main Phase 1</span></span>
+      <span class="pb-badge" id="pb-badge">1</span>
+    </button>
     <div class="prompt-card">
       <div class="prompt-label">ACTION</div>
       <div class="prompt-text" id="prompt-text">Waiting…</div>

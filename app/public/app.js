@@ -257,24 +257,33 @@ function pileNode(side, kind) {
 
 function renderBoard() {
   zoneMap.clear(); pileMap.clear();
+
+  // Each half of the board carries its own corner stacks: the field zone above
+  // the extra deck on the left, the graveyard above the deck on the right.
+  const stack = (id, side, kinds) => {
+    const host = document.getElementById(id);
+    if (!host) return;
+    host.innerHTML = '';
+    for (const kind of kinds) {
+      if (kind === 'field') {
+        const f = zoneNode(side, 8, 5);
+        f.classList.add('field');
+        f.appendChild(el('div', 'slot-label', 'FIELD'));
+        host.appendChild(f);
+      } else {
+        host.appendChild(pileNode(side, kind));
+      }
+    }
+  };
+  stack('pc-opp-left', 'opp', ['field', 'extra']);
+  stack('pc-opp-right', 'opp', ['grave', 'deck']);
+  stack('pc-you-left', 'you', ['field', 'extra']);
+  stack('pc-you-right', 'you', ['grave', 'deck']);
+
   for (const [id, side, loc] of ROWS) {
     const row = document.getElementById(id);
     row.innerHTML = '';
-    if (loc === 8) {
-      row.appendChild(pileNode(side, 'grave'));
-      // the field spell stands in its own zone at the left edge of the row
-      const f = zoneNode(side, 8, 5);
-      f.classList.add('field');
-      f.appendChild(el('div', 'slot-label', 'FIELD'));
-      row.appendChild(f);
-      for (let s = 0; s < 5; s++) row.appendChild(zoneNode(side, 8, s));
-      row.appendChild(pileNode(side, 'deck'));
-      row.appendChild(pileNode(side, 'extra'));
-    } else {
-      row.appendChild(el('div', 'zone spacer'));
-      for (let s = 0; s < 5; s++) row.appendChild(zoneNode(side, 4, s));
-      for (let i = 0; i < 3; i++) row.appendChild(el('div', 'zone spacer'));
-    }
+    for (let s = 0; s < 5; s++) row.appendChild(zoneNode(side, loc, s));
   }
 }
 
