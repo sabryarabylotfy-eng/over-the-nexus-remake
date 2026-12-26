@@ -1,3 +1,8 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/BarlowCondensed-Bold.ttf') format('truetype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
 /* Yu-Gi-Oh! 5D's — Over the Nexus, rebuilt: board styling.
    A fixed 1920x1080 stage scaled to the viewport, so the layout is identical on
    any screen and in screenshots. */
@@ -10,12 +15,13 @@
   --gold: #ffd166;
   --text: #e6f1ff;
   --dim: #8ea6c4;
-  --font: 'DejaVu Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Barlow Condensed', 'DejaVu Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { width: 100%; height: 100%; background: #02030a; color: var(--text); font-family: var(--font); overflow: hidden; }
+html, body {
+ width: 100%; height: 100%; background: #02030a; color: var(--text); font-family: var(--font); overflow: hidden; }
 
 #stage {
   position: absolute; top: 50%; left: 50%;
@@ -24,7 +30,7 @@ html, body { width: 100%; height: 100%; background: #02030a; color: var(--text);
   transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
   display: grid;
   grid-template-columns: 1fr minmax(280px, 356px);
-  grid-template-rows: minmax(46px, 62px) minmax(44px, 58px) 1fr minmax(118px, 136px) minmax(54px, 72px);
+  grid-template-rows: minmax(80px, 104px) minmax(38px, 48px) 1fr minmax(108px, 126px) minmax(80px, 104px);
   background: radial-gradient(1300px 760px at 46% 48%, #10233c 0%, #081426 46%, #030710 100%);
   overflow: hidden;
 }
@@ -518,15 +524,82 @@ body.title-on #title-screen { visibility: visible !important; }
 .pb-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
 .pb-turn { font-size: 10px; letter-spacing: 1.6px; color: var(--cyan); }
 .pb-phase { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
-.pb-chev { font-size: 20px; color: var(--cyan); line-height: 1; }
-
-/* A card sits inside a zone the way the reference shows it: narrower than the zone,
-   with the zone outline still visible around it. */
-.zone > .card {
-  left: 14%; right: 14%; top: -1%; bottom: auto; height: 102%;
-  border-radius: 3px;
+.pb-chev {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 15px; line-height: 1; color: #041018;
+  background: linear-gradient(120deg, #7ff4ff, #35d0ff);
 }
+.pb-badge {
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 14px; font-weight: 700; color: #0a1524; background: #eef6ff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* A card stands over its zone: the card is the object you see, the zone is a
+   marking underneath it, so the card runs past the zone top and bottom. */
+.zone > .card {
+  left: 3%; right: 3%; top: -8%; bottom: auto; height: 116%;
+  border-radius: 3px; z-index: 3;
+}
+.zone { overflow: visible; }
 
 /* No life point bar: the total is a number, the way the original shows it. */
 .lp-bar { display: none !important; }
-.lp-wrap { gap: 0; }
+.lp-wrap { gap: 12px; }
+
+/* Player plate: portrait and the life point number only, no name. */
+.hud .who, .hud .sigil { display: none !important; }
+.hud.opp { justify-content: flex-end; gap: 16px; padding: 0 12px 0 0; }
+.hud.you { justify-content: flex-start; gap: 16px; padding: 0 12px 0 0; }
+
+/* Character plate: an angled panel in the corner of the screen, the character's
+   own art inside it and the life points in large figures beside it. */
+.plate { position: relative; display: flex; align-items: center; gap: 12px; height: 100%; }
+.plate .lp-wrap { margin-left: 0; gap: 8px; align-items: baseline; }
+.plate .lp-lab { font-size: 13px; font-style: italic; letter-spacing: 1.5px; color: #dfeaf8; opacity: .9; }
+.plate .lp-num {
+  font-size: 40px; font-style: italic; font-weight: 700; letter-spacing: -0.5px;
+  min-width: 0; text-align: left; line-height: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+}
+.plate .portrait {
+  height: calc(100% + 8px); width: 78px; object-fit: cover; object-position: 50% 2%;
+  align-self: flex-end; flex: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+}
+.opp-plate {
+  padding: 0 14px 0 30px;
+  clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(120deg, rgba(255, 62, 165, 0.30), rgba(150, 24, 104, 0.34) 55%, rgba(30, 10, 26, 0.72));
+  border-left: 2px solid rgba(255, 130, 195, 0.55);
+  box-shadow: inset 0 0 26px rgba(255, 62, 165, 0.18);
+}
+.you-plate {
+  padding: 0 30px 0 14px;
+  clip-path: polygon(0 0, 91% 0, 100% 100%, 0 100%);
+  background: linear-gradient(240deg, rgba(62, 231, 255, 0.26), rgba(24, 104, 168, 0.34) 55%, rgba(8, 18, 34, 0.72));
+  border-right: 2px solid rgba(120, 220, 255, 0.55);
+  box-shadow: inset 0 0 26px rgba(62, 231, 255, 0.16);
+}
+
+/* Round icon buttons in the corner of the screen. */
+.corner-btns { position: absolute; right: 14px; bottom: 12px; display: flex; gap: 8px; z-index: 40; }
+.icon-btn {
+  width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; font: inherit; font-size: 15px; font-weight: 700;
+  color: #d8ecff; background: rgba(10, 22, 38, 0.88);
+  border: 1px solid rgba(120, 190, 240, 0.42);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+.icon-btn:hover { color: #041018; background: linear-gradient(120deg, #7ff4ff, #35d0ff); border-color: transparent; }
+
+/* The phase button sits in the top bar, out of the play area entirely. */
+.phase-btn {
+  position: absolute; top: 50%; left: 24px; transform: translateY(-50%);
+  z-index: 60; padding: 4px 6px 4px 8px; border-radius: 22px; gap: 9px;
+}
+
+/* A zone with nothing in it reads as switched off. */
+.zone.vacant { --zone-outline: rgba(200, 220, 240, 0.10); --zone-wash: rgba(190, 210, 235, 0.018); }
+.zone.vacant.legal { --zone-outline: rgba(62, 231, 255, 0.9); --zone-wash: rgba(70, 170, 225, 0.22); }

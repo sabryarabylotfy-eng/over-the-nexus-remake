@@ -12,25 +12,22 @@
   <div class="bg-grid"></div>
 
   <header class="hud opp" id="hud-opp">
-    <div class="sigil">JA</div>
-    <div class="who">
-      <div class="name">JACK ATLAS</div>
-      <div class="sub">The Master of Faster</div>
-    </div>
-    <div class="lp-wrap">
-      <div class="lp-num">8000</div>
-    </div>
+    <button class="phase-btn" id="phase-btn" type="button" title="Next phase">
+      <span class="pb-chev">›</span>
+      <span class="pb-text"><span class="pb-turn" id="pb-turn">TURN 1</span><span class="pb-phase" id="pb-phase">Main Phase 1</span></span>
+      <span class="pb-badge" id="pb-badge">1</span>
+    </button>
     <div class="hand-count" id="opp-handcount">5 IN HAND</div>
+    <div class="plate opp-plate">
+      <div class="lp-wrap"><span class="lp-lab">LP</span><span class="lp-num">8000</span></div>
+      <img class="portrait" src="/story/hd/bu202.webp" alt="">
+    </div>
   </header>
 
   <div class="hand opp-hand" id="opp-hand"></div>
 
   <main class="board" id="board">
     <div class="mat"></div>
-    <button class="phase-btn" id="phase-btn" type="button" title="Next phase">
-      <span class="pb-text"><span class="pb-turn" id="pb-turn">TURN 1</span><span class="pb-phase" id="pb-phase">Main Phase 1</span></span>
-      <span class="pb-chev">›</span>
-    </button>
     <div class="field">
       <section class="row zones opp-st" id="opp-st"></section>
       <section class="row zones opp-mz" id="opp-mz"></section>
@@ -44,16 +41,16 @@
   <div class="hand you-hand" id="you-hand"></div>
 
   <footer class="hud you" id="hud-you">
-    <div class="sigil you">YU</div>
-    <div class="who">
-      <div class="name">YUSEI FUDO</div>
-      <div class="sub" id="you-sub">Signer of the Crimson Dragon</div>
-    </div>
-    <div class="lp-wrap">
-      <div class="lp-num">8000</div>
+    <div class="plate you-plate">
+      <img class="portrait you" src="/story/hd/bu123.webp" alt="">
+      <div class="lp-wrap"><span class="lp-lab">LP</span><span class="lp-num">8000</span></div>
     </div>
     <div class="actions" id="actions"></div>
   </footer>
+  <div class="corner-btns">
+    <button class="icon-btn" id="btn-info" type="button" title="Card info">i</button>
+    <button class="icon-btn" id="btn-settings" type="button" title="Settings">⚙</button>
+  </div>
 
   <aside class="sidebar">
     <div class="prompt-card">

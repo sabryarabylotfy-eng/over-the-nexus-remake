@@ -239,7 +239,7 @@ const ROWS = [
 ];
 
 function zoneNode(side, loc, seq) {
-  const z = el('div', 'zone');
+  const z = el('div', 'zone vacant');
   z.dataset.side = side; z.dataset.loc = loc; z.dataset.seq = seq;
   z.addEventListener('click', () => onZoneClick(side, loc, seq));
   zoneMap.set(`${side}:${loc}:${seq}`, z);
@@ -262,11 +262,12 @@ function renderBoard() {
     row.innerHTML = '';
     if (loc === 8) {
       row.appendChild(pileNode(side, 'grave'));
-      for (let s = 0; s < 5; s++) row.appendChild(zoneNode(side, 8, s));
+      // the field spell stands in its own zone at the left edge of the row
       const f = zoneNode(side, 8, 5);
       f.classList.add('field');
       f.appendChild(el('div', 'slot-label', 'FIELD'));
       row.appendChild(f);
+      for (let s = 0; s < 5; s++) row.appendChild(zoneNode(side, 8, s));
       row.appendChild(pileNode(side, 'deck'));
       row.appendChild(pileNode(side, 'extra'));
     } else {
@@ -563,6 +564,7 @@ function render() {
     const label = z.querySelector('.slot-label');
     z.innerHTML = '';
     if (label) z.appendChild(label);
+    z.classList.toggle('vacant', !c);
     if (c) {
       const node = cardEl(c);
       node.addEventListener('click', (ev) => { ev.stopPropagation(); onZoneClick(side, Number(loc), Number(seq)); });
@@ -608,6 +610,8 @@ function render() {
   const pbPhase = document.getElementById('pb-phase');
   if (pbTurn) pbTurn.textContent = `TURN ${view.turn}` + (view.turnPlayer === 0 ? ' · YOURS' : " · JACK'S");
   if (pbPhase) pbPhase.textContent = view.phaseName || '';
+  const pbBadge = document.getElementById('pb-badge');
+  if (pbBadge) pbBadge.textContent = String(view.turn);
   renderPiles();
   const chain = document.getElementById('chain-strip');
   chain.innerHTML = '';
