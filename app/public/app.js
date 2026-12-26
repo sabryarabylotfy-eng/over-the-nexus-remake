@@ -112,7 +112,7 @@ function cardEl(c, opts = {}) {
 /* ── the duel view ────────────────────────────────────────────
    The native host sends raw engine state (state, snapshot, log); everything
    the board needs is derived here, so the server stays small. */
-const PHASES = { 1: 'Draw', 2: 'Standby', 4: 'Main 1', 8: 'Battle', 16: 'Main 2', 32: 'End' };
+const PHASES = { 1: 'Draw Phase', 2: 'Standby Phase', 4: 'Main Phase 1', 8: 'Battle Phase', 16: 'Main Phase 2', 32: 'End Phase' };
 const nameOf = (code) => cards[String(code)]?.n ?? `#${code}`;
 
 function describe(descStr) {
@@ -501,6 +501,8 @@ function showAttackBeat(text) {
 let revealedLog = [];
 let logTimer = null;
 
+document.body.classList.add('title-on');
+
 function render() {
   if (!view) return;
   const you = view.you, opp = view.opp;
@@ -602,9 +604,10 @@ function render() {
   });
 
   // turn / phase / chain
-  document.getElementById('turn-num').textContent = view.turn;
-  document.getElementById('turn-who').textContent = view.turnPlayer === 0 ? 'YOURS' : "JACK'S";
-  for (const s of document.querySelectorAll('.phase-rail span')) s.classList.toggle('on', Number(s.dataset.p) === view.phase);
+  const pbTurn = document.getElementById('pb-turn');
+  const pbPhase = document.getElementById('pb-phase');
+  if (pbTurn) pbTurn.textContent = `TURN ${view.turn}` + (view.turnPlayer === 0 ? ' · YOURS' : " · JACK'S");
+  if (pbPhase) pbPhase.textContent = view.phaseName || '';
   renderPiles();
   const chain = document.getElementById('chain-strip');
   chain.innerHTML = '';
@@ -774,13 +777,27 @@ async function boot() {
     try {
       view = buildView(JSON.parse(ev.data));
       picked = [];
+      streamDrops = 0;
       render();
     } catch (err) { console.error(err); }
   };
+  let streamDrops = 0;
   es.onerror = () => {
+    // A single drop is routine (the stream reconnects on its own). Keep the last
+    // prompt on screen and only say anything once the link is really gone.
+    streamDrops++;
+    if (streamDrops < 3) return;
     const t = document.getElementById('prompt-text');
     if (t) t.textContent = 'Reconnecting to the duel…';
   };
+  const phaseBtn = document.getElementById('phase-btn');
+  if (phaseBtn) phaseBtn.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    const p = view && view.pending;
+    if (!p || p.kind !== 'idle') return;         // the engine is asking something else
+    if (p.toBattle) { send({ action: 'battle' }); return; }
+    if (p.toEnd) { send({ action: 'end' }); return; }
+  });
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) closeMenu(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'r' || e.key === 'R') restart();
@@ -809,6 +826,7 @@ boot();
   ts.addEventListener('click', (e) => {
     const b = e.target.closest('.ts-item');
     if (!b) return;
+    document.body.classList.remove('title-on');
     if (b.dataset.go === 'story') { location.href = '/story.html'; return; }
     hide();
   });
