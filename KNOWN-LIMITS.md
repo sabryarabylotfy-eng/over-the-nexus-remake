@@ -3,6 +3,20 @@
 Things this build does not do, and why. Newest first. Anything here was hit while
 building it, not guessed.
 
+## The title screen is the game's own frame, and a modern one is wanted later
+
+The title is `title/title-rest.png`: the handheld's own 256x192 screen at 4x, drawn
+at exactly 1024x768 and scaled only in whole multiples, nearest neighbour, letterboxed
+in black beyond that. Nothing is drawn over it and nothing is redrawn. It is the frame
+the game ships with, road, D-Wheels, wing banner, Wi-Fi row and copyright lines
+included.
+
+The user has asked for a modern title in his own words once the original has been
+studied properly ("حتي تتعلم اكثر تعمل واحده بستايل حديث"). That is a later piece of
+work, not started: it needs the original's composition measured first - where the
+logo lockup sits, how the rows are placed, what the wing banner does on selection -
+so that a new one can be built on the same layout instead of an invented one.
+
 ## Open question: a click on a card in hand
 
 Clicking a card in the player's hand did not open the action menu against the
