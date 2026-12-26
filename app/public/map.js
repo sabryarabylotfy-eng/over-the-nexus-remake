@@ -405,7 +405,11 @@ function draw() {
   gl.enable(gl.DEPTH_TEST);
   gl.disable(gl.BLEND);
 
-  // the map, one draw per texture the model uses
+  // the map, one draw per texture the model uses. Back faces are dropped here
+  // only: the game never draws the inside of a wall, and the people are
+  // camera-facing quads whose winding the cull would remove.
+  gl.enable(gl.CULL_FACE);
+  gl.cullFace(gl.BACK);
   gl.useProgram(mapProg.p);
   gl.uniformMatrix4fv(mapProg.loc.uVP, false, cam.vp);
   gl.uniform3fv(mapProg.loc.uEye, cam.eye);
@@ -441,6 +445,7 @@ function draw() {
   }
 
   // the people: camera-facing quads, depth tested, so a building hides them
+  gl.disable(gl.CULL_FACE);
   gl.useProgram(spriteProg.p);
   gl.uniformMatrix4fv(spriteProg.loc.uVP, false, cam.vp);
   gl.uniform3fv(spriteProg.loc.uEye, cam.eye);
