@@ -30,7 +30,7 @@ html, body {
   transform: translate(-50%, -50%) scale(var(--stage-scale, 1));
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 272px);
-  grid-template-rows: minmax(74px, 96px) minmax(36px, 46px) 1fr minmax(106px, 122px) minmax(74px, 96px);
+  grid-template-rows: minmax(66px, 84px) minmax(34px, 40px) 1fr minmax(96px, 108px) minmax(66px, 84px);
   background: radial-gradient(1300px 760px at 46% 48%, #10233c 0%, #081426 46%, #030710 100%);
   overflow: hidden;
 }
@@ -104,20 +104,22 @@ html[data-wide="0"] .sidebar { display: none; }
 }
 .field {
   display: grid;
-  grid-template-columns: minmax(58px, 92px) minmax(0, 1fr) minmax(52px, 76px);
+  grid-template-columns: minmax(80px, 104px) repeat(5, minmax(0, 98px)) minmax(80px, 104px);
   grid-template-rows: repeat(4, minmax(0, 1fr));
-  gap: clamp(7px, 0.8vw, 11px); min-height: 0;
+  gap: clamp(9px, 0.9vw, 13px);
+  justify-content: center; min-height: 0;
+  width: 100%; max-width: 756px; margin: 0 auto;
 }
-.pile-col { display: grid; grid-template-rows: 1fr 1fr; gap: clamp(7px, 0.8vw, 11px); min-height: 0; }
+.pile-col { display: grid; grid-template-rows: 1fr 1fr; gap: clamp(10px, 1.1vw, 16px); min-height: 0; }
 .pile-col.left { grid-column: 1; }
-.pile-col.right { grid-column: 3; }
+.pile-col.right { grid-column: 7; }
 #pc-opp-left, #pc-opp-right { grid-row: 1 / span 2; }
 #pc-you-left, #pc-you-right { grid-row: 3 / span 2; }
 .pile-col .pile-slot { min-height: 0; }
 .pile-col .zone.field .slot-label { font-size: 8px; letter-spacing: 1.2px; }
 .mat {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: min(1120px, 100%); height: calc(100% - 14px);
+  width: min(778px, 100%); height: calc(100% - 14px);
   border-radius: 18px;
   background:
     radial-gradient(700px 300px at 50% 50%, rgba(38, 92, 150, 0.30), rgba(9, 18, 32, 0.55) 70%),
@@ -134,8 +136,8 @@ html[data-wide="0"] .sidebar { display: none; }
 .row {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(7px, 0.8vw, 11px);
-  grid-column: 2;
+  gap: clamp(10px, 1.1vw, 16px);
+  grid-column: 2 / span 5;
   align-items: stretch;
   position: relative;
 }
@@ -546,9 +548,9 @@ body.title-on #title-screen { visibility: visible !important; }
 /* A card stands over its zone: the card is the object you see, the zone is a
    marking underneath it, so the card runs past the zone top and bottom. */
 .zone > .card {
-  left: 50%; right: auto; top: -13%; bottom: auto;
+  left: 50%; right: auto; top: 0; bottom: 0;
   transform: translateX(-50%);
-  height: 126%; width: auto; aspect-ratio: 110 / 154;
+  height: 100%; width: auto; aspect-ratio: 110 / 154;
   border-radius: 3px; z-index: 3;
 }
 .zone > .card:hover { transform: translateX(-50%) translateY(-7px) scale(1.10); }
