@@ -12,7 +12,7 @@ Needs torch, torchvision, basicsr and realesrgan, and the weights at
 """
 import sys, os, types, argparse, time
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 # basicsr imports a module newer torchvision dropped; give it the one function it wants.
 import torchvision.transforms.functional as TF
@@ -59,9 +59,12 @@ def main(src, dst, limit=None, scale=4):
             big = Image.fromarray(out)
         else:
             big = rgb.resize((rgb.width * scale, rgb.height * scale), Image.LANCZOS)
+        # A synthesised edge is what makes a cut-out fringe, so the mask is never the
+        # model's: it is the game's own mask, scaled nearest, so a hard edge stays hard.
+        # The colour is then sharpened back to the contrast the game's own pixels have
+        # at the same on-screen size, because a 4x image resampled down is softer.
+        big = big.filter(ImageFilter.UnsharpMask(radius=1.6, percent=95, threshold=0))
         if alpha is not None:
-            # the alpha is a mask the map's own cut-outs use; it is not detail, so it
-            # is scaled straight rather than run through the model
             a = alpha.resize(big.size, Image.NEAREST)
             big = big.convert('RGBA')
             big.putalpha(a)
