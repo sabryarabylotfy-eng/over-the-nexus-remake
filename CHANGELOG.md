@@ -2,6 +2,11 @@
 
 One entry per build, newest first. Each line is a change, not a task.
 
+## Build 34
+- Clicking a card in your hand always opens the command menu now, even when only one move is legal. It used to play the card straight away in that case, so a click meant to look at the options summoned the monster or activated the spell instead.
+- The board writes a log next to the exe: what the engine answered, how many cards its card table held, when the duel stream dropped, and any error in the page itself. A duel that breaks now leaves a file to read instead of a description to ask for.
+- The board says so on screen when the engine's card table or its duel state could not be read, instead of leaving an empty or frozen board.
+
 ## Build 33
 - The game opens in its own window. OverTheNexus.exe starts the server and the deck writer itself, then shows the game with no browser involved: no address bar, no tabs, no menu. Closing the window stops both processes, so there is one thing to start and one thing to close.
 - The window is drawn by Chromium carried inside the game in `runtime/`. Nothing has to be installed on the machine, no runtime is downloaded, and the game makes no network request at runtime: every path it opens is inside its own folder.

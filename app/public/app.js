@@ -481,7 +481,30 @@ function pickIndex(index) {
 // That reply used to be dropped on the floor, which is why a refused move looked
 // exactly like a dead button. It is now printed, in the prompt card and the log.
 let lastEngineReply = '';
+
+// A page cannot write a file, so every event worth keeping is posted to the deck
+// writer, which appends it to OverTheNexus.log next to the exe. If the duel breaks
+// on a machine we cannot see, that file is the evidence: what the engine said, what
+// the board did, and what failed to load.
+const DIAG_URL = 'http://127.0.0.1:8788/log';
+let diagBroken = false;
+function diag(text) {
+  if (diagBroken) return;
+  try {
+    fetch(DIAG_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'text/plain' },
+      body: String(text).slice(0, 4000),
+      keepalive: true,
+    }).catch(() => { diagBroken = true; });
+  } catch (e) { diagBroken = true; }
+}
+window.addEventListener('error', (e) => diag(`page error: ${e.message} at ${e.filename}:${e.lineno}`));
+window.addEventListener('unhandledrejection', (e) => diag(`page rejected: ${e.reason && (e.reason.message || e.reason)}`));
+diag(`board started at ${location.pathname}${location.search}`);
+
 function engineSaid(text, bad) {
+  diag(`engine ${bad ? 'refused' : 'said'}: ${text}`);
   lastEngineReply = text;
   const t = document.getElementById('prompt-text');
   if (t) { t.textContent = text; t.classList.toggle('bad', !!bad); }
@@ -902,8 +925,18 @@ window.addEventListener('resize', setWide);
 async function boot() {
   renderBoard();
   setWide();
-  const res = await fetch('/api/cards');
-  cards = await res.json();
+  let res;
+  try {
+    res = await fetch('/api/cards');
+    cards = await res.json();
+    diag(`card table loaded: ${Object.keys(cards).length} cards`);
+  } catch (e) {
+    // Without the card table the board cannot draw a single card. Say so on the
+    // screen and in the log instead of showing an empty board.
+    engineSaid(`The engine did not send its card table: ${e.message}`, true);
+    diag(`card table failed: ${e.message}`);
+    return;
+  }
   const es = new EventSource('/api/events');
   es.onmessage = (ev) => {
     try {
@@ -911,13 +944,19 @@ async function boot() {
       picked = [];
       streamDrops = 0;
       render();
-    } catch (err) { console.error(err); }
+    } catch (err) {
+      // A state the board cannot read is the failure most worth having on disk.
+      console.error(err);
+      diag(`could not read the engine's state: ${err.message}`);
+      engineSaid(`The engine sent a state the board could not read: ${err.message}`, true);
+    }
   };
   let streamDrops = 0;
   es.onerror = () => {
     // A single drop is routine (the stream reconnects on its own). Keep the last
     // prompt on screen and only say anything once the link is really gone.
     streamDrops++;
+    diag(`duel stream dropped (${streamDrops})`);
     if (streamDrops < 3) return;
     const t = document.getElementById('prompt-text');
     if (t) t.textContent = 'Reconnecting to the duel…';

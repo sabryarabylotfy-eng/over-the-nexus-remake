@@ -33,6 +33,7 @@ const maxBody = 2 << 20 // a 60-card deck is a few hundred bytes; 2 MB is genero
 
 type server struct {
 	dir  string
+	log  string        // the game's log file, next to the exe
 	mu   sync.Mutex
 	last time.Time
 }
@@ -178,16 +179,64 @@ func (s *server) handleSave(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "file": shown, "bytes": len(text)})
 }
 
+
+// /log is how the game's own page leaves evidence on disk. A browser page cannot
+// write a file, and the duel runs in a page, so the page posts one line per event
+// here and this appends it to the log the launcher and the engine already write.
+// Nothing but text is accepted, the body is capped, and a request from anywhere
+// but this machine is refused like the deck route.
+func (s *server) handleLog(w http.ResponseWriter, r *http.Request) {
+	s.touch()
+	if r.Method != http.MethodPost {
+		http.Error(w, "POST only", http.StatusMethodNotAllowed)
+		return
+	}
+	if !originAllowed(r) {
+		http.Error(w, "loopback pages only", http.StatusForbidden)
+		return
+	}
+	// The page runs on the game's own port, which is a different origin from this
+	// one, so the browser will not let it read the answer without this. The request
+	// itself arrives either way; this is what stops the page thinking it failed.
+	if o := r.Header.Get("Origin"); o != "" {
+		w.Header().Set("Access-Control-Allow-Origin", o)
+		w.Header().Set("Vary", "Origin")
+	}
+	body, err := io.ReadAll(io.LimitReader(r.Body, 8<<10))
+	if err != nil {
+		http.Error(w, "unreadable body", http.StatusBadRequest)
+		return
+	}
+	text := strings.TrimSpace(string(body))
+	if text == "" {
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+		return
+	}
+	if s.log != "" {
+		if f, err := os.OpenFile(s.log, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644); err == nil {
+			for _, line := range strings.Split(text, "\n") {
+				if line = strings.TrimSpace(line); line != "" {
+					fmt.Fprintf(f, "%s  board: %s\n", time.Now().Format("2006-01-02 15:04:05"), line)
+				}
+			}
+			f.Close()
+		}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
 func main() {
 	port := flag.Int("port", 8788, "loopback port to listen on")
 	dir := flag.String("dir", filepath.Join("app", "decks"), "folder the .ydk files are written to")
 	idle := flag.Duration("idle", 3*time.Hour, "exit after this long with no request")
+	logPath := flag.String("log", "", "file the game's page appends its log lines to")
 	flag.Parse()
 
-	s := &server{dir: *dir, last: time.Now()}
+	s := &server{dir: *dir, log: *logPath, last: time.Now()}
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", s.handleHealth)
 	mux.HandleFunc("/save", s.handleSave)
+	mux.HandleFunc("/log", s.handleLog)
 
 	addr := fmt.Sprintf("127.0.0.1:%d", *port)
 	ln, err := net.Listen("tcp", addr)

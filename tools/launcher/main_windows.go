@@ -112,7 +112,8 @@ func startServers(lg *logFile, base string) (int, func()) {
 
 	decks := filepath.Join(base, decksExe)
 	if _, err := os.Stat(decks); err == nil {
-		d := exec.Command(decks, "--port", fmt.Sprint(deckPort), "--dir", filepath.Join(base, "app", "decks"), "--idle", "3h")
+		d := exec.Command(decks, "--port", fmt.Sprint(deckPort), "--dir", filepath.Join(base, "app", "decks"),
+			"--idle", "3h", "--log", filepath.Join(base, logName))
 		d.Dir = base
 		d.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000}
 		if err := d.Start(); err != nil {
