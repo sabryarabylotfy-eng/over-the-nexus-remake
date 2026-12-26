@@ -525,3 +525,7 @@ body.title-on #title-screen { visibility: visible !important; }
   left: 16%; right: 16%; top: 2%; bottom: 2%;
   border-radius: 3px;
 }
+
+/* No life point bar: the total is a number, the way the original shows it. */
+.lp-bar { display: none !important; }
+.lp-wrap { gap: 0; }
