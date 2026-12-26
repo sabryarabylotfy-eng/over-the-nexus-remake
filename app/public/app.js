@@ -511,7 +511,13 @@ window.addEventListener('error', (e) => diag(`page error: ${e.message} at ${e.fi
 window.addEventListener('unhandledrejection', (e) => diag(`page rejected: ${e.reason && (e.reason.message || e.reason)}`));
 diag(`board started at ${location.pathname}${location.search}`);
 
+// In demo mode there is no engine, so nothing may say there is one: a capture of
+// the demo has to read as a demo.
+const DEMO = /[?&]demo=1/.test(location.search);
+
 function engineSaid(text, bad) {
+  if (DEMO) text = text.replace(/^Engine (took|refused|did not answer)/, 'Demo $1')
+                      .replace(/^The engine/, 'The demo');
   diag(`engine ${bad ? 'refused' : 'said'}: ${text}`);
   lastEngineReply = text;
   const t = document.getElementById('prompt-text');

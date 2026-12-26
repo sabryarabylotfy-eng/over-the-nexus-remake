@@ -52,6 +52,9 @@ done
 ( cd "$OUT" && tar -xf app/data.tar.xz && rm -f app/data.tar.xz )
 copy "$ROOT/app/public/icon.ico" "$OUT/OverTheNexus.ico"
 sed -i "s/build [0-9][0-9]*/build $N/" "$OUT/READ-ME.txt"
+# The demo board is a test surface, not part of the game: it never ships.
+rm -f "$OUT/app/public/demo.js" "$OUT/app/public/demo-cards.json"
+sed -i '/src="\/demo.js"/d' "$OUT/app/public/index.html"
 find "$OUT" -name "__*.html" -delete
 rm -f "$ZIP"
 ( cd "$OUT" && zip -r -q "$ZIP" . )
