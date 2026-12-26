@@ -70,9 +70,10 @@
 
   <div id="title-screen">
     <div class="ts-art"></div>
-    <img class="ts-logo" src="/title/title-logo.png" alt="">
-    <button class="ts-item" data-go="story" style="--x:50.1%;--y:25.7%;--w:32.9%;--h:7.0%">NEW GAME</button>
-    <button class="ts-item" data-go="board" style="--x:47.4%;--y:41.3%;--w:41.0%;--h:10.5%">CONTINUE</button>
+    <!-- the clean frame carries the game's own logo, so nothing is drawn over it -->
+    <button class="ts-item" data-go="story" style="--x:50.0%;--y:58.3%;--w:22.0%;--h:6.4%">NEW GAME</button>
+    <div class="ts-credit"><span>©1996 KAZUKI TAKAHASHI</span><span>©2008 NAS·TV TOKYO</span></div>
+    <button class="ts-item" data-go="board" style="--x:50.0%;--y:70.2%;--w:20.0%;--h:6.4%">CONTINUE</button>
   </div>
   <div class="menu" id="menu" hidden></div>
   <div class="banner" id="banner" hidden></div>

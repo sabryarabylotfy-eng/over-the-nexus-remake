@@ -496,7 +496,10 @@ html[data-wide="0"] .sidebar { display: none; }
 
 #title-screen .ts-art {
   position: absolute; inset: 0;
-  background: #04060c url('/title/title-rest.png') center center / contain no-repeat;
+  /* The clean title frame is 16:9 and the stage is 4:3. Cover, not contain: the
+     menu sits in the middle third, the edges are sky and road, and a full-bleed
+     4:3 frame is what the handheld screen did. Nothing is drawn on top of it. */
+  background: #04060c url('/title/title-screen.png') center center / cover no-repeat;
 }
 /* The logo belongs to the intro: it comes in, holds, then leaves, and the menu
    is left exactly as the original's resting frame shows it. */
@@ -514,6 +517,14 @@ html[data-wide="0"] .sidebar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   #title-screen .ts-logo { animation: none; opacity: 0; }
 }
+.ts-credit {
+  position: absolute; left: 50%; bottom: 2.2%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 11px; letter-spacing: 0.6px; color: #dfe9f5;
+  text-shadow: 0 1px 0 #000, 0 0 6px rgba(0,0,0,0.9); pointer-events: none;
+}
+.ts-credit span { white-space: nowrap; }
+
 .ts-item {
   position: absolute; left: var(--x, 50%); top: var(--y);
   width: var(--w); height: var(--h, 7.2%);
