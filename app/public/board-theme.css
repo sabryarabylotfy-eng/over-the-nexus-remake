@@ -398,9 +398,11 @@ html[data-wide="0"] .sidebar { display: none; }
 .log {
   height: 196px; overflow-y: auto; background: var(--panel); border: 1px solid var(--panel-line);
   border-radius: 7px; padding: 8px 10px; font-size: 10.5px; line-height: 1.55;
-  display: flex; flex-direction: column; gap: 2px;
+  /* Block, not a flex column: as a flex column the newest line sat flush
+     against the scroll edge and the top line was cut through the middle. */
+  display: block;
 }
-.log .l { color: #a8bdd4; }
+.log .l { color: #a8bdd4; margin-bottom: 2px; }
 .log .l.turn { color: var(--gold); font-weight: 700; letter-spacing: 1px; margin-top: 3px; }
 .log .l.phase { color: #6e8aa6; font-size: 9px; letter-spacing: 1.3px; }
 .log .l.summon { color: #8fe3ff; }

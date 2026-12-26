@@ -878,6 +878,13 @@ function renderPrompt(p) {
   }
 
   let msg = PROMPTS[p.kind] ?? 'Choose.';
+  // The pill and the prompt have to agree: the prompt used to say "Main Phase"
+  // whatever phase it was, so a Standby turn showed both at once.
+  if (p.kind === 'idle') {
+    msg = (view.phaseName === 'Main Phase 1' || view.phaseName === 'Main Phase 2')
+      ? `${view.phaseName} — summon, set or activate, then go to battle.`
+      : `${view.phaseName || 'Your move'} — move on when you are ready.`;
+  }
   if (p.kind === 'effectYesNo' || p.kind === 'yesNo') msg = p.text || PROMPTS[p.kind];
   if (p.kind === 'place' && p.count > 1) msg = `Choose ${p.count} zones.`;
   if (['card', 'tribute', 'unselectCard', 'sum'].includes(p.kind)) msg = `${PROMPTS[p.kind]} (${p.min}–${p.max})`;
