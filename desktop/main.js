@@ -12,6 +12,25 @@
 const { app, BrowserWindow, Menu, screen, shell } = require('electron');
 const path = require('node:path');
 
+// Nothing the window writes leaves the game's own folder: the browser profile,
+// its cache and its storage all live beside the exe rather than in the user's
+// AppData, so the game stays one folder you can move or delete.
+try {
+  app.setPath('userData', path.join(__dirname, '..', 'window-data'));
+} catch (e) {
+  // a profile folder that cannot be set is not a reason to refuse to start
+}
+
+// And nothing the window does reaches the network. These switches turn off the
+// parts of Chromium that talk to the internet on their own - component updates,
+// background networking, ping tracking - so the only address the game ever uses
+// is the loopback server it started itself.
+app.commandLine.appendSwitch('disable-background-networking');
+app.commandLine.appendSwitch('disable-component-update');
+app.commandLine.appendSwitch('no-pings');
+app.commandLine.appendSwitch('disable-domain-reliability');
+app.commandLine.appendSwitch('disable-sync');
+
 // A second copy of the game is another window on the same server; the first one
 // owns the single instance so the two never fight over the profile folder.
 if (!app.requestSingleInstanceLock()) {

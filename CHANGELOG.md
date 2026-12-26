@@ -2,6 +2,13 @@
 
 One entry per build, newest first. Each line is a change, not a task.
 
+## Build 33
+- The game opens in its own window. OverTheNexus.exe starts the server and the deck writer itself, then shows the game with no browser involved: no address bar, no tabs, no menu. Closing the window stops both processes, so there is one thing to start and one thing to close.
+- The window is drawn by Chromium carried inside the game in `runtime/`. Nothing has to be installed on the machine, no runtime is downloaded, and the game makes no network request at runtime: every path it opens is inside its own folder.
+- OverTheNexus.vbs still works and is now the fallback as well: if the carried renderer is missing or will not start, the launcher opens the game in Microsoft Edge app mode, and failing that in the default browser.
+- A monster in defence lies on its side, keyed off the engine's own position byte, and keeps the card's 110:154 shape inside its zone instead of stretching. Spell and trap cards stay upright, and the SET badge no longer turns with the card.
+- Board backgrounds: a still or a short looping clip behind the board, chosen by the same character key the music uses, with `default.<ext>` for keys without art and `?bg=<key>` to choose one by hand. A build with no art in `themes/bg/` looks exactly as it did before.
+
 ## Build 32
 - The game opens on Crash Town, South Gate (crs01), the map a new game writes into the save. It is drawn from the map's own geometry and textures through apicula, with 4x upscaled textures, 2x supersampling and a shadow map.
 - Walking on that map with the arrow keys or WASD, with collision taken from the map's own floor geometry. The screen says in words that the walkable area is derived, not from the game's scripts.
