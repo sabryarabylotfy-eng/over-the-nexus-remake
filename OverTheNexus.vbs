@@ -9,7 +9,7 @@
 ' writes why to OverTheNexus.log. It never shows an error instead of starting.
 
 Option Explicit
-Dim fso, sh, base, exePath, logPath, port, i, up, url, edge, logSize
+Dim fso, sh, base, exePath, decksExe, logPath, port, i, up, url, edge, logSize
 
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set sh = CreateObject("WScript.Shell")
@@ -33,6 +33,17 @@ If fso.FileExists(logPath) Then logSize = fso.GetFile(logPath).Size
 
 ' Start the server: no browser, no console window.
 sh.Run """" & exePath & """ --no-browser --port 8787", 0, False
+
+' The deck editor saves through a second small server of ours: the game's own
+' server is a compiled binary with a fixed route table, so the route that writes
+' app\decks\<name>.ydk lives here. Without it the editor still works and exports
+' the file instead, so a missing one is a log line, not a failed start.
+decksExe = base & "\OverTheNexus-decks.exe"
+If fso.FileExists(decksExe) Then
+  sh.Run """" & decksExe & """ --port 8788 --dir """ & base & "\app\decks"" --idle 3h", 0, False
+Else
+  Log logPath, "deck writer: OverTheNexus-decks.exe is missing; the deck editor will export files instead"
+End If
 
 ' The exe logs the port it bound to. Read it rather than assuming one.
 port = 0

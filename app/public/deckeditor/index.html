@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deck editor</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside id="info"><div id="big"></div><h2 id="iname">Point at a card</h2><p id="iline"></p><p id="itext"></p></aside>
+<main>
+  <header>
+    <input id="name" value="human" aria-label="Deck file name">
+    <button id="load">Load .ydk</button><button id="save">Save .ydk</button><button id="clear">Clear deck</button>
+    <input id="file" type="file" accept=".ydk" hidden>
+  </header>
+  <p id="status" role="status"></p>
+  <section><h3>Main <b id="n-main"></b></h3><div id="main" class="zone"></div></section>
+  <section><h3>Extra <b id="n-extra"></b></h3><div id="extra" class="zone"></div></section>
+  <section><h3>Side <b id="n-side"></b></h3><div id="side" class="zone"></div></section>
+</main>
+<aside id="trunk">
+  <input id="q" type="search" placeholder="Search by name" aria-label="Search by name">
+  <div class="row"><select id="kind" aria-label="Type"></select><select id="level" aria-label="Level"></select></div>
+  <label><input id="toside" type="checkbox"> Add to Side (or right-click)</label>
+  <p id="count"></p><div id="pool"></div>
+</aside>
+<script src="rules.js"></script><script src="editor.js"></script>
+</body></html>

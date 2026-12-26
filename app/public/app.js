@@ -400,6 +400,7 @@ function openMenu(actions, clientX, clientY) {
     b.addEventListener('click', (ev) => {
       ev.stopPropagation();
       closeMenu();
+      if (a.href) { location.href = a.href; return; }
       if (a.answer.pick !== undefined) pickIndex(a.answer.pick);
       else send(a.answer);
     });
@@ -912,6 +913,12 @@ async function boot() {
     if (m) { showInspector(m[1], null); return; }
     const box = document.getElementById('inspector');
     if (box) box.innerHTML = '<div class="insp-empty">Point at a card, then press i.</div>';
+  });
+  // The deck editor is reached from here, not by typing its address.
+  const settingsBtn = document.getElementById('btn-settings');
+  if (settingsBtn) settingsBtn.addEventListener('click', (ev) => {
+    ev.stopPropagation();
+    openMenu([{ label: 'Edit deck', hint: 'build a deck and save it for the next duel', href: '/deckeditor/index.html' }], ev.clientX, ev.clientY);
   });
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) closeMenu(); });
   document.addEventListener('keydown', (e) => {

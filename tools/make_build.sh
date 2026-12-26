@@ -17,7 +17,7 @@ copy() { # copy one file, retrying on a read error
   src=$1; dst=$2
   i=0
   while [ $i -lt 6 ]; do
-    if cp -p "$src" "$dst" 2>/dev/null; then return 0; fi
+    if cp -a "$src" "$dst" 2>/dev/null; then return 0; fi
     i=$((i+1)); sleep 1
   done
   echo "FAILED to copy $src" >&2; return 1
@@ -25,6 +25,7 @@ copy() { # copy one file, retrying on a read error
 
 rm -rf "$OUT"; mkdir -p "$OUT"
 for f in OverTheNexus-core.exe OverTheNexus.vbs READ-ME.txt; do copy "$ROOT/$f" "$OUT/$f"; done
+if [ -f "$ROOT/OverTheNexus-decks.exe" ]; then copy "$ROOT/OverTheNexus-decks.exe" "$OUT/OverTheNexus-decks.exe"; fi
 mkdir -p "$OUT/tools"
 for f in "$ROOT"/tools/*; do copy "$f" "$OUT/tools/$(basename "$f")"; done
 

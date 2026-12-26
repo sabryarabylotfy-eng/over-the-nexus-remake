@@ -1,0 +1,39 @@
+Yu-Gi-Oh! 5D's - Over the Nexus (rebuilt) - build 21
+
+Double-click start.bat. The first run unpacks the card data (a few seconds), then
+the duel opens in your browser. Leave the black window open while you play.
+
+STORY MODE: the button at the top of the board opens the story screen - the game's
+own backgrounds and character portraits, rendered from the data, with its dialogue
+line by line. Seventy-four scenes so far, from the garage through Crash Town into the WRGP
+stadium and the race, drawn at 4x (the original 1x art ships too, and one value in
+app/public/story.json switches back). The scene moves on to the next one when it ends. Click or press
+space to continue, Esc to go back to the board. (The running order of the scenes is ours,
+not the game's - the game's own chapter order is not in the data we can read.)
+
+DECK EDITOR: the gear at the top of the board opens it (Edit deck). It uses the engine's own card
+table, checks the 40-60 / 15 / 15 / 3-copy rules, and saves straight to app\decks\<name>.ydk through
+a small writer that starts with the game - so a deck saved as "human" is the deck the next duel
+deals. If that writer is missing, Save exports the .ydk instead and you drop it into app\decks.
+
+OverTheNexus.exe on its own works too: it unpacks the same way and opens the
+browser. If it cannot start it shows a message box with the reason and writes
+OverTheNexus.log next to itself.
+
+diagnose.bat checks the files, the unpacked card data and the port, and shows the
+result in a message box.
+
+If Windows says "Windows protected your PC": More info, then Run anyway.
+If Defender quarantines it: Windows Security > Virus & threat protection >
+Protection history > Restore. The exe is unsigned, which is what triggers both.
+
+Character themes
+  themes/ folder: one audio file per character, named <key>.<ext>.
+  themes.json lists the keys, music.js plays them. Drop a file in to replace
+  the music for that character. See NOTES-themes.md for where each key and name
+  comes from.
+
+Title screen
+  app/public/title/title-screen.png - the game's own 3D backdrop with the logo
+  lockup and its two ring arcs composed on it, 1920x1080. See
+  NOTES-title-screen.md for the camera, the grading and what is still missing.

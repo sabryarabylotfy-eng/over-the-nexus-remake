@@ -92,3 +92,11 @@ data that can be read out of the ROM.
 
 Card images are downloaded once at build time, keyed by passcode. They are not
 from his copy of the game. Everything else visual is.
+## The deck writer is a second small exe
+
+The game's server is a compiled binary whose routes we cannot add to, so the route
+that saves a deck into app/decks/<name>.ydk lives in a companion,
+OverTheNexus-decks.exe, started hidden by OverTheNexus.vbs on 127.0.0.1:8788. It
+only answers the game's own page, refuses any other origin, and exits after three
+hours with no request. If it is missing or the port is taken, the deck editor says
+so and exports the .ydk instead, so nothing else breaks.
