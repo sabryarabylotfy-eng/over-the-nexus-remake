@@ -1,0 +1,43 @@
+{
+ "map": "nbd01",
+ "title": "",
+ "note": "Lines are the game's own, from nbd01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": -24.1,
+  "z": -233.4
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 3.9,
+   "z": -233.4,
+   "lines": [
+    "Come on! Let's start!"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -24.1,
+   "z": -205.4,
+   "lines": [
+    "*sniff, sniff*\nI'm not crying..."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -52.1,
+   "z": -233.4,
+   "lines": [
+    "Yeah, I did it!\nI won!"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -24.1,
+   "z": -261.4,
+   "lines": [
+    "Oh, so a draw is possible, too?"
+   ]
+  }
+ ]
+}

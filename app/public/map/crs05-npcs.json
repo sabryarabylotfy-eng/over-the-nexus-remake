@@ -1,0 +1,43 @@
+{
+ "map": "crs05",
+ "title": "",
+ "note": "Lines are the game's own, from crs05_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 92.9,
+  "z": 147.9
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 120.9,
+   "z": 147.9,
+   "lines": [
+    "Oh, you wanna duel?\nFine, but if you lose,\nyou gotta do 20 push-ups!"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 92.9,
+   "z": 175.9,
+   "lines": [
+    "Agh... This loss is nothing but\na mere step towards my next victory!"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": 64.9,
+   "z": 147.9,
+   "lines": [
+    "I'm really looking forward to our\nnext duel!"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 92.9,
+   "z": 119.9,
+   "lines": [
+    "Overtime!\n...Wait, there's no overtime\nin dueling?"
+   ]
+  }
+ ]
+}

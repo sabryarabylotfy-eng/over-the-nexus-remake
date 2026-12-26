@@ -354,10 +354,14 @@ Promise.all([
   const HD = /[?&]hd=1/.test(location.search);
   const base = HD ? '/map/tex-hd/' : '/map/tex/';
   const imgs = await Promise.all(texNames.map(nm => loadImage(base + nm)));
-  const normals = HD ? [] : await Promise.all(texNames.map(nm => loadImage('/map/texn/' + nm.replace('.png', '-n.png'))));
+  // A normal map is a nicety, not a requirement: a map that has not been through
+  // the upscale pass has none, and a missing one must leave the map drawing its
+  // own texture rather than refusing to open at all.
+  const normals = HD ? [] : await Promise.all(texNames.map((nm) =>
+    loadImage('/map/texn/' + nm.replace('.png', '-n.png')).catch(() => null)));
   texNames.forEach((nm, i) => {
     textures[nm] = makeTexture(imgs[i]);
-    if (!HD) textures[nm + ':n'] = makeTexture(normals[i]);
+    if (!HD && normals[i]) textures[nm + ':n'] = makeTexture(normals[i]);
   });
   for (const npc of npcs) npc.img = await loadImage(`/map/${npc.model}.png`);
   playerImg = await loadImage('/map/player.png');

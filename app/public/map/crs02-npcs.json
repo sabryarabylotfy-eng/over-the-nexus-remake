@@ -1,0 +1,43 @@
+{
+ "map": "crs02",
+ "title": "",
+ "note": "Lines are the game's own, from crs02_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 156.2,
+  "z": 150.5
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 184.2,
+   "z": 150.5,
+   "lines": [
+    "A rental deck is just a deck that's\nalready been made, so you can try\nall kinds of different decks!"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 156.2,
+   "z": 178.5,
+   "lines": [
+    "They're different from the regular\nstructured decks at the shop\nbecause they are all original!"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": 128.2,
+   "z": 150.5,
+   "lines": [
+    "But the lady at the shop said\none of the competitors hasn't\nshown up yet."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 156.2,
+   "z": 122.5,
+   "lines": [
+    "Nico and I already signed up!"
+   ]
+  }
+ ]
+}

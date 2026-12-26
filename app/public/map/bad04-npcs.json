@@ -1,0 +1,43 @@
+{
+ "map": "bad04",
+ "title": "",
+ "note": "Lines are the game's own, from bad04_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": -17.8,
+  "z": 133.7
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 10.2,
+   "z": 133.7,
+   "lines": [
+    "Hey, I don't think I've seen you\naround here. Looking for something?"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -17.8,
+   "z": 161.7,
+   "lines": [
+    "...Duel Runner parts someone\nasked you to buy? Well, I know just\nthe right place. Come with me."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -45.8,
+   "z": 133.7,
+   "lines": [
+    "If you're not leaving, I guess I'll\nhave to teach you a thing or two\nabout my strength..."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -17.8,
+   "z": 105.7,
+   "lines": [
+    "Come on now...\nCan you be any more stereotypical?"
+   ]
+  }
+ ]
+}

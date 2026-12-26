@@ -1,0 +1,43 @@
+{
+ "map": "pop01",
+ "title": "",
+ "note": "Lines are the game's own, from pop01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 53.1,
+  "z": 127.9
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 81.1,
+   "z": 127.9,
+   "lines": [
+    "By the way, Bruno was working on\nsomething in your garage and said \nit was about ready."
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 53.1,
+   "z": 155.9,
+   "lines": [
+    "Maybe you should go check it out."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": 25.1,
+   "z": 127.9,
+   "lines": [
+    "Well, this is unexpected data...\nI better analyze it as soon as\nI can."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 53.1,
+   "z": 99.9,
+   "lines": [
+    "I used to have a lot of friends,\nbut I think I felt more lonely then\nthan I do now."
+   ]
+  }
+ ]
+}

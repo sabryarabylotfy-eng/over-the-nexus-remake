@@ -1,0 +1,43 @@
+{
+ "map": "lan01",
+ "title": "",
+ "note": "Lines are the game's own, from lan01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 20.5,
+  "z": -834.4
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 48.5,
+   "z": -834.4,
+   "lines": [
+    "Hey, both of ya!\nLet's get started already!"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 20.5,
+   "z": -806.4,
+   "lines": [
+    "Oh yeah... How do you do\nthe Start Dash again?"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -7.5,
+   "z": -834.4,
+   "lines": [
+    "...I totally forgot to explain."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 20.5,
+   "z": -862.4,
+   "lines": [
+    "...I want to see how well you two\ncan do out there."
+   ]
+  }
+ ]
+}
