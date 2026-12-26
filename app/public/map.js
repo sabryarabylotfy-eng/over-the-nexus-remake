@@ -12,7 +12,7 @@ const canvas = document.getElementById('map-canvas');
 const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });   // we supersample ourselves, and a multisampled canvas cannot be blitted into
 const W = canvas.width, H = canvas.height;
 
-const CAM = { fov: 44, dist: 72, height: 34, aim: 6, follow: 0.18 };
+const CAM = { fov: 44, dist: 78, height: 50, aim: 6, follow: 0.18 };
 // Which map this page shows: /map.html?map=bad01. The map's own id is its ROM file
 // name, and every file below is named after it.
 const MAP = (new URLSearchParams(location.search).get('map') || 'crs01').replace(/[^a-z0-9_]/gi, '');
@@ -197,6 +197,13 @@ Promise.all([
   fetch(`/map/${MAP}-mesh.bin`).then(r => r.arrayBuffer()),
 ]).then(async ([w, n, header, buf]) => {
   walk = w; npcs = n.npcs || []; npcDoc = n;
+  // a map can set its own camera: how far back and how high suit one map's
+  // streets do not suit another's, so the numbers live with the map
+  if (n.cam) {
+    if (typeof n.cam.dist === 'number') CAM.dist = n.cam.dist;
+    if (typeof n.cam.height === 'number') CAM.height = n.cam.height;
+    if (typeof n.cam.aim === 'number') CAM.aim = n.cam.aim;
+  }
   const title = document.querySelector('.mh-title');
   if (title && n.title) title.textContent = n.title;
   const start = findStart();

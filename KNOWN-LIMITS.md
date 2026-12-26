@@ -165,14 +165,20 @@ The people on each map are placed by us, on walkable ground, around that map's
 start, and each speaks lines from that map's own text file. Which person says
 which line is ours: the text files are flat lists with no speaker attached.
 
-## The camera sits closer than it used to
+## The camera is set per map, not once for all of them
 
-The camera is 72 units behind him and 34 up, not 78 and 50. The game's own view is
-an over-the-shoulder one, and at the older height the frame caught the shadowed
-side of whatever stood to his right - a roof edge on bad01, the cart on bad02 -
-because our camera sat further out and higher than the original's does. Matching
-the original framing is the point of the remake, so closer wins on its own.
+The framing is a map's own business. One set of numbers does not suit every map:
+bad02's street reads best close and low, bad01's square reads best further back
+and higher, and a single number gave one of them a fault - either the walkable
+floor's own edge came into frame with black beyond it, or a piece of near
+geometry hung over the street.
 
-The old numbers are 78 back and 50 up in `app/public/map.js` (`const CAM`); it is
-one line to put them back. Every capture in the notes was taken at 78/50 and
-re-taken at 72/34 when this changed.
+So a map's npcs json may carry `cam: {dist, height, aim}`, and map.js applies it
+when the map loads. The default, used by any map that does not name one, is 78
+back, 50 up, aiming 6 units above the ground - that is what bad01 and crs01 use.
+bad02 names 72 back and 34 up, which is the closer over-the-shoulder view the
+game itself uses, without either fault.
+
+Every capture in the notes was re-taken after this and checked for the two faults
+by eye: an edge of the map visible in frame, and near geometry hanging into the
+frame. Putting a map back to the default is one deleted key in its npcs json.
