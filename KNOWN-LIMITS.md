@@ -118,3 +118,30 @@ step for the map slice.
 The four people on the map are placed by us, on walkable ground, and each speaks
 three lines from this map's own text file. Which person says which line is ours:
 the text file is a flat list with no speaker attached.
+
+## The game's sys_<map>_wa file is not the walkable area, and it was tested
+
+Every map model has three companion files beside it, sys_<map>_fl, sys_<map>_lk
+and sys_<map>_wa. They are LZ11-compressed NSBMD models and they do decode: on
+bad01, sys_bad01_wa is 552 vertices and 184 triangles covering the same footprint
+as the map. It looked like it might be the game's own walkable area, which would
+have let us drop the derived grid and the caveat that goes with it. It was tested
+against the map's own geometry on both maps, cell by cell, and it is not.
+
+On bad01's 96x96 grid: wa covers 4022 cells, the derived grid walks 2616, they
+agree on 56%. Of the 2731 cells wa allows and the derived grid refuses, 2253
+(82%) are cells with a roof or an overhang above them. Of the 1325 cells the
+derived grid walks and wa refuses, 1323 (99.8%) are open ground. On crs01 the
+split is cleaner still: wa allows 3025 cells, 1474 of its 1578 extra cells are
+roofed, none of them is open ground, and all 4793 cells the derived grid walks
+and wa refuses are open ground.
+
+So wa marks built volume, roofs and structures, not ground a character can walk
+on. Where the two can be compared directly they do not conflict: the derived grid
+already refuses every roofed cell wa marks, except 2 cells on bad01 out of 3054.
+The derived grid stays, and the note on screen stays.
+
+lk is a small patch, 32 triangles on bad01 and 80 cells on the grid, sitting at
+street entrances and barriers. It is not the wall set either, so it is not used.
+`tools/map/wa_test.py` reproduces all of the numbers above; do not repeat this
+work.
