@@ -202,8 +202,20 @@ html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 1
 .card .c-stats { display: none; }
 .card .c-art { border-radius: 5px; }
 
-/* A monster in defence is laid on its side. The card is already taller than the
-   zone is wide when turned, so it is turned and pulled in just enough to sit
-   inside the zone: 90 degrees, and the zone's own width is the limit. */
-.zone > .card.def { transform: translateX(-50%) rotate(90deg) scale(.94); }
-.zone > .card.def:hover { transform: translateX(-50%) rotate(90deg) scale(1.0); }
+/* A monster in defence is laid on its side. The zone is wider than it is tall,
+   so the card is sized off the zone's width and then turned: the card's own
+   110:154 shape is kept exactly (no scale, no stretch), and because the element
+   is centred on the zone's middle point the turned card sits inside the zone
+   with the same margin an upright one gets. */
+.zone > .card.def {
+  left: 50%; right: auto; top: 50%; bottom: auto;
+  width: calc(100% * 110 / 154); height: auto;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.zone > .card.def:hover { transform: translate(-50%, -50%) rotate(90deg) scale(1.06); }
+/* The SET badge is state, not part of the card, so it does not turn with it:
+   counter-rotated it reads upright at the card's corner. */
+.zone > .card.def .c-tag.set {
+  left: 4px; right: auto; bottom: 4px; top: auto;
+  transform: rotate(-90deg);
+}
