@@ -55,17 +55,25 @@
   /* ── the panel ─────────────────────────────────────────── */
   let panel = null, button = null;
   const CSS = `
-  #res-btn {
-    position: absolute; right: 12px; bottom: 10px; z-index: 210;
-    width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
-    background: rgba(14, 24, 42, 0.86); color: #cfe8ff;
-    border: 1px solid rgba(120, 200, 255, 0.28);
-    font: 600 15px/1 'DejaVu Sans', system-ui, 'Segoe UI', sans-serif;
-    display: grid; place-items: center;
+  /* One shape per button. On the board the gear is the page's own round .icon-btn
+     and these rules match it exactly; on the deck and story screens, which load
+     their own stylesheet, they are what draws the same circle. */
+  .corner-btns {
+    position: absolute; right: 14px; bottom: 20px; z-index: 40;
+    display: flex; gap: 8px;
   }
-  #res-btn:hover { border-color: #3ee7ff; color: #3ee7ff; }
+  .corner-btns .icon-btn {
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; font: inherit; font-size: 15px; font-weight: 700;
+    color: #d8ecff; background: rgba(10, 22, 38, 0.88);
+    border: 1px solid rgba(120, 190, 240, 0.42);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  }
+  .corner-btns .icon-btn:hover {
+    color: #041018; background: linear-gradient(120deg, #7ff4ff, #35d0ff); border-color: transparent;
+  }
   #res-panel {
-    position: absolute; right: 12px; bottom: 48px; z-index: 211;
+    position: absolute; right: 14px; bottom: 62px; z-index: 211;
     min-width: 186px; padding: 8px; border-radius: 10px;
     background: rgba(10, 18, 32, 0.97); border: 1px solid rgba(120, 200, 255, 0.28);
     box-shadow: 0 18px 44px rgba(0, 0, 0, 0.66);
@@ -101,12 +109,20 @@
     style.textContent = CSS;
     document.head.appendChild(style);
 
-    button = document.createElement('button');
-    button.id = 'res-btn';
-    button.type = 'button';
-    button.title = 'Resolution';
-    button.textContent = '\u2699';
-    stage.appendChild(button);
+    // Never a second button behind the gear: reuse the page's own round gear when
+    // it has one, and only build one where the screen has none.
+    button = document.getElementById('btn-settings');
+    if (!button) {
+      let wrap = stage.querySelector('.corner-btns');
+      if (!wrap) { wrap = document.createElement('div'); wrap.className = 'corner-btns'; stage.appendChild(wrap); }
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'icon-btn';
+      button.id = 'btn-settings';
+      button.title = 'Resolution';
+      button.textContent = '\u2699';
+      wrap.appendChild(button);
+    }
 
     panel = document.createElement('div');
     panel.id = 'res-panel';
