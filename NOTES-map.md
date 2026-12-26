@@ -43,6 +43,15 @@ read out of the ROM.
   always turned to the camera. The game turns a character to face the way he
   walks; drawing the other directions is the next step for this map.
 
+## A duel from the map
+
+Walking up to one of the four and pressing E talks; when the person has said
+everything they have, the same key offers a duel with them, and Esc walks away.
+The duel starts on the board the build already has, opened straight past the title
+screen (`/index.html?duel=1`), and the person is carried over in sessionStorage so
+the result screen offers BACK TO MAP as well as BACK TO TITLE. The duel itself is
+the engine's, unchanged: the map chooses who, and nothing else.
+
 ## The mesh the browser draws
 
 `tools/map/export_mesh.py` writes `crs01-mesh.bin` (a small header, interleaved

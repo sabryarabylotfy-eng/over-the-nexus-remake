@@ -476,18 +476,36 @@ function closeTalk() {
   talk = null;
   document.getElementById('map-dialogue').hidden = true;
 }
-function startTalk(npc) { talk = { npc, line: 0 }; say(npc.lines[0]); }
+function startTalk(npc) { talk = { npc, line: 0, offered: false }; say(npc.lines[0]); }
 function nextLine() {
   if (!talk) return;
   talk.line += 1;
-  if (talk.line >= talk.npc.lines.length) closeTalk();
-  else say(talk.npc.lines[talk.line]);
+  if (talk.line >= talk.npc.lines.length) {
+    // the person has said everything they have; the way out of the conversation is
+    // a duel with them, or walking away
+    talk.line = talk.npc.lines.length - 1;
+    talk.offered = true;
+    say(talk.npc.lines[talk.line] + '\n\nE  duel this person  ·  Esc  walk away');
+    return;
+  }
+  say(talk.npc.lines[talk.line]);
+}
+
+// The duel starts on the board the build already has; who he talked to is carried
+// over so the board can send him back to this map when it is over.
+function startDuel() {
+  try { sessionStorage.setItem('ovn.duelFromMap', talk.npc.model); } catch (e) {}
+  location.href = '/index.html?duel=1';
 }
 
 addEventListener('keydown', (e) => {
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (k === 'e' || k === 'Enter' || k === ' ') {
-    if (talk) { e.preventDefault(); nextLine(); return; }
+    if (talk) {
+      e.preventDefault();
+      if (talk.offered) { startDuel(); return; }
+      nextLine(); return;
+    }
     const near = nearest();
     if (near) { e.preventDefault(); startTalk(near); return; }
   }

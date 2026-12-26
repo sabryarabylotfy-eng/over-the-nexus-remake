@@ -726,6 +726,12 @@ function render() {
    The screen says which of the three it was, the life points it ended on, the
    turn, and the engine's own reason when it sent one. */
 let resultKey = '';
+
+// The map starts a duel with the person standing next to him; this is how the
+// board knows to send him back there when it is over.
+function fromMap() {
+  try { return sessionStorage.getItem('ovn.duelFromMap'); } catch (e) { return null; }
+}
 function renderResult() {
   const banner = document.getElementById('banner');
   if (!banner) return;
@@ -747,12 +753,19 @@ function renderResult() {
       <div class="r-btns">
         <button type="button" class="btn" data-result="rematch">REMATCH</button>
         <button type="button" class="btn ghost" data-result="title">BACK TO TITLE</button>
+        ${fromMap() ? '<button type="button" class="btn ghost" data-result="map">BACK TO MAP</button>' : ''}
       </div>
     </div>`;
   banner.querySelector('[data-result="rematch"]').addEventListener('click', (e) => {
     e.stopPropagation();
     banner.hidden = true; resultKey = '';
     restart();
+  });
+  const mapBtn = banner.querySelector('[data-result="map"]');
+  if (mapBtn) mapBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    banner.hidden = true; resultKey = '';
+    location.href = '/map.html';
   });
   banner.querySelector('[data-result="title"]').addEventListener('click', (e) => {
     e.stopPropagation();
@@ -945,6 +958,8 @@ boot();
   const show = () => { ts.hidden = false; document.body.classList.add('at-title'); };
   const hide = () => { ts.hidden = true; document.body.classList.remove('at-title'); };
   show();
+  // a duel started from the map opens straight onto the board
+  if (/[?&]duel=1/.test(location.search)) { document.body.classList.remove('title-on'); hide(); }
   ts.addEventListener('click', (e) => {
     const b = e.target.closest('.ts-item');
     if (!b) return;
