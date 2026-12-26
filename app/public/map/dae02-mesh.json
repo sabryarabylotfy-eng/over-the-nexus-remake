@@ -1,0 +1,196 @@
+{
+ "name": "dae02",
+ "stride": 24,
+ "bboxMin": [
+  -195.796875,
+  -1.140625,
+  -210.765625
+ ],
+ "bboxMax": [
+  271.34375,
+  145.5625,
+  109.234375
+ ],
+ "vertexCount": 2775,
+ "indexCount": 4767,
+ "prims": [
+  {
+   "tex": "dae_do2.png",
+   "vstart": 0,
+   "vcount": 12,
+   "istart": 0,
+   "icount": 18
+  },
+  {
+   "tex": "dae2_boar.png",
+   "vstart": 12,
+   "vcount": 16,
+   "istart": 18,
+   "icount": 24
+  },
+  {
+   "tex": "dae_du1.png",
+   "vstart": 28,
+   "vcount": 16,
+   "istart": 42,
+   "icount": 24
+  },
+  {
+   "tex": "dae_wa7.png",
+   "vstart": 44,
+   "vcount": 11,
+   "istart": 66,
+   "icount": 15
+  },
+  {
+   "tex": "dae2_wa4.png",
+   "vstart": 55,
+   "vcount": 22,
+   "istart": 81,
+   "icount": 30
+  },
+  {
+   "tex": "dae_wa9.png",
+   "vstart": 77,
+   "vcount": 28,
+   "istart": 111,
+   "icount": 54
+  },
+  {
+   "tex": "dae_wi3.png",
+   "vstart": 105,
+   "vcount": 40,
+   "istart": 165,
+   "icount": 60
+  },
+  {
+   "tex": "dae_du4.png",
+   "vstart": 145,
+   "vcount": 52,
+   "istart": 225,
+   "icount": 78
+  },
+  {
+   "tex": "dae_car.png",
+   "vstart": 197,
+   "vcount": 46,
+   "istart": 303,
+   "icount": 84
+  },
+  {
+   "tex": "dae2_wa5.png",
+   "vstart": 243,
+   "vcount": 62,
+   "istart": 387,
+   "icount": 96
+  },
+  {
+   "tex": "dae2_do3.png",
+   "vstart": 305,
+   "vcount": 92,
+   "istart": 483,
+   "icount": 138
+  },
+  {
+   "tex": "dae2_wa6.png",
+   "vstart": 397,
+   "vcount": 71,
+   "istart": 621,
+   "icount": 123
+  },
+  {
+   "tex": "dae2_wa2.png",
+   "vstart": 468,
+   "vcount": 81,
+   "istart": 744,
+   "icount": 123
+  },
+  {
+   "tex": "dae2_wa7.png",
+   "vstart": 549,
+   "vcount": 110,
+   "istart": 867,
+   "icount": 150
+  },
+  {
+   "tex": "dae_du3.png",
+   "vstart": 659,
+   "vcount": 132,
+   "istart": 1017,
+   "icount": 198
+  },
+  {
+   "tex": "dae_wi4.png",
+   "vstart": 791,
+   "vcount": 156,
+   "istart": 1215,
+   "icount": 282
+  },
+  {
+   "tex": "dae2_wa1.png",
+   "vstart": 947,
+   "vcount": 177,
+   "istart": 1497,
+   "icount": 285
+  },
+  {
+   "tex": "dae_fl.png",
+   "vstart": 1124,
+   "vcount": 191,
+   "istart": 1782,
+   "icount": 447
+  },
+  {
+   "tex": "dae_light_w.png",
+   "vstart": 1315,
+   "vcount": 300,
+   "istart": 2229,
+   "icount": 468
+  },
+  {
+   "tex": "dae_box.png",
+   "vstart": 1615,
+   "vcount": 338,
+   "istart": 2697,
+   "icount": 564
+  },
+  {
+   "tex": "dae2_wa3.png",
+   "vstart": 1953,
+   "vcount": 444,
+   "istart": 3261,
+   "icount": 666
+  },
+  {
+   "tex": "dae_port.png",
+   "vstart": 2397,
+   "vcount": 378,
+   "istart": 3927,
+   "icount": 840
+  }
+ ],
+ "textures": [
+  "dae2_boar.png",
+  "dae2_do3.png",
+  "dae2_wa1.png",
+  "dae2_wa2.png",
+  "dae2_wa3.png",
+  "dae2_wa4.png",
+  "dae2_wa5.png",
+  "dae2_wa6.png",
+  "dae2_wa7.png",
+  "dae_wi4.png",
+  "dae_box.png",
+  "dae_car.png",
+  "dae_do2.png",
+  "dae_du1.png",
+  "dae_du3.png",
+  "dae_du4.png",
+  "dae_fl.png",
+  "dae_light_w.png",
+  "dae_port.png",
+  "dae_wa7.png",
+  "dae_wa9.png",
+  "dae_wi3.png"
+ ]
+}

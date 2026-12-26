@@ -1,0 +1,84 @@
+{
+ "name": "sta01",
+ "stride": 24,
+ "bboxMin": [
+  -117.0,
+  -0.3828125,
+  -148.5546875
+ ],
+ "bboxMax": [
+  118.0,
+  30.0,
+  134.3046875
+ ],
+ "vertexCount": 1767,
+ "indexCount": 3417,
+ "prims": [
+  {
+   "tex": "sta_airh.png",
+   "vstart": 0,
+   "vcount": 24,
+   "istart": 0,
+   "icount": 36
+  },
+  {
+   "tex": "sta_floorB.png",
+   "vstart": 24,
+   "vcount": 47,
+   "istart": 36,
+   "icount": 81
+  },
+  {
+   "tex": "sta_wall1.png",
+   "vstart": 71,
+   "vcount": 90,
+   "istart": 117,
+   "icount": 156
+  },
+  {
+   "tex": "sta_door_.png",
+   "vstart": 161,
+   "vcount": 121,
+   "istart": 273,
+   "icount": 207
+  },
+  {
+   "tex": "sta_chair.png",
+   "vstart": 282,
+   "vcount": 150,
+   "istart": 480,
+   "icount": 270
+  },
+  {
+   "tex": "sta_wall.png",
+   "vstart": 432,
+   "vcount": 305,
+   "istart": 750,
+   "icount": 543
+  },
+  {
+   "tex": "sta_tree.png",
+   "vstart": 737,
+   "vcount": 508,
+   "istart": 1293,
+   "icount": 1140
+  },
+  {
+   "tex": "sta_floo.png",
+   "vstart": 1245,
+   "vcount": 522,
+   "istart": 2433,
+   "icount": 984
+  }
+ ],
+ "textures": [
+  "sta_floorB.png",
+  "sta_airh.png",
+  "sta_chair.png",
+  "sta_door_.png",
+  "sta_floo.png",
+  "sta_tree.png",
+  "sta_wall1.png",
+  "sta_wall.png"
+ ]
+} 

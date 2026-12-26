@@ -1,0 +1,68 @@
+{
+ "name": "gor01",
+ "stride": 24,
+ "bboxMin": [
+  -150.0,
+  0.0,
+  -114.640625
+ ],
+ "bboxMax": [
+  150.0,
+  101.828125,
+  300.0
+ ],
+ "vertexCount": 487,
+ "indexCount": 837,
+ "prims": [
+  {
+   "tex": "gor_wal04.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "gor_wal02.png",
+   "vstart": 4,
+   "vcount": 28,
+   "istart": 6,
+   "icount": 48
+  },
+  {
+   "tex": "gor_dor.png",
+   "vstart": 32,
+   "vcount": 67,
+   "istart": 54,
+   "icount": 105
+  },
+  {
+   "tex": "gor_wal01.png",
+   "vstart": 99,
+   "vcount": 72,
+   "istart": 159,
+   "icount": 132
+  },
+  {
+   "tex": "gor_flo.png",
+   "vstart": 171,
+   "vcount": 114,
+   "istart": 291,
+   "icount": 216
+  },
+  {
+   "tex": "gor_wal03.png",
+   "vstart": 285,
+   "vcount": 202,
+   "istart": 507,
+   "icount": 330
+  }
+ ],
+ "textures": [
+  "gor_dor.png",
+  "gor_flo.png",
+  "gor_wal01.png",
+  "gor_wal02.png",
+  "gor_wal03.png",
+  "gor_wal04.png"
+ ]
+}

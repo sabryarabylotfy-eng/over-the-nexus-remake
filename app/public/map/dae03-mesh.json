@@ -1,0 +1,267 @@
+{
+ "name": "dae03",
+ "stride": 24,
+ "bboxMin": [
+  -157.375,
+  -0.90625,
+  -124.78125
+ ],
+ "bboxMax": [
+  194.546875,
+  47.84375,
+  270.0
+ ],
+ "vertexCount": 2727,
+ "indexCount": 4569,
+ "prims": [
+  {
+   "tex": "dae5_winA.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "dae_wi4.png",
+   "vstart": 4,
+   "vcount": 8,
+   "istart": 6,
+   "icount": 12
+  },
+  {
+   "tex": "dae3_wi4.png",
+   "vstart": 12,
+   "vcount": 8,
+   "istart": 18,
+   "icount": 12
+  },
+  {
+   "tex": "dae_do1.png",
+   "vstart": 20,
+   "vcount": 8,
+   "istart": 30,
+   "icount": 12
+  },
+  {
+   "tex": "dae_do2.png",
+   "vstart": 28,
+   "vcount": 8,
+   "istart": 42,
+   "icount": 12
+  },
+  {
+   "tex": "dae_wa3.png",
+   "vstart": 36,
+   "vcount": 11,
+   "istart": 54,
+   "icount": 21
+  },
+  {
+   "tex": "dae_wi3.png",
+   "vstart": 47,
+   "vcount": 16,
+   "istart": 75,
+   "icount": 24
+  },
+  {
+   "tex": "dae2_wa3.png",
+   "vstart": 63,
+   "vcount": 20,
+   "istart": 99,
+   "icount": 30
+  },
+  {
+   "tex": null,
+   "vstart": 83,
+   "vcount": 16,
+   "istart": 129,
+   "icount": 24
+  },
+  {
+   "tex": "dae_du1.png",
+   "vstart": 99,
+   "vcount": 20,
+   "istart": 153,
+   "icount": 30
+  },
+  {
+   "tex": "dae_wa10.png",
+   "vstart": 119,
+   "vcount": 22,
+   "istart": 183,
+   "icount": 36
+  },
+  {
+   "tex": "dae2_wa7.png",
+   "vstart": 141,
+   "vcount": 28,
+   "istart": 219,
+   "icount": 36
+  },
+  {
+   "tex": "dae3_wi3.png",
+   "vstart": 169,
+   "vcount": 32,
+   "istart": 255,
+   "icount": 48
+  },
+  {
+   "tex": "dae3_gre_waku.png",
+   "vstart": 201,
+   "vcount": 34,
+   "istart": 303,
+   "icount": 60
+  },
+  {
+   "tex": "dae_wa11.png",
+   "vstart": 235,
+   "vcount": 36,
+   "istart": 363,
+   "icount": 54
+  },
+  {
+   "tex": "dae3_fl.png",
+   "vstart": 271,
+   "vcount": 38,
+   "istart": 417,
+   "icount": 66
+  },
+  {
+   "tex": "dae_du4.png",
+   "vstart": 309,
+   "vcount": 52,
+   "istart": 483,
+   "icount": 78
+  },
+  {
+   "tex": "dae_wa7.png",
+   "vstart": 361,
+   "vcount": 48,
+   "istart": 561,
+   "icount": 84
+  },
+  {
+   "tex": "dae_car.png",
+   "vstart": 409,
+   "vcount": 46,
+   "istart": 645,
+   "icount": 84
+  },
+  {
+   "tex": "dae_wa4.png",
+   "vstart": 455,
+   "vcount": 64,
+   "istart": 729,
+   "icount": 102
+  },
+  {
+   "tex": "dae5_wallA.png",
+   "vstart": 519,
+   "vcount": 60,
+   "istart": 831,
+   "icount": 120
+  },
+  {
+   "tex": "dae3_saku.png",
+   "vstart": 579,
+   "vcount": 102,
+   "istart": 951,
+   "icount": 144
+  },
+  {
+   "tex": "dae_wa2.png",
+   "vstart": 681,
+   "vcount": 104,
+   "istart": 1095,
+   "icount": 168
+  },
+  {
+   "tex": "dae3_gareki.png",
+   "vstart": 785,
+   "vcount": 104,
+   "istart": 1263,
+   "icount": 168
+  },
+  {
+   "tex": "dae_du2.png",
+   "vstart": 889,
+   "vcount": 144,
+   "istart": 1431,
+   "icount": 216
+  },
+  {
+   "tex": "dae2_wa1.png",
+   "vstart": 1033,
+   "vcount": 264,
+   "istart": 1647,
+   "icount": 396
+  },
+  {
+   "tex": "dae_fl.png",
+   "vstart": 1297,
+   "vcount": 176,
+   "istart": 2043,
+   "icount": 336
+  },
+  {
+   "tex": "dae_light_w.png",
+   "vstart": 1473,
+   "vcount": 240,
+   "istart": 2379,
+   "icount": 360
+  },
+  {
+   "tex": "dae_box.png",
+   "vstart": 1713,
+   "vcount": 380,
+   "istart": 2739,
+   "icount": 576
+  },
+  {
+   "tex": "dae_port.png",
+   "vstart": 2093,
+   "vcount": 292,
+   "istart": 3315,
+   "icount": 552
+  },
+  {
+   "tex": "dae_wa9.png",
+   "vstart": 2385,
+   "vcount": 342,
+   "istart": 3867,
+   "icount": 702
+  }
+ ],
+ "textures": [
+  "dae2_wa1.png",
+  "dae2_wa3.png",
+  "dae2_wa7.png",
+  "dae_wi4.png",
+  "dae3_fl.png",
+  "dae3_gareki.png",
+  "dae3_gre_waku.png",
+  "dae5_winA.png",
+  "dae5_wallA.png",
+  "dae3_saku.png",
+  "dae_wa4.png",
+  "dae3_wi4.png",
+  "dae3_wi3.png",
+  "dae_box.png",
+  "dae_car.png",
+  "dae_do1.png",
+  "dae_do2.png",
+  "dae_du1.png",
+  "dae_du2.png",
+  "dae_du4.png",
+  "dae_fl.png",
+  "dae_light_w.png",
+  "dae_port.png",
+  "dae_wa10.png",
+  "dae_wa11.png",
+  "dae_wa2.png",
+  "dae_wa3.png",
+  "dae_wa7.png",
+  "dae_wa9.png",
+  "dae_wi3.png"
+ ]
+}   

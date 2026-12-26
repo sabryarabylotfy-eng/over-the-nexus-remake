@@ -1,0 +1,121 @@
+{
+ "name": "lan02",
+ "stride": 24,
+ "bboxMin": [
+  -3878.0,
+  -146.5,
+  -2440.25
+ ],
+ "bboxMax": [
+  3878.0,
+  5628.25,
+  2439.5
+ ],
+ "vertexCount": 4404,
+ "indexCount": 10974,
+ "prims": [
+  {
+   "tex": "lan02_sky01.png",
+   "vstart": 0,
+   "vcount": 10,
+   "istart": 0,
+   "icount": 24
+  },
+  {
+   "tex": "lan_ring_flA.png",
+   "vstart": 10,
+   "vcount": 26,
+   "istart": 24,
+   "icount": 42
+  },
+  {
+   "tex": "bad_wt01.png",
+   "vstart": 36,
+   "vcount": 40,
+   "istart": 66,
+   "icount": 96
+  },
+  {
+   "tex": "bad_wt01.png",
+   "vstart": 76,
+   "vcount": 40,
+   "istart": 162,
+   "icount": 96
+  },
+  {
+   "tex": "bad_wt01.png",
+   "vstart": 116,
+   "vcount": 40,
+   "istart": 258,
+   "icount": 96
+  },
+  {
+   "tex": "lan02_sky02.png",
+   "vstart": 156,
+   "vcount": 40,
+   "istart": 354,
+   "icount": 96
+  },
+  {
+   "tex": "bad_wt01.png",
+   "vstart": 196,
+   "vcount": 72,
+   "istart": 450,
+   "icount": 192
+  },
+  {
+   "tex": "lan_ring_archB.png",
+   "vstart": 268,
+   "vcount": 160,
+   "istart": 642,
+   "icount": 336
+  },
+  {
+   "tex": "lan_ring_arch.png",
+   "vstart": 428,
+   "vcount": 176,
+   "istart": 978,
+   "icount": 480
+  },
+  {
+   "tex": "lan02_road_w1.png",
+   "vstart": 604,
+   "vcount": 256,
+   "istart": 1458,
+   "icount": 576
+  },
+  {
+   "tex": "lan_ring_flB.png",
+   "vstart": 860,
+   "vcount": 410,
+   "istart": 2034,
+   "icount": 720
+  },
+  {
+   "tex": "lan02_roadA.png",
+   "vstart": 1270,
+   "vcount": 930,
+   "istart": 2754,
+   "icount": 2496
+  },
+  {
+   "tex": "lan02_road_w2.png",
+   "vstart": 2200,
+   "vcount": 2204,
+   "istart": 5250,
+   "icount": 5724
+  }
+ ],
+ "textures": [
+  "bad_wt01.png",
+  "lan02_roadA.png",
+  "lan02_road_w1.png",
+  "lan02_road_w2.png",
+  "lan02_sky01.png",
+  "lan02_sky02.png",
+  "lan_ring_archB.png",
+  "lan_ring_arch.png",
+  "lan_ring_flA.png",
+  "lan_ring_flB.png"
+ ]
+} 

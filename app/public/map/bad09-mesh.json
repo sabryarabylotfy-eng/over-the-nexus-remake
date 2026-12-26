@@ -1,0 +1,148 @@
+{
+ "name": "bad09",
+ "stride": 24,
+ "bboxMin": [
+  -162.21875,
+  -0.75,
+  -142.0
+ ],
+ "bboxMax": [
+  124.3828125,
+  63.6953125,
+  104.6484375
+ ],
+ "vertexCount": 3069,
+ "indexCount": 5649,
+ "prims": [
+  {
+   "tex": "bad_cd01.png",
+   "vstart": 0,
+   "vcount": 8,
+   "istart": 0,
+   "icount": 12
+  },
+  {
+   "tex": "bad_du01.png",
+   "vstart": 8,
+   "vcount": 12,
+   "istart": 12,
+   "icount": 18
+  },
+  {
+   "tex": "bad_du02.png",
+   "vstart": 20,
+   "vcount": 12,
+   "istart": 30,
+   "icount": 18
+  },
+  {
+   "tex": "bad_ce01.png",
+   "vstart": 32,
+   "vcount": 44,
+   "istart": 48,
+   "icount": 78
+  },
+  {
+   "tex": "bad_cr01.png",
+   "vstart": 76,
+   "vcount": 46,
+   "istart": 126,
+   "icount": 84
+  },
+  {
+   "tex": "bad_do02.png",
+   "vstart": 122,
+   "vcount": 58,
+   "istart": 210,
+   "icount": 90
+  },
+  {
+   "tex": "bad_ro03.png",
+   "vstart": 180,
+   "vcount": 67,
+   "istart": 300,
+   "icount": 111
+  },
+  {
+   "tex": "bad_wa07.png",
+   "vstart": 247,
+   "vcount": 106,
+   "istart": 411,
+   "icount": 210
+  },
+  {
+   "tex": "bad_ro01.png",
+   "vstart": 353,
+   "vcount": 154,
+   "istart": 621,
+   "icount": 276
+  },
+  {
+   "tex": "bad_ro02.png",
+   "vstart": 507,
+   "vcount": 153,
+   "istart": 897,
+   "icount": 267
+  },
+  {
+   "tex": "bad_do03.png",
+   "vstart": 660,
+   "vcount": 237,
+   "istart": 1164,
+   "icount": 387
+  },
+  {
+   "tex": "bad_co01.png",
+   "vstart": 897,
+   "vcount": 310,
+   "istart": 1551,
+   "icount": 726
+  },
+  {
+   "tex": "bad_wa04.png",
+   "vstart": 1207,
+   "vcount": 440,
+   "istart": 2277,
+   "icount": 660
+  },
+  {
+   "tex": "bad_fl01.png",
+   "vstart": 1647,
+   "vcount": 391,
+   "istart": 2937,
+   "icount": 789
+  },
+  {
+   "tex": "bad_wa05.png",
+   "vstart": 2038,
+   "vcount": 479,
+   "istart": 3726,
+   "icount": 939
+  },
+  {
+   "tex": "bad_co02.png",
+   "vstart": 2517,
+   "vcount": 552,
+   "istart": 4665,
+   "icount": 984
+  }
+ ],
+ "textures": [
+  "bad_cd01.png",
+  "bad_ce01.png",
+  "bad_co01.png",
+  "bad_co02.png",
+  "bad_cr01.png",
+  "bad_do02.png",
+  "bad_do03.png",
+  "bad_du01.png",
+  "bad_du02.png",
+  "bad_fl01.png",
+  "bad_ro01.png",
+  "bad_ro02.png",
+  "bad_ro03.png",
+  "bad_wa04.png",
+  "bad_wa05.png",
+  "bad_wa07.png"
+ ]
+}  

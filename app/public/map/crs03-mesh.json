@@ -1,0 +1,258 @@
+{
+ "name": "crs03",
+ "stride": 24,
+ "bboxMin": [
+  -195.0,
+  -2.25,
+  -230.6484375
+ ],
+ "bboxMax": [
+  195.0,
+  55.9296875,
+  199.6484375
+ ],
+ "vertexCount": 3246,
+ "indexCount": 5916,
+ "prims": [
+  {
+   "tex": "crs_h02.png",
+   "vstart": 0,
+   "vcount": 8,
+   "istart": 0,
+   "icount": 12
+  },
+  {
+   "tex": "crs_board02.png",
+   "vstart": 8,
+   "vcount": 12,
+   "istart": 12,
+   "icount": 18
+  },
+  {
+   "tex": "crs_wi01.png",
+   "vstart": 20,
+   "vcount": 16,
+   "istart": 30,
+   "icount": 24
+  },
+  {
+   "tex": "crs_wi05.png",
+   "vstart": 36,
+   "vcount": 16,
+   "istart": 54,
+   "icount": 24
+  },
+  {
+   "tex": "crs_mk02.png",
+   "vstart": 52,
+   "vcount": 20,
+   "istart": 78,
+   "icount": 30
+  },
+  {
+   "tex": "crs_wi03.png",
+   "vstart": 72,
+   "vcount": 20,
+   "istart": 108,
+   "icount": 30
+  },
+  {
+   "tex": "crs_ce01.png",
+   "vstart": 92,
+   "vcount": 20,
+   "istart": 138,
+   "icount": 36
+  },
+  {
+   "tex": "crs_gr01.png",
+   "vstart": 112,
+   "vcount": 32,
+   "istart": 174,
+   "icount": 48
+  },
+  {
+   "tex": "crs_wa03.png",
+   "vstart": 144,
+   "vcount": 32,
+   "istart": 222,
+   "icount": 54
+  },
+  {
+   "tex": "crs_gr02.png",
+   "vstart": 176,
+   "vcount": 44,
+   "istart": 276,
+   "icount": 66
+  },
+  {
+   "tex": "crs_wi02.png",
+   "vstart": 220,
+   "vcount": 36,
+   "istart": 342,
+   "icount": 72
+  },
+  {
+   "tex": "crs_gr02.png",
+   "vstart": 256,
+   "vcount": 52,
+   "istart": 414,
+   "icount": 78
+  },
+  {
+   "tex": "crs_fl_du03.png",
+   "vstart": 308,
+   "vcount": 48,
+   "istart": 492,
+   "icount": 84
+  },
+  {
+   "tex": "crs_mk.png",
+   "vstart": 356,
+   "vcount": 38,
+   "istart": 576,
+   "icount": 66
+  },
+  {
+   "tex": "crs_wa04.png",
+   "vstart": 394,
+   "vcount": 70,
+   "istart": 642,
+   "icount": 114
+  },
+  {
+   "tex": "crs_h03.png",
+   "vstart": 464,
+   "vcount": 66,
+   "istart": 756,
+   "icount": 126
+  },
+  {
+   "tex": "crs01_gate.png",
+   "vstart": 530,
+   "vcount": 50,
+   "istart": 882,
+   "icount": 96
+  },
+  {
+   "tex": "crs_mk03.png",
+   "vstart": 580,
+   "vcount": 88,
+   "istart": 978,
+   "icount": 150
+  },
+  {
+   "tex": "crs_wire.png",
+   "vstart": 668,
+   "vcount": 76,
+   "istart": 1128,
+   "icount": 198
+  },
+  {
+   "tex": "crs_wa01.png",
+   "vstart": 744,
+   "vcount": 110,
+   "istart": 1326,
+   "icount": 216
+  },
+  {
+   "tex": "crs_yane.png",
+   "vstart": 854,
+   "vcount": 156,
+   "istart": 1542,
+   "icount": 258
+  },
+  {
+   "tex": "crs_saku.png",
+   "vstart": 1010,
+   "vcount": 224,
+   "istart": 1800,
+   "icount": 336
+  },
+  {
+   "tex": "crs_h01.png",
+   "vstart": 1234,
+   "vcount": 174,
+   "istart": 2136,
+   "icount": 348
+  },
+  {
+   "tex": "crs_wa05.png",
+   "vstart": 1408,
+   "vcount": 207,
+   "istart": 2484,
+   "icount": 393
+  },
+  {
+   "tex": "crs_floor.png",
+   "vstart": 1615,
+   "vcount": 191,
+   "istart": 2877,
+   "icount": 381
+  },
+  {
+   "tex": "crs_box.png",
+   "vstart": 1806,
+   "vcount": 324,
+   "istart": 3258,
+   "icount": 486
+  },
+  {
+   "tex": "crs_bag.png",
+   "vstart": 2130,
+   "vcount": 314,
+   "istart": 3744,
+   "icount": 624
+  },
+  {
+   "tex": "crs_taru.png",
+   "vstart": 2444,
+   "vcount": 260,
+   "istart": 4368,
+   "icount": 612
+  },
+  {
+   "tex": "crs_board.png",
+   "vstart": 2704,
+   "vcount": 538,
+   "istart": 4980,
+   "icount": 930
+  },
+  {
+   "tex": null,
+   "vstart": 3242,
+   "vcount": 4,
+   "istart": 5910,
+   "icount": 6
+  }
+ ],
+ "textures": [
+  "crs01_gate.png",
+  "crs_fl_du03.png",
+  "crs_board.png",
+  "crs_floor.png",
+  "crs_h01.png",
+  "crs_h02.png",
+  "crs_h03.png",
+  "crs_bag.png",
+  "crs_board02.png",
+  "crs_box.png",
+  "crs_ce01.png",
+  "crs_gr01.png",
+  "crs_gr02.png",
+  "crs_mk02.png",
+  "crs_mk03.png",
+  "crs_mk.png",
+  "crs_taru.png",
+  "crs_wa01.png",
+  "crs_wa03.png",
+  "crs_wa04.png",
+  "crs_wa05.png",
+  "crs_wi01.png",
+  "crs_wi02.png",
+  "crs_wi03.png",
+  "crs_wi05.png",
+  "crs_wire.png",
+  "crs_yane.png",
+  "crs_saku.png"
+ ]
+}   

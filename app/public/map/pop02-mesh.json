@@ -1,0 +1,155 @@
+{
+ "name": "pop02",
+ "stride": 24,
+ "bboxMin": [
+  -76.6328125,
+  -5.09375,
+  -45.609375
+ ],
+ "bboxMax": [
+  78.41796875,
+  50.0,
+  53.5859375
+ ],
+ "vertexCount": 1849,
+ "indexCount": 2925,
+ "prims": [
+  {
+   "tex": "pop02_floorB.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "pop02_wa02.png",
+   "vstart": 4,
+   "vcount": 20,
+   "istart": 6,
+   "icount": 30
+  },
+  {
+   "tex": "pop02_boxA.png",
+   "vstart": 24,
+   "vcount": 32,
+   "istart": 36,
+   "icount": 48
+  },
+  {
+   "tex": "crs_mu01.png",
+   "vstart": 56,
+   "vcount": 31,
+   "istart": 84,
+   "icount": 51
+  },
+  {
+   "tex": "pop02_boxB.png",
+   "vstart": 87,
+   "vcount": 44,
+   "istart": 135,
+   "icount": 66
+  },
+  {
+   "tex": "pop02_boxD.png",
+   "vstart": 131,
+   "vcount": 56,
+   "istart": 201,
+   "icount": 84
+  },
+  {
+   "tex": "pop02_boxC.png",
+   "vstart": 187,
+   "vcount": 58,
+   "istart": 285,
+   "icount": 90
+  },
+  {
+   "tex": "pop02_table.png",
+   "vstart": 245,
+   "vcount": 64,
+   "istart": 375,
+   "icount": 96
+  },
+  {
+   "tex": "pop02_chair.png",
+   "vstart": 309,
+   "vcount": 90,
+   "istart": 471,
+   "icount": 138
+  },
+  {
+   "tex": "pop02_floorA.png",
+   "vstart": 399,
+   "vcount": 65,
+   "istart": 609,
+   "icount": 135
+  },
+  {
+   "tex": "pop02_wa.png",
+   "vstart": 464,
+   "vcount": 89,
+   "istart": 744,
+   "icount": 141
+  },
+  {
+   "tex": "pop02_cp01.png",
+   "vstart": 553,
+   "vcount": 112,
+   "istart": 885,
+   "icount": 192
+  },
+  {
+   "tex": "pop02_caster.png",
+   "vstart": 665,
+   "vcount": 113,
+   "istart": 1077,
+   "icount": 153
+  },
+  {
+   "tex": "pop02_kaidan.png",
+   "vstart": 778,
+   "vcount": 218,
+   "istart": 1230,
+   "icount": 348
+  },
+  {
+   "tex": "pop02_nuno.png",
+   "vstart": 996,
+   "vcount": 169,
+   "istart": 1578,
+   "icount": 303
+  },
+  {
+   "tex": "pop02_shelfA.png",
+   "vstart": 1165,
+   "vcount": 680,
+   "istart": 1881,
+   "icount": 1038
+  },
+  {
+   "tex": null,
+   "vstart": 1845,
+   "vcount": 4,
+   "istart": 2919,
+   "icount": 6
+  }
+ ],
+ "textures": [
+  "crs_mu01.png",
+  "pop02_boxA.png",
+  "pop02_boxB.png",
+  "pop02_boxC.png",
+  "pop02_boxD.png",
+  "pop02_caster.png",
+  "pop02_chair.png",
+  "pop02_cp01.png",
+  "pop02_floorB.png",
+  "pop02_floorA.png",
+  "pop02_kaidan.png",
+  "pop02_nuno.png",
+  "pop02_shelfA.png",
+  "pop02_table.png",
+  "pop02_wa.png",
+  "pop02_wa02.png"
+ ]
+}   

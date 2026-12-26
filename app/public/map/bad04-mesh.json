@@ -1,0 +1,156 @@
+{
+ "name": "bad04",
+ "stride": 24,
+ "bboxMin": [
+  -155.609375,
+  -0.7265625,
+  -140.53125
+ ],
+ "bboxMax": [
+  171.0703125,
+  72.296875,
+  171.0625
+ ],
+ "vertexCount": 4366,
+ "indexCount": 8070,
+ "prims": [
+  {
+   "tex": "bad_du01.png",
+   "vstart": 0,
+   "vcount": 16,
+   "istart": 0,
+   "icount": 24
+  },
+  {
+   "tex": "bad_ce01.png",
+   "vstart": 16,
+   "vcount": 24,
+   "istart": 24,
+   "icount": 36
+  },
+  {
+   "tex": "bad_du02.png",
+   "vstart": 40,
+   "vcount": 32,
+   "istart": 60,
+   "icount": 54
+  },
+  {
+   "tex": "bad_ro02.png",
+   "vstart": 72,
+   "vcount": 36,
+   "istart": 114,
+   "icount": 66
+  },
+  {
+   "tex": "bad_wa07.png",
+   "vstart": 108,
+   "vcount": 46,
+   "istart": 180,
+   "icount": 66
+  },
+  {
+   "tex": "bad_do02.png",
+   "vstart": 154,
+   "vcount": 72,
+   "istart": 246,
+   "icount": 144
+  },
+  {
+   "tex": "bad_ro01.png",
+   "vstart": 226,
+   "vcount": 112,
+   "istart": 390,
+   "icount": 186
+  },
+  {
+   "tex": "bad_wa02.png",
+   "vstart": 338,
+   "vcount": 120,
+   "istart": 576,
+   "icount": 240
+  },
+  {
+   "tex": "bad_cr01.png",
+   "vstart": 458,
+   "vcount": 157,
+   "istart": 816,
+   "icount": 261
+  },
+  {
+   "tex": "bad_do05.png",
+   "vstart": 615,
+   "vcount": 187,
+   "istart": 1077,
+   "icount": 333
+  },
+  {
+   "tex": "bad_li01.png",
+   "vstart": 802,
+   "vcount": 200,
+   "istart": 1410,
+   "icount": 312
+  },
+  {
+   "tex": "bad_co01.png",
+   "vstart": 1002,
+   "vcount": 298,
+   "istart": 1722,
+   "icount": 684
+  },
+  {
+   "tex": "bad_wa04.png",
+   "vstart": 1300,
+   "vcount": 468,
+   "istart": 2406,
+   "icount": 672
+  },
+  {
+   "tex": "bad_wa05.png",
+   "vstart": 1768,
+   "vcount": 487,
+   "istart": 3078,
+   "icount": 849
+  },
+  {
+   "tex": "bad_co02.png",
+   "vstart": 2255,
+   "vcount": 696,
+   "istart": 3927,
+   "icount": 1212
+  },
+  {
+   "tex": "bad_fl01.png",
+   "vstart": 2951,
+   "vcount": 652,
+   "istart": 5139,
+   "icount": 1332
+  },
+  {
+   "tex": "bad_bl01.png",
+   "vstart": 3603,
+   "vcount": 763,
+   "istart": 6471,
+   "icount": 1599
+  }
+ ],
+ "textures": [
+  "bad_bl01.png",
+  "bad_ce01.png",
+  "bad_co01.png",
+  "bad_co02.png",
+  "bad_cr01.png",
+  "bad_do02.png",
+  "bad_do05.png",
+  "bad_du01.png",
+  "bad_du02.png",
+  "bad_fl01.png",
+  "bad_li01.png",
+  "bad_ro01.png",
+  "bad_ro02.png",
+  "bad_wa02.png",
+  "bad_wa04.png",
+  "bad_wa05.png",
+  "bad_wa07.png"
+ ]
+}   

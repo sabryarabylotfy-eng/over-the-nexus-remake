@@ -1,0 +1,132 @@
+{
+ "name": "bad10",
+ "stride": 24,
+ "bboxMin": [
+  -35.076171875,
+  -0.244140625,
+  -38.048828125
+ ],
+ "bboxMax": [
+  35.076171875,
+  30.0,
+  37.0
+ ],
+ "vertexCount": 2555,
+ "indexCount": 4467,
+ "prims": [
+  {
+   "tex": "bad_signboard.png",
+   "vstart": 0,
+   "vcount": 16,
+   "istart": 0,
+   "icount": 24
+  },
+  {
+   "tex": "bad_ami1.png",
+   "vstart": 16,
+   "vcount": 20,
+   "istart": 24,
+   "icount": 30
+  },
+  {
+   "tex": "crw_bo02.png",
+   "vstart": 36,
+   "vcount": 22,
+   "istart": 54,
+   "icount": 42
+  },
+  {
+   "tex": "crw_mu01.png",
+   "vstart": 58,
+   "vcount": 31,
+   "istart": 96,
+   "icount": 51
+  },
+  {
+   "tex": "bad_wall.png",
+   "vstart": 89,
+   "vcount": 40,
+   "istart": 147,
+   "icount": 78
+  },
+  {
+   "tex": "bad_floor2.png",
+   "vstart": 129,
+   "vcount": 34,
+   "istart": 225,
+   "icount": 66
+  },
+  {
+   "tex": "bad_pillar.png",
+   "vstart": 163,
+   "vcount": 90,
+   "istart": 291,
+   "icount": 138
+  },
+  {
+   "tex": "bad_hinder.png",
+   "vstart": 253,
+   "vcount": 96,
+   "istart": 429,
+   "icount": 144
+  },
+  {
+   "tex": "crw_cp01.png",
+   "vstart": 349,
+   "vcount": 90,
+   "istart": 573,
+   "icount": 144
+  },
+  {
+   "tex": "bad_parts_hat.png",
+   "vstart": 439,
+   "vcount": 152,
+   "istart": 717,
+   "icount": 276
+  },
+  {
+   "tex": "bad_box.png",
+   "vstart": 591,
+   "vcount": 394,
+   "istart": 993,
+   "icount": 618
+  },
+  {
+   "tex": "bad_cab.png",
+   "vstart": 985,
+   "vcount": 400,
+   "istart": 1611,
+   "icount": 630
+  },
+  {
+   "tex": "bad_laptop.png",
+   "vstart": 1385,
+   "vcount": 472,
+   "istart": 2241,
+   "icount": 1032
+  },
+  {
+   "tex": "bad_parts.png",
+   "vstart": 1857,
+   "vcount": 698,
+   "istart": 3273,
+   "icount": 1194
+  }
+ ],
+ "textures": [
+  "bad_ami1.png",
+  "bad_box.png",
+  "bad_cab.png",
+  "bad_floor2.png",
+  "bad_hinder.png",
+  "bad_laptop.png",
+  "bad_parts_hat.png",
+  "bad_parts.png",
+  "bad_pillar.png",
+  "bad_signboard.png",
+  "bad_wall.png",
+  "crw_bo02.png",
+  "crw_cp01.png",
+  "crw_mu01.png"
+ ]
+}  

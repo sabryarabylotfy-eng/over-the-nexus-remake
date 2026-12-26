@@ -1,0 +1,116 @@
+{
+ "name": "dae05",
+ "stride": 24,
+ "bboxMin": [
+  -53.19921875,
+  -0.001953125,
+  -40.486328125
+ ],
+ "bboxMax": [
+  51.5390625,
+  30.0,
+  40.939453125
+ ],
+ "vertexCount": 867,
+ "indexCount": 1491,
+ "prims": [
+  {
+   "tex": "dae5_map.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "dae5_winA.png",
+   "vstart": 4,
+   "vcount": 12,
+   "istart": 6,
+   "icount": 18
+  },
+  {
+   "tex": "dae5_boxA.png",
+   "vstart": 16,
+   "vcount": 30,
+   "istart": 24,
+   "icount": 54
+  },
+  {
+   "tex": "dae5_boxB.png",
+   "vstart": 46,
+   "vcount": 38,
+   "istart": 78,
+   "icount": 60
+  },
+  {
+   "tex": "dae5_duct.png",
+   "vstart": 84,
+   "vcount": 40,
+   "istart": 138,
+   "icount": 60
+  },
+  {
+   "tex": "dae5_shelfB.png",
+   "vstart": 124,
+   "vcount": 24,
+   "istart": 198,
+   "icount": 48
+  },
+  {
+   "tex": "dae5_drum01.png",
+   "vstart": 148,
+   "vcount": 34,
+   "istart": 246,
+   "icount": 72
+  },
+  {
+   "tex": "dae5_table.png",
+   "vstart": 182,
+   "vcount": 76,
+   "istart": 318,
+   "icount": 114
+  },
+  {
+   "tex": "dae5_wallA.png",
+   "vstart": 258,
+   "vcount": 106,
+   "istart": 432,
+   "icount": 198
+  },
+  {
+   "tex": "dae5_floorA.png",
+   "vstart": 364,
+   "vcount": 86,
+   "istart": 630,
+   "icount": 198
+  },
+  {
+   "tex": "dae5_pc.png",
+   "vstart": 450,
+   "vcount": 129,
+   "istart": 828,
+   "icount": 231
+  },
+  {
+   "tex": "dae5_shelfA.png",
+   "vstart": 579,
+   "vcount": 288,
+   "istart": 1059,
+   "icount": 432
+  }
+ ],
+ "textures": [
+  "dae5_boxA.png",
+  "dae5_boxB.png",
+  "dae5_drum01.png",
+  "dae5_duct.png",
+  "dae5_floorA.png",
+  "dae5_map.png",
+  "dae5_pc.png",
+  "dae5_shelfA.png",
+  "dae5_table.png",
+  "dae5_wallA.png",
+  "dae5_winA.png",
+  "dae5_shelfB.png"
+ ]
+} 

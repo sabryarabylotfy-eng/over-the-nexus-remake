@@ -1,0 +1,194 @@
+{
+ "name": "pop03",
+ "stride": 24,
+ "bboxMin": [
+  -130.0,
+  -48.8359375,
+  -119.0
+ ],
+ "bboxMax": [
+  158.59375,
+  102.203125,
+  70.0
+ ],
+ "vertexCount": 1382,
+ "indexCount": 2718,
+ "prims": [
+  {
+   "tex": "pop01_ud.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "pop01_apple.png",
+   "vstart": 4,
+   "vcount": 8,
+   "istart": 6,
+   "icount": 12
+  },
+  {
+   "tex": "pop02_boxA.png",
+   "vstart": 12,
+   "vcount": 12,
+   "istart": 18,
+   "icount": 18
+  },
+  {
+   "tex": "pop03_wa02.png",
+   "vstart": 24,
+   "vcount": 12,
+   "istart": 36,
+   "icount": 18
+  },
+  {
+   "tex": "pop02_boxD.png",
+   "vstart": 36,
+   "vcount": 20,
+   "istart": 54,
+   "icount": 30
+  },
+  {
+   "tex": "pop03_grass02.png",
+   "vstart": 56,
+   "vcount": 18,
+   "istart": 84,
+   "icount": 30
+  },
+  {
+   "tex": "pop01_nu02.png",
+   "vstart": 74,
+   "vcount": 18,
+   "istart": 114,
+   "icount": 36
+  },
+  {
+   "tex": "pop01_ud02.png",
+   "vstart": 92,
+   "vcount": 20,
+   "istart": 150,
+   "icount": 42
+  },
+  {
+   "tex": "pop01_ud.png",
+   "vstart": 112,
+   "vcount": 40,
+   "istart": 192,
+   "icount": 60
+  },
+  {
+   "tex": "pop01_ya01.png",
+   "vstart": 152,
+   "vcount": 52,
+   "istart": 252,
+   "icount": 84
+  },
+  {
+   "tex": "pop03_wa01.png",
+   "vstart": 204,
+   "vcount": 54,
+   "istart": 336,
+   "icount": 90
+  },
+  {
+   "tex": "pop02_boxC.png",
+   "vstart": 258,
+   "vcount": 54,
+   "istart": 426,
+   "icount": 84
+  },
+  {
+   "tex": "pop03_grass01.png",
+   "vstart": 312,
+   "vcount": 36,
+   "istart": 510,
+   "icount": 90
+  },
+  {
+   "tex": "pop03_wa04.png",
+   "vstart": 348,
+   "vcount": 72,
+   "istart": 600,
+   "icount": 108
+  },
+  {
+   "tex": "pop03_wa03.png",
+   "vstart": 420,
+   "vcount": 52,
+   "istart": 708,
+   "icount": 108
+  },
+  {
+   "tex": "pop03_gbox.png",
+   "vstart": 472,
+   "vcount": 70,
+   "istart": 816,
+   "icount": 102
+  },
+  {
+   "tex": "pop01_garbage.png",
+   "vstart": 542,
+   "vcount": 60,
+   "istart": 918,
+   "icount": 144
+  },
+  {
+   "tex": "pop01_wa06.png",
+   "vstart": 602,
+   "vcount": 80,
+   "istart": 1062,
+   "icount": 156
+  },
+  {
+   "tex": "pop01_gar02.png",
+   "vstart": 682,
+   "vcount": 68,
+   "istart": 1218,
+   "icount": 162
+  },
+  {
+   "tex": "pop01_ud.png",
+   "vstart": 750,
+   "vcount": 196,
+   "istart": 1380,
+   "icount": 294
+  },
+  {
+   "tex": "pop03_gomi.png",
+   "vstart": 946,
+   "vcount": 124,
+   "istart": 1674,
+   "icount": 276
+  },
+  {
+   "tex": "pop03_floor.png",
+   "vstart": 1070,
+   "vcount": 312,
+   "istart": 1950,
+   "icount": 768
+  }
+ ],
+ "textures": [
+  "pop01_apple.png",
+  "pop01_gar02.png",
+  "pop03_wa01.png",
+  "pop01_ya01.png",
+  "pop01_nu02.png",
+  "pop01_ud02.png",
+  "pop02_boxA.png",
+  "pop02_boxC.png",
+  "pop02_boxD.png",
+  "pop03_floor.png",
+  "pop03_grass01.png",
+  "pop01_garbage.png",
+  "pop03_gbox.png",
+  "pop03_gomi.png",
+  "pop03_grass02.png",
+  "pop01_ud.png",
+  "pop03_wa02.png",
+  "pop03_wa03.png",
+  "pop03_wa04.png",
+  "pop01_wa06.png"
+ ]
+}

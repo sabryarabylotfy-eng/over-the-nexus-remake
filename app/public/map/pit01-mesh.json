@@ -1,0 +1,131 @@
+{
+ "name": "pit01",
+ "stride": 24,
+ "bboxMin": [
+  -163.5,
+  -1.1875,
+  -1232.0625
+ ],
+ "bboxMax": [
+  161.375,
+  50.8125,
+  150.0
+ ],
+ "vertexCount": 2888,
+ "indexCount": 5928,
+ "prims": [
+  {
+   "tex": "pit_du01.png",
+   "vstart": 0,
+   "vcount": 36,
+   "istart": 0,
+   "icount": 54
+  },
+  {
+   "tex": "pit_seat02.png",
+   "vstart": 36,
+   "vcount": 44,
+   "istart": 54,
+   "icount": 90
+  },
+  {
+   "tex": "pit_cnt03.png",
+   "vstart": 80,
+   "vcount": 72,
+   "istart": 144,
+   "icount": 132
+  },
+  {
+   "tex": "pit_cnt02.png",
+   "vstart": 152,
+   "vcount": 86,
+   "istart": 276,
+   "icount": 144
+  },
+  {
+   "tex": "wht01_floorA.png",
+   "vstart": 238,
+   "vcount": 60,
+   "istart": 420,
+   "icount": 150
+  },
+  {
+   "tex": "pit_cnt04.png",
+   "vstart": 298,
+   "vcount": 82,
+   "istart": 570,
+   "icount": 126
+  },
+  {
+   "tex": "pit_boxA.png",
+   "vstart": 380,
+   "vcount": 96,
+   "istart": 696,
+   "icount": 180
+  },
+  {
+   "tex": "pit_pc.png",
+   "vstart": 476,
+   "vcount": 108,
+   "istart": 876,
+   "icount": 180
+  },
+  {
+   "tex": null,
+   "vstart": 584,
+   "vcount": 108,
+   "istart": 1056,
+   "icount": 258
+  },
+  {
+   "tex": "pit_seat.png",
+   "vstart": 692,
+   "vcount": 230,
+   "istart": 1314,
+   "icount": 366
+  },
+  {
+   "tex": "pit_floorA.png",
+   "vstart": 922,
+   "vcount": 220,
+   "istart": 1680,
+   "icount": 432
+  },
+  {
+   "tex": "pit_cnt01.png",
+   "vstart": 1142,
+   "vcount": 280,
+   "istart": 2112,
+   "icount": 516
+  },
+  {
+   "tex": "pit_seat03.png",
+   "vstart": 1422,
+   "vcount": 326,
+   "istart": 2628,
+   "icount": 600
+  },
+  {
+   "tex": "pit_fence.png",
+   "vstart": 1748,
+   "vcount": 1140,
+   "istart": 3228,
+   "icount": 2700
+  }
+ ],
+ "textures": [
+  "wht01_floorA.png",
+  "pit_cnt01.png",
+  "pit_cnt02.png",
+  "pit_cnt03.png",
+  "pit_cnt04.png",
+  "pit_boxA.png",
+  "pit_du01.png",
+  "pit_fence.png",
+  "pit_floorA.png",
+  "pit_pc.png",
+  "pit_seat.png",
+  "pit_seat02.png",
+  "pit_seat03.png"
+ ]
+}

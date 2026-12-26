@@ -1,0 +1,76 @@
+{
+ "name": "gor02",
+ "stride": 24,
+ "bboxMin": [
+  -136.2578125,
+  -0.203125,
+  -194.3046875
+ ],
+ "bboxMax": [
+  136.2578125,
+  110.6171875,
+  141.953125
+ ],
+ "vertexCount": 2537,
+ "indexCount": 4515,
+ "prims": [
+  {
+   "tex": "gor_banc.png",
+   "vstart": 0,
+   "vcount": 56,
+   "istart": 0,
+   "icount": 108
+  },
+  {
+   "tex": "gor_ligh.png",
+   "vstart": 56,
+   "vcount": 92,
+   "istart": 108,
+   "icount": 138
+  },
+  {
+   "tex": "gor_door.png",
+   "vstart": 148,
+   "vcount": 124,
+   "istart": 246,
+   "icount": 192
+  },
+  {
+   "tex": "gor_fl01.png",
+   "vstart": 272,
+   "vcount": 226,
+   "istart": 438,
+   "icount": 522
+  },
+  {
+   "tex": "gor_boar.png",
+   "vstart": 498,
+   "vcount": 500,
+   "istart": 960,
+   "icount": 870
+  },
+  {
+   "tex": "gor_wa01.png",
+   "vstart": 998,
+   "vcount": 683,
+   "istart": 1830,
+   "icount": 1059
+  },
+  {
+   "tex": "gor_seat.png",
+   "vstart": 1681,
+   "vcount": 856,
+   "istart": 2889,
+   "icount": 1626
+  }
+ ],
+ "textures": [
+  "gor_banc.png",
+  "gor_boar.png",
+  "gor_door.png",
+  "gor_fl01.png",
+  "gor_ligh.png",
+  "gor_seat.png",
+  "gor_wa01.png"
+ ]
+}

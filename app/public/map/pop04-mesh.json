@@ -1,0 +1,84 @@
+{
+ "name": "pop04",
+ "stride": 24,
+ "bboxMin": [
+  -40.0,
+  0.0,
+  -127.4453125
+ ],
+ "bboxMax": [
+  40.0,
+  30.0,
+  87.4921875
+ ],
+ "vertexCount": 391,
+ "indexCount": 711,
+ "prims": [
+  {
+   "tex": "pop04_reaf.png",
+   "vstart": 0,
+   "vcount": 16,
+   "istart": 0,
+   "icount": 24
+  },
+  {
+   "tex": "pop02_boxA.png",
+   "vstart": 16,
+   "vcount": 20,
+   "istart": 24,
+   "icount": 30
+  },
+  {
+   "tex": "pop02_boxD.png",
+   "vstart": 36,
+   "vcount": 20,
+   "istart": 54,
+   "icount": 30
+  },
+  {
+   "tex": "pop04_paper.png",
+   "vstart": 56,
+   "vcount": 40,
+   "istart": 84,
+   "icount": 66
+  },
+  {
+   "tex": "pop04_shineA.png",
+   "vstart": 96,
+   "vcount": 64,
+   "istart": 150,
+   "icount": 96
+  },
+  {
+   "tex": "pop04_floorA.png",
+   "vstart": 160,
+   "vcount": 48,
+   "istart": 246,
+   "icount": 96
+  },
+  {
+   "tex": "pop04_floorB.png",
+   "vstart": 208,
+   "vcount": 48,
+   "istart": 342,
+   "icount": 90
+  },
+  {
+   "tex": "pop04_wall.png",
+   "vstart": 256,
+   "vcount": 135,
+   "istart": 432,
+   "icount": 279
+  }
+ ],
+ "textures": [
+  "pop02_boxA.png",
+  "pop02_boxD.png",
+  "pop04_floorA.png",
+  "pop04_floorB.png",
+  "pop04_paper.png",
+  "pop04_reaf.png",
+  "pop04_shineA.png",
+  "pop04_wall.png"
+ ]
+}  

@@ -1,0 +1,11 @@
+{
+ "models_in": 2,
+ "models_out": 2,
+ "skipped": [],
+ "failed": [],
+ "seconds": 0.1,
+ "built": [
+  "player01",
+  "npc02"
+ ]
+}
