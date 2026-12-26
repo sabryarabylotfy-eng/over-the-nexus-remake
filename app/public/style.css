@@ -97,7 +97,7 @@ html[data-wide="0"] .board { grid-column: 1; }
   display: grid; grid-template-columns: 1fr 54px;
   gap: 5px; padding: 6px 10px 4px;
 }
-.field { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: clamp(11px, 1.3vw, 18px); min-height: 0; }
+.field { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 0.95vw, 13px); min-height: 0; }
 .mat {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: min(1120px, 100%); height: calc(100% - 14px);
@@ -117,46 +117,46 @@ html[data-wide="0"] .board { grid-column: 1; }
 .row {
   display: grid;
   grid-template-columns: minmax(46px, 76px) repeat(5, minmax(58px, 112px)) minmax(58px, 112px) minmax(46px, 76px) minmax(46px, 76px);
-  gap: clamp(9px, 1.15vw, 16px);
+  gap: clamp(8px, 0.95vw, 13px);
   justify-content: center;
   align-items: stretch;
   position: relative;
 }
 
-/* Zone silhouette, measured off the reference: top corners chamfered at 45 degrees,
-   straight sides, and the bottom steps inward at both corners into a narrow foot.
-   Drawn as a 1 px ring (even-odd clip) plus a faint wash, so five zones read as five
-   separate spaces on the background rather than one lattice. */
+/* Zone silhouette, measured off the reference: a small 45 degree cut at the top
+   corners (8% of the width), straight sides, and the bottom stepping in by 6% at
+   both corners into a narrow foot. Drawn as a 1 px ring plus a faint wash. The card
+   is what fills the zone; the zone is a marking on the floor under it. */
 .zone {
   position: relative;
   background: none; border: 0; border-radius: 0;
-  --zone-outline: rgba(232, 244, 255, 0.38);
-  --zone-wash: rgba(206, 226, 250, 0.055);
+  --zone-outline: rgba(232, 244, 255, 0.25);
+  --zone-wash: rgba(206, 226, 250, 0.05);
   transition: transform .15s, background .15s;
 }
 .zone::before {
   content: ''; position: absolute; inset: 0; z-index: 0;
   background: var(--zone-outline);
   clip-path: polygon(evenodd,
-    5.5% 0%, 94.5% 0%, 100% 5.5%, 100% 77%,
-    90% 77%, 90% 100%, 10% 100%, 10% 77%,
-    0% 77%, 0% 5.5%,
-    6.7% 1.2%, 93.3% 1.2%, 98.8% 6.7%, 98.8% 75.8%,
-    91.2% 75.8%, 91.2% 98.8%, 8.8% 98.8%, 8.8% 75.8%,
-    1.2% 75.8%, 1.2% 6.7%
+    8% 0%, 92% 0%, 100% 8%, 100% 77%,
+    94% 77%, 94% 100%, 6% 100%, 6% 77%,
+    0% 77%, 0% 8%,
+    8.8% 1.2%, 91.2% 1.2%, 98.8% 8.6%, 98.8% 75.8%,
+    92.8% 75.8%, 92.8% 98.8%, 7.2% 98.8%, 7.2% 75.8%,
+    1.2% 75.8%, 1.2% 8.6%
   );
 }
 .zone::after {
   content: ''; position: absolute; inset: 0; z-index: 0;
   background: var(--zone-wash);
   clip-path: polygon(
-    6.7% 1.2%, 93.3% 1.2%, 98.8% 6.7%, 98.8% 75.8%,
-    91.2% 75.8%, 91.2% 98.8%, 8.8% 98.8%, 8.8% 75.8%,
-    1.2% 75.8%, 1.2% 6.7%
+    8.8% 1.2%, 91.2% 1.2%, 98.8% 8.6%, 98.8% 75.8%,
+    92.8% 75.8%, 92.8% 98.8%, 7.2% 98.8%, 7.2% 75.8%,
+    1.2% 75.8%, 1.2% 8.6%
   );
 }
 .zone > * { position: relative; z-index: 1; }
-.zone.field { --zone-outline: rgba(255, 214, 120, 0.42); --zone-wash: rgba(255, 214, 120, 0.05); }
+.zone.field { --zone-outline: rgba(255, 214, 120, 0.30); --zone-wash: rgba(255, 214, 120, 0.04); }
 .zone .slot-label {
   position: absolute; inset: 0; display: grid; place-items: center;
   font-size: 9px; letter-spacing: 1.6px; color: rgba(150, 190, 230, 0.35);
@@ -523,7 +523,7 @@ body.title-on #title-screen { visibility: visible !important; }
 /* A card sits inside a zone the way the reference shows it: narrower than the zone,
    with the zone outline still visible around it. */
 .zone > .card {
-  left: 16%; right: 16%; top: 2%; bottom: 2%;
+  left: 14%; right: 14%; top: -1%; bottom: auto; height: 102%;
   border-radius: 3px;
 }
 
