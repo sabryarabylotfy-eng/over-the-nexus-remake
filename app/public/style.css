@@ -97,7 +97,7 @@ html[data-wide="0"] .board { grid-column: 1; }
   display: grid; grid-template-columns: 1fr 54px;
   gap: 5px; padding: 6px 10px 4px;
 }
-.field { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 4px; min-height: 0; }
+.field { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: clamp(11px, 1.3vw, 18px); min-height: 0; }
 .mat {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: min(1120px, 100%); height: calc(100% - 14px);
@@ -117,20 +117,21 @@ html[data-wide="0"] .board { grid-column: 1; }
 .row {
   display: grid;
   grid-template-columns: minmax(46px, 76px) repeat(5, minmax(58px, 112px)) minmax(58px, 112px) minmax(46px, 76px) minmax(46px, 76px);
-  gap: clamp(4px, 0.55vw, 10px);
+  gap: clamp(9px, 1.15vw, 16px);
   justify-content: center;
   align-items: stretch;
   position: relative;
 }
 
 /* Zone silhouette, measured off the reference: top corners chamfered at 45 degrees,
-   straight sides, and the bottom steps inward at both corners so the outline narrows
-   into a small foot. Drawn as a ring (even-odd clip) plus a translucent wash. */
+   straight sides, and the bottom steps inward at both corners into a narrow foot.
+   Drawn as a 1 px ring (even-odd clip) plus a faint wash, so five zones read as five
+   separate spaces on the background rather than one lattice. */
 .zone {
   position: relative;
   background: none; border: 0; border-radius: 0;
-  --zone-outline: rgba(226, 240, 255, 0.55);
-  --zone-wash: rgba(210, 230, 255, 0.075);
+  --zone-outline: rgba(232, 244, 255, 0.38);
+  --zone-wash: rgba(206, 226, 250, 0.055);
   transition: transform .15s, background .15s;
 }
 .zone::before {
@@ -140,22 +141,22 @@ html[data-wide="0"] .board { grid-column: 1; }
     5.5% 0%, 94.5% 0%, 100% 5.5%, 100% 77%,
     90% 77%, 90% 100%, 10% 100%, 10% 77%,
     0% 77%, 0% 5.5%,
-    2.2% 7.5%, 2.2% 75.2%, 11.4% 75.2%, 11.4% 97.4%,
-    88.6% 97.4%, 88.6% 75.2%, 97.8% 75.2%, 97.8% 7.5%,
-    93.2% 2.6%, 6.8% 2.6%
+    6.7% 1.2%, 93.3% 1.2%, 98.8% 6.7%, 98.8% 75.8%,
+    91.2% 75.8%, 91.2% 98.8%, 8.8% 98.8%, 8.8% 75.8%,
+    1.2% 75.8%, 1.2% 6.7%
   );
 }
 .zone::after {
   content: ''; position: absolute; inset: 0; z-index: 0;
   background: var(--zone-wash);
   clip-path: polygon(
-    6.8% 2.6%, 93.2% 2.6%, 97.8% 7.5%, 97.8% 75.2%,
-    88.6% 75.2%, 88.6% 97.4%, 11.4% 97.4%, 11.4% 75.2%,
-    2.2% 75.2%, 2.2% 7.5%
+    6.7% 1.2%, 93.3% 1.2%, 98.8% 6.7%, 98.8% 75.8%,
+    91.2% 75.8%, 91.2% 98.8%, 8.8% 98.8%, 8.8% 75.8%,
+    1.2% 75.8%, 1.2% 6.7%
   );
 }
 .zone > * { position: relative; z-index: 1; }
-.zone.field { --zone-outline: rgba(255, 214, 120, 0.55); --zone-wash: rgba(255, 214, 120, 0.07); }
+.zone.field { --zone-outline: rgba(255, 214, 120, 0.42); --zone-wash: rgba(255, 214, 120, 0.05); }
 .zone .slot-label {
   position: absolute; inset: 0; display: grid; place-items: center;
   font-size: 9px; letter-spacing: 1.6px; color: rgba(150, 190, 230, 0.35);
