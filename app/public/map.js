@@ -149,3 +149,5 @@ window.__collisionTest = () => {
   }
   return 'no wall found';
 };
+
+document.getElementById('map-duel').addEventListener('click', () => { window.location.href = '/index.html'; });

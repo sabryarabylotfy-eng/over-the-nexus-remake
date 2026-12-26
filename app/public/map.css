@@ -5,3 +5,8 @@ html, body { margin: 0; height: 100%; background: #05070c; overflow: hidden; fon
 .mh-title { font-size: 13px; letter-spacing: 3px; }
 .mh-hint { font-size: 10px; letter-spacing: 1px; color: rgba(180, 210, 240, 0.65); margin-top: 4px; }
 #map-note { position: absolute; right: 14px; bottom: 10px; font-size: 9.5px; letter-spacing: 0.5px; color: rgba(160, 190, 220, 0.55); }
+
+#map-duel { position: absolute; right: 16px; top: 14px; padding: 7px 16px; border-radius: 6px; cursor: pointer;
+  font: 600 11px/1 'DejaVu Sans', system-ui, sans-serif; letter-spacing: 2px; color: #041018;
+  background: linear-gradient(120deg, #7ff4ff, #35d0ff); border: 0; }
+#map-duel:hover { filter: brightness(1.12); }
