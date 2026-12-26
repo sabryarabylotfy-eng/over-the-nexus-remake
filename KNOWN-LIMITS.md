@@ -1,0 +1,80 @@
+# Known limits
+
+Things this build does not do, and why. Newest first. Anything here was hit while
+building it, not guessed.
+
+## Open question: a click on a card in hand
+
+Clicking a card in the player's hand did not open the action menu against the
+recorded duel view, and we could not establish whether that is the shape of the
+recorded prompt or a real break in the click path.
+
+What was tried: a synthetic pointerdown, mousedown, mouseup and click on the first
+hand card; the same on a real capture run; reading the menu element before and
+after; and calling the app's own `openMenu` directly, which does render the menu
+correctly. The hand-click handler is wired (`onHandClick` on every hand card) and
+its action list is built from the pending prompt, so the failure is either that the
+recorded view's prompt does not list a summonable card in the shape the handler
+looks for, or that the handler is reached and produces nothing.
+
+Why it cannot be settled here: the engine that produces the real prompt is a
+Windows executable and does not run in this environment. The first thing to check
+on a real machine is whether clicking a card in hand opens Normal Summon / Set.
+
+## The opponent has no identity
+
+The engine's view says what is on the board, never who is across it. Its HTTP
+surface is `/api/cards`, `/api/events`, `/api/respond`, `/api/restart`, and its
+view carries `snapshot`, `mzone`, `szone`, `handCount`, `deckCount`, `banished`,
+`pending` and `turnPlayer`. There is no deck id, no character, no name. The engine
+also takes no deck argument: it reads `app/decks/human.ydk` and
+`app/decks/ai.ydk` from disk.
+
+Consequence: one theme plays, Jack's, because the board was built around him.
+Twelve of the thirteen character tracks sit in `themes/` with no trigger that can
+find them. The wiring is ready (`keyForDeck` maps a deck identifier to a key), the
+data is not there. Writing `ai.ydk` as one of the game's 305 presets would make the
+opponent knowable, but that decides who he duels, so it is a product decision.
+
+## Story scenes name their speakers by number
+
+`story.json` gives each line a portrait id (202, 203, 300...). We can only prove
+what two of those numbers are, because the only two we have matched to a character
+are 123 (Yusei) and 202 (Jack). Everything else in the story is a number with no
+name we can defend, which is why the story screen never prints a name and why
+themes cannot follow the story.
+
+## The field spell is not a board zone in the DS original
+
+In the original, the field spell is a two-slot status panel at the top left of the
+board, labelled A and B, not a zone on the grid. Tag Force and the GX remaster do
+draw it as a zone. We draw it as a zone because the user asked for it above the
+extra deck, and the side-box order follows that instruction rather than the DS
+frame.
+
+## The opponent's side boxes had to be derived
+
+The DS original draws both field spell slots in one corner panel, so its four
+corner piles are the only side boxes it shows. The order for the far player was
+derived from the near player's, rotated 180 degrees, because all three references
+agree on where the decks sit (near deck bottom right, far deck top left). If a
+reference ever shows otherwise, the far column is the one line to change.
+
+## The duel flow is unverified here
+
+The engine is a Windows executable. Nothing in this environment can run it, so
+every rule-side behaviour (drawing, summoning, setting, positions, battle, life
+points, phase answers, a duel to the end) is untested on this side. The UI was
+tested against a recorded view only. Clicking a card in hand opened no action menu
+against that recorded view, and we could not establish whether that is the shape of
+the recorded prompt or a real break in the click path.
+
+## Story order is ours
+
+The 74 scenes are in an order we chose. The game's own chapter order is not in the
+data that can be read out of the ROM.
+
+## Card art comes from outside the ROM
+
+Card images are downloaded once at build time, keyed by passcode. They are not
+from his copy of the game. Everything else visual is.

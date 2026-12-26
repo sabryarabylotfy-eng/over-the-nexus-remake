@@ -68,3 +68,74 @@ Nothing is redrawn. Every element comes from the user's own copy of the game.
 
 Run `OverTheNexus-core.exe`. It opens the game in a window; the first run
 unpacks `app/data.tar.xz` if the engine data is not already on disk.
+
+## Running it from the repo
+
+The exe is a Windows program. From a Windows machine, in the repo root:
+
+    tar -xf app/data.tar.xz        (once: this is what creates app/data and app/engine)
+    OverTheNexus-core.exe --no-browser --port 8787
+
+Then open http://127.0.0.1:8787/index.html. The exe serves `app/public` from the
+folder it sits in, reads the two decks in `app/decks/` (human.ydk and ai.ydk) and
+writes nothing outside the folder except its log.
+
+On Linux or macOS there is no engine: the exe will not run, and the UI alone
+cannot duel. `tools/start.bat` and `tools/diagnose.bat` are the Windows helpers.
+
+## Making the build zip
+
+    tools/make_build.sh 30        # the number is the build
+
+It copies the exe, the vbs, the icon, `tools/`, `app/` (with `data.tar.xz`
+unpacked into `app/data` and `app/engine`) and the README into a staging folder,
+stamps the build number into READ-ME.txt, and writes
+`OverTheNexus-build<N>.zip` plus its md5 and sha256. Nothing else is added and
+nothing is downloaded at build time.
+
+## Where every asset comes from, and what it is licensed as
+
+| asset | where it comes from | licence position |
+|---|---|---|
+| Card images, `app/assets/cards/` | downloaded once at build time from ygoprodeck, keyed by passcode, 150x219 JPEG q86 | Konami's card art. Third-party site, not ours, not licensed to us. Ships only inside his private build. |
+| Card text and stats, `app/data/cards.json` | decoded from his own ROM copy | Konami's data |
+| Card scripts, `app/engine/CardScripts/` | the ygopro project's Lua scripts | ygopro is open source; the scripts carry their own notices. Check them before any redistribution. |
+| Duel engine, `OverTheNexus-core.exe` | built around the ygopro core, wrapped as a Windows server | the wrapper is ours; the core's licence travels with it |
+| Backgrounds and bust art, `app/public/story/`, `story/hd/` | decoded from his ROM copy (the game's own BG and character art) | Konami and NAS. Not licensed to us. |
+| Title art and logo, `app/public/title/` | the ROM's own title screen and the `title_logo01_en` model, decoded and re-composed | Konami and NAS |
+| Character music, `app/public/themes/` | his own mp3 files, copied byte for byte, never re-encoded | his files, his call |
+| Font, `app/public/fonts/BarlowCondensed-Bold.ttf` | Barlow Condensed, bundled with its OFL.txt | SIL Open Font License 1.1, redistribution allowed with the licence file |
+| The UI code (`app.js`, `style.css`, the HTML) | written for this project | ours |
+
+The short version: the code and the layout are ours, the font is open, the music
+is his, and everything visual is Konami's, taken from his own copy of the game.
+That is why this stays a private build for him and is not published.
+
+## Architecture, and where the seam is
+
+The engine and the UI meet at one place: the view JSON the server pushes over
+`/api/events`, and the answers the UI posts to `/api/respond`. Nothing else.
+
+- `OverTheNexus-core.exe` owns the rules, the card database and the scripts. It
+  holds two deck files and plays them against each other. It never sends a card
+  face the player should not see, and it never says who the opponent is.
+- `app/public/app.js` is the board client. It knows nothing about the rules: it
+  renders the view, and every legal option comes from the pending prompt inside
+  that view. A click becomes one of the answers the prompt offers, or nothing.
+- The view carries `snapshot` (both sides: life, hand count, deck and extra
+  counts, grave, banished, mzone, szone), `pending` (what the engine will accept
+  right now), `turnPlayer`, `turn` and `phase`, plus a log.
+- `app/public/music.js` and `themes.json` map a character key to a file in
+  `themes/`. The key comes from the game's own deck identifiers. The board asks
+  for one key, which is the hard-coded opponent.
+- `app/public/story.html` and `story.json` are a player for the game's own story
+  scenes: 74 chapters, each with a background, a portrait set and lines. The
+  speaker is a portrait id, not a name.
+- `app/public/deck.html` is the deck editor. It reads the card table from
+  `/api/cards`, loads the game's 305 preset decks out of `decks.json`, checks the
+  deck rules and writes a .ydk into `app/decks/`.
+- `app/public/res.js` sets the stage size and is the only thing that touches
+  layout on resize.
+
+The seam is deliberately thin. Anything that needs to know a rule lives in the
+engine; anything that needs to know a pixel lives in the browser.
