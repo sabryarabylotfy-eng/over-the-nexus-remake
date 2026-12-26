@@ -1,0 +1,116 @@
+{
+ "name": "bad03",
+ "stride": 24,
+ "bboxMin": [
+  -162.3125,
+  -30.0078125,
+  -136.0390625
+ ],
+ "bboxMax": [
+  149.828125,
+  86.203125,
+  165.21875
+ ],
+ "vertexCount": 2517,
+ "indexCount": 4809,
+ "prims": [
+  {
+   "tex": "bad_du01.png",
+   "vstart": 0,
+   "vcount": 8,
+   "istart": 0,
+   "icount": 12
+  },
+  {
+   "tex": "bad_ce01.png",
+   "vstart": 8,
+   "vcount": 22,
+   "istart": 12,
+   "icount": 42
+  },
+  {
+   "tex": "bad_du02.png",
+   "vstart": 30,
+   "vcount": 28,
+   "istart": 54,
+   "icount": 48
+  },
+  {
+   "tex": "bad_do02.png",
+   "vstart": 58,
+   "vcount": 126,
+   "istart": 102,
+   "icount": 198
+  },
+  {
+   "tex": "bad_do05.png",
+   "vstart": 184,
+   "vcount": 146,
+   "istart": 300,
+   "icount": 240
+  },
+  {
+   "tex": "bad_ro03.png",
+   "vstart": 330,
+   "vcount": 117,
+   "istart": 540,
+   "icount": 207
+  },
+  {
+   "tex": "bad_ro02.png",
+   "vstart": 447,
+   "vcount": 152,
+   "istart": 747,
+   "icount": 252
+  },
+  {
+   "tex": "bad_ro01.png",
+   "vstart": 599,
+   "vcount": 173,
+   "istart": 999,
+   "icount": 303
+  },
+  {
+   "tex": "bad_co02.png",
+   "vstart": 772,
+   "vcount": 254,
+   "istart": 1302,
+   "icount": 456
+  },
+  {
+   "tex": "bad_co01.png",
+   "vstart": 1026,
+   "vcount": 278,
+   "istart": 1758,
+   "icount": 636
+  },
+  {
+   "tex": "bad_fl01.png",
+   "vstart": 1304,
+   "vcount": 455,
+   "istart": 2394,
+   "icount": 891
+  },
+  {
+   "tex": "bad_wa05.png",
+   "vstart": 1759,
+   "vcount": 758,
+   "istart": 3285,
+   "icount": 1524
+  }
+ ],
+ "textures": [
+  "bad_ce01.png",
+  "bad_co01.png",
+  "bad_co02.png",
+  "bad_do02.png",
+  "bad_do05.png",
+  "bad_du01.png",
+  "bad_du02.png",
+  "bad_fl01.png",
+  "bad_ro01.png",
+  "bad_ro02.png",
+  "bad_ro03.png",
+  "bad_wa05.png"
+ ]
+}

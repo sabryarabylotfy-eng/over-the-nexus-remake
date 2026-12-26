@@ -145,3 +145,22 @@ lk is a small patch, 32 triangles on bad01 and 80 cells on the grid, sitting at
 street entrances and barriers. It is not the wall set either, so it is not used.
 `tools/map/wa_test.py` reproduces all of the numbers above; do not repeat this
 work.
+
+## Two map rules that every map depends on
+
+Both came out of building bad02, and both are here so the next map does not
+rediscover them.
+
+A map can name its own opening spot. bad02's middle sits inside a building, and
+the rule "start on the walkable cell nearest the middle" put the camera inside a
+wall there. So a map's npcs json may carry `start: {x, z}`, and map.js uses it
+when it is present. bad01 does not need one and keeps the old rule.
+
+The camera pulls itself in rather than sitting inside a wall. The camera looks
+north from behind him, so before each frame map.js walks that line back and stops
+short of the first cell that is not walkable. It changes the framing on every
+map, which is why bad01 was re-captured after the change and checked again.
+
+The people on each map are placed by us, on walkable ground, around that map's
+start, and each speaks lines from that map's own text file. Which person says
+which line is ours: the text files are flat lists with no speaker attached.
