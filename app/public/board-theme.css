@@ -701,3 +701,56 @@ body.title-on #title-screen { visibility: visible !important; }
    inline on the buttons; the numbers are the same numbers. */
 #title-screen .ts-item[data-go="story"]  { --x: 50.1%; --y: 25.7%; --w: 32.9%; --h: 7.0%; }
 #title-screen .ts-item[data-go="board"]  { --x: 47.4%; --y: 41.3%; --w: 41.0%; --h: 10.5%; }
+
+/* ====== THEME B: corner plates + marked zones. Append at the END of board-theme.css. Appearance only. ====== */
+#stage { background: linear-gradient(#4f7a3c 0%, #c4a562 48%, #a9854a 100%); }
+.bg-glow, .bg-grid { display: none; }
+.half { background: none; border: 0; }
+.hud.opp, .hud.you, .sidebar { border: 0; }
+
+/* monster and spell zones */
+.zone { --zone-outline: rgba(255,255,255,.9); --zone-wash: rgba(255,255,255,.2); }
+.zone.vacant { --zone-outline: rgba(255,255,255,.75); --zone-wash: rgba(255,255,255,.14); }
+.zone::before { clip-path: none; background: none; border: 2px solid var(--zone-outline); border-radius: 6px; }
+.zone::after { clip-path: none; inset: 5px; border-radius: 3px; background: var(--zone-wash); }
+.zone.legal, .zone.vacant.legal { --zone-outline: #3ee7ff; --zone-wash: rgba(62,231,255,.35); }
+
+/* grave, extra, deck, field: one colour and one icon each */
+.pile-slot.grave { --c: #b57bff; --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14%2054V26a18%2018%200%200%201%2036%200v28M8%2055h48M32%2022v20M24%2029h16%27/%3E%3C/svg%3E"); }
+.pile-slot.extra { --c: #3ee7ff; --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2710%27%20y%3D%2716%27%20width%3D%2730%27%20height%3D%2740%27%20rx%3D%273%27/%3E%3Cpath%20d%3D%27M18%2010h32v40M26%204h32v40M25%2026l8%2010-8%2010-8-10z%27/%3E%3C/svg%3E"); }
+.pile-slot.deck  { --c: #ffd45a; --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%2732%27%20height%3D%2744%27%20rx%3D%273%27/%3E%3Cpath%20d%3D%27M20%208h32v44%27/%3E%3C/svg%3E"); }
+.pile-slot, .pile-slot:hover { background: rgba(11,22,44,.82); border: 3px solid var(--c); border-radius: 8px; box-shadow: inset 0 0 16px color-mix(in srgb, var(--c) 40%, transparent); }
+.pile-slot:hover { filter: brightness(1.2); }
+.pile-slot .pile-stack { display: none; }
+.pile-slot::before, .zone.field .slot-label::before {
+  content: ''; position: absolute; left: 20%; right: 20%; top: 14%; bottom: 28%;
+  background: var(--c); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.pile-slot .pile-label { z-index: 2; bottom: 3px; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000; }
+.pile-slot .pile-count { z-index: 2; top: 0; right: 0; min-width: 24px; padding: 0 4px; text-align: center; font-size: 15px; background: var(--c); color: #07101f; border-radius: 0 4px 0 6px; }
+.zone.field { --c: #6fe08a; --icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%274%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M6%2050L24%2020l10%2016%208-10%2016%2024z%27/%3E%3Ccircle%20cx%3D%2746%27%20cy%3D%2714%27%20r%3D%276%27/%3E%3C/svg%3E"); --zone-outline: #6fe08a; --zone-wash: rgba(11,22,44,.82); }
+.zone.field.vacant.legal { --zone-outline: #3ee7ff; }
+.zone.field .slot-label { background: none; font-size: 12px; font-weight: 700; color: #fff; padding-bottom: 3px; text-shadow: 0 1px 3px #000; }
+.zone.field:not(.vacant) .slot-label::before { display: none; }
+
+/* corner plates */
+.hud.opp, .hud.you { pointer-events: none; }
+.hud .actions { pointer-events: auto; }
+.plate .lp-num { font-size: 48px; color: #fff; }
+.opp-plate, .you-plate { clip-path: none; border: 0; box-shadow: none; transform: skewX(-10deg); height: 72px; padding: 0 26px; }
+.opp-plate { background: #8f1225; }
+.you-plate { background: #10468f; }
+.plate .lp-wrap, .plate .portrait { transform: skewX(10deg); }
+.plate .portrait { position: absolute; width: 230px; height: 250px; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
+.opp-plate .portrait { right: 0; top: 100%; background: #c62f45; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 82%); }
+.you-plate .portrait { left: 0; bottom: 100%; background: #2462b8; clip-path: polygon(0 0, 80% 12%, 100% 100%, 0 100%); }
+.sidebar { padding-top: 250px; }
+
+/* narrow stages: no room for large art */
+html[data-wide="0"] .plate .portrait { width: 80px; height: 78px; position: static; clip-path: none; }
+html[data-wide="0"] .sidebar { padding-top: 10px; }
+
+/* turn and phase pill */
+.phase-btn, .phase-btn:hover { background: rgba(38,48,64,.92); border: 2px solid rgba(255,255,255,.55); border-radius: 40px; }
+.pb-turn { color: #fff; font-size: 13px; }
+.pb-phase { font-size: 19px; }
