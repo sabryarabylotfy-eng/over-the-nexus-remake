@@ -438,12 +438,13 @@ function onZoneClick(side, loc, seq) {
 function onHandClick(i, ev) {
   if (!view || view.ended) return;
   const acts = actionsForHand(i);
-  if (acts.length === 1) {
-    if (acts[0].answer.pick !== undefined) pickIndex(acts[0].answer.pick);
-    else send(acts[0].answer);
-    return;
-  }
-  if (acts.length > 1) openMenu(acts, ev?.clientX ?? 900, ev?.clientY ?? 700);
+  // The menu opens on every click, even when the card has a single legal action.
+  // It used to play the card straight away in that case, so a click meant to look
+  // at the options summoned the monster instead - and a card with nothing legal to
+  // do looked like a dead click. Now the click always shows what can be done, and
+  // the player chooses from it. A card with no legal action opens nothing, which is
+  // what the game itself does; its details are already in the inspector.
+  if (acts.length) openMenu(acts, ev?.clientX ?? 900, ev?.clientY ?? 700);
 }
 
 function onPileClick(side, kind) {
