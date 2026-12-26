@@ -108,9 +108,22 @@ html[data-wide="0"] .sidebar { display: none; }
   grid-template-rows: repeat(4, minmax(0, 1fr));
   gap: clamp(9px, 0.9vw, 13px);
   justify-content: center; min-height: 0;
-  width: 100%; max-width: 756px; margin: 0 auto;
+  width: 100%; max-width: 756px; margin: 0 auto; padding: 7px;
 }
-.pile-col { display: grid; grid-template-rows: 1fr 1fr; gap: clamp(10px, 1.1vw, 16px); min-height: 0; }
+/* The board is two panels, one per player, with the seam between them. The seam
+   is the row gap itself, so it costs no board height. */
+.half {
+  grid-column: 1 / -1; z-index: 0; border-radius: 14px;
+  background:
+    radial-gradient(700px 300px at 50% 50%, rgba(38, 92, 150, 0.30), rgba(9, 18, 32, 0.55) 70%),
+    linear-gradient(180deg, rgba(24, 46, 74, 0.55), rgba(8, 15, 27, 0.62));
+  border: 1px solid rgba(90, 160, 220, 0.16);
+}
+#half-opp { grid-row: 1 / span 2; }
+#half-you { grid-row: 3 / span 2; }
+.row, .pile-col { z-index: 1; }
+.pile-col { display: grid; grid-template-rows: 1fr 1fr; grid-auto-columns: 100%; gap: clamp(10px, 1.1vw, 16px); min-height: 0; }
+.pile-col > * { min-width: 0; }
 .pile-col.left { grid-column: 1; }
 .pile-col.right { grid-column: 7; }
 #pc-opp-left, #pc-opp-right { grid-row: 1 / span 2; }
@@ -179,7 +192,7 @@ html[data-wide="0"] .sidebar { display: none; }
 /* The FIELD caption stays readable with a card in the slot: it rides the bottom
    edge of the slot on its own dark strip, above the card. */
 .zone.field .slot-label {
-  z-index: 4; display: grid; align-items: end; justify-items: center;
+  position: absolute; inset: 0; z-index: 4; display: grid; align-items: end; justify-items: center;
   padding-bottom: 2px; font-size: 8px; letter-spacing: 1.2px; color: #d8ecff;
   background: linear-gradient(180deg, transparent 58%, rgba(3, 8, 16, 0.86) 100%);
   pointer-events: none;

@@ -134,7 +134,8 @@ function sideView(p, mine) {
   const zone = (c, loc, seq) => {
     if (!c) return null;
     const faceUp = (c.position & 0x5) !== 0;
-    const hidden = !mine && !faceUp;
+    // A field spell is always public: the field zone (loc 8) never hides its card.
+    const hidden = !mine && !faceUp && loc !== 8;
     return {
       code: hidden ? 0 : c.code,
       name: hidden ? 'Set card' : nameOf(c.code),
@@ -275,10 +276,15 @@ function renderBoard() {
       }
     }
   };
-  stack('pc-opp-left', 'opp', ['field', 'extra']);
-  stack('pc-opp-right', 'opp', ['grave', 'deck']);
+  // The far player's corner stacks are the near player's rotated 180 degrees:
+  // the deck that sits bottom-right for us sits top-left for them, the extra
+  // deck that sits bottom-left for us sits top-right for them. Both references
+  // that show a deck count (DS 32 near / 30 far, Tag Force 34 near / 37 far)
+  // put it there, so the far side is a point mirror, not the same order.
   stack('pc-you-left', 'you', ['field', 'extra']);
   stack('pc-you-right', 'you', ['grave', 'deck']);
+  stack('pc-opp-left', 'opp', ['deck', 'grave']);
+  stack('pc-opp-right', 'opp', ['extra', 'field']);
 
   for (const [id, side, loc] of ROWS) {
     const row = document.getElementById(id);
