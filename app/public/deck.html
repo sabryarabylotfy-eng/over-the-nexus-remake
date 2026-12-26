@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Over the Nexus — Edit Deck</title>
+<link rel="icon" href="/icon.ico" sizes="any">
+<link rel="stylesheet" href="/deck.css">
+</head>
+<body>
+<div id="deck-stage">
+  <header id="bar">
+    <a id="back" href="/">◀ BACK</a>
+    <h1>EDIT DECK</h1>
+    <div id="deckname" contenteditable="true" spellcheck="false">DECK 1</div>
+    <div id="counts"><span id="c-main">0/40</span><span id="c-extra">0/15</span><span id="c-side">0/15</span></div>
+    <div id="actions">
+      <select id="preset"><option value="">LOAD THE GAME'S DECK…</option></select>
+      <button id="import">IMPORT .YDK</button>
+      <button id="export">SAVE .YDK</button>
+      <button id="clear">CLEAR</button>
+      <input type="file" id="file" accept=".ydk,text/plain" hidden>
+    </div>
+  </header>
+
+  <main id="pool">
+    <div id="searchrow">
+      <input id="q" type="search" placeholder="Search card name…" autocomplete="off">
+      <div id="filters">
+        <button class="f" data-k="type" data-v="monster">MONSTER</button>
+        <button class="f" data-k="type" data-v="spell">SPELL</button>
+        <button class="f" data-k="type" data-v="trap">TRAP</button>
+        <button class="f" data-k="extra" data-v="1">EXTRA DECK</button>
+      </div>
+    </div>
+    <div id="results"></div>
+    <div id="pool-foot"></div>
+  </main>
+
+  <aside id="deck">
+    <section class="slot" data-slot="main">
+      <h2>MAIN DECK <b id="n-main">0</b><i>40–60</i></h2>
+      <div class="list" id="list-main"></div>
+    </section>
+    <section class="slot" data-slot="extra">
+      <h2>EXTRA DECK <b id="n-extra">0</b><i>0–15</i></h2>
+      <div class="list" id="list-extra"></div>
+    </section>
+    <section class="slot" data-slot="side">
+      <h2>SIDE DECK <b id="n-side">0</b><i>0–15</i></h2>
+      <div class="list" id="list-side"></div>
+    </section>
+    <div id="verdict"></div>
+  </aside>
+</div>
+<script src="/res.js"></script>
+<script src="/deck.js"></script>
+</body>
+</html>

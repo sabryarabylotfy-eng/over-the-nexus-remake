@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yu-Gi-Oh! 5D's — Over the Nexus · Rebuilt</title>
+<link rel="icon" href="/icon.ico" sizes="any">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="stage">
+  <div class="bg-glow"></div>
+  <div class="bg-grid"></div>
+
+  <header class="hud opp" id="hud-opp">
+    <div class="sigil">JA</div>
+    <div class="who">
+      <div class="name">JACK ATLAS</div>
+      <div class="sub">The Master of Faster</div>
+    </div>
+    <div class="lp-wrap">
+      <div class="lp-bar"><i></i></div>
+      <div class="lp-num">8000</div>
+    </div>
+    <div class="hand-count" id="opp-handcount">5 IN HAND</div>
+  </header>
+
+  <div class="hand opp-hand" id="opp-hand"></div>
+
+  <main class="board" id="board">
+    <div class="mat"></div>
+    <aside class="phase-strip">
+      <div class="turn-pill"><span>TURN</span><b id="turn-num">1</b><i id="turn-who">YOURS</i></div>
+      <div class="phase-rail" id="phase-rail">
+        <span data-p="1">D</span><span data-p="2">S</span><span data-p="0">P</span>
+        <span data-p="4">M1</span><span data-p="8">B</span><span data-p="16">M2</span>
+        <span data-p="32">E</span><span data-p="0">P</span>
+      </div>
+    </aside>
+    <div class="field">
+      <section class="row zones opp-st" id="opp-st"></section>
+      <section class="row zones opp-mz" id="opp-mz"></section>
+      <section class="row zones you-mz" id="you-mz"></section>
+      <section class="row zones you-st" id="you-st"></section>
+    </div>
+    <div class="chain-strip" id="chain-strip"></div>
+    <div class="attack-beat" id="attack-beat"><span class="ab-who"></span><span class="ab-what"></span></div>
+  </main>
+
+  <div class="hand you-hand" id="you-hand"></div>
+
+  <footer class="hud you" id="hud-you">
+    <div class="sigil you">YU</div>
+    <div class="who">
+      <div class="name">YUSEI FUDO</div>
+      <div class="sub" id="you-sub">Signer of the Crimson Dragon</div>
+    </div>
+    <div class="lp-wrap">
+      <div class="lp-bar"><i></i></div>
+      <div class="lp-num">8000</div>
+    </div>
+    <div class="actions" id="actions"></div>
+  </footer>
+
+  <aside class="sidebar">
+    <div class="prompt-card">
+      <div class="prompt-label">ACTION</div>
+      <div class="prompt-text" id="prompt-text">Waiting…</div>
+      <div class="prompt-links">
+        <a id="story-link" href="/story.html">STORY MODE</a>
+        <a id="deck-link" href="/deck.html">EDIT DECK</a>
+      </div>
+    </div>
+    <div class="inspector" id="inspector"><div class="insp-empty">Hover a card to inspect it.</div></div>
+    <div class="log" id="log"></div>
+  </aside>
+
+
+
+  <div id="title-screen">
+    <div class="ts-art"></div>
+    <img class="ts-logo" src="/title/title-logo.png" alt="">
+    <button class="ts-item" data-go="story" style="--x:50.1%;--y:25.7%;--w:32.9%;--h:7.0%">NEW GAME</button>
+    <button class="ts-item" data-go="board" style="--x:47.4%;--y:41.3%;--w:41.0%;--h:10.5%">CONTINUE</button>
+  </div>
+  <div class="menu" id="menu" hidden></div>
+  <div class="banner" id="banner" hidden></div>
+</div>
+<script src="/res.js"></script>
+<script src="/music.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

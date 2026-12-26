@@ -1,0 +1,2023 @@
+{
+ "about": "Theme keys for Over the Nexus. One audio file per character, dropped in this folder as <key>.<ext>. A file you drop in replaces the game soundtrack for that character. Keys come from the game's own deck identifiers (bin/deck_filename.bin); aliases are the other spellings that resolve to the same character.",
+ "extensions": [
+  "ogg",
+  "opus",
+  "mp3",
+  "m4a",
+  "aac",
+  "wav",
+  "flac"
+ ],
+ "characters": [
+  {
+   "key": "akiza",
+   "name": "Akiza Izinski",
+   "decks": [
+    "RPG059_8_Aki",
+    "RPG060_6_Aki_Rd"
+   ],
+   "aliases": [
+    "aki",
+    "akiza_izinski"
+   ]
+  },
+  {
+   "key": "andre",
+   "name": "Andre",
+   "decks": [
+    "RPG095_7_Andre_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "angie",
+   "name": "Angie",
+   "decks": [
+    "RPG044_4_Angie"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "aporia",
+   "name": "Aporia",
+   "decks": [],
+   "aliases": [],
+   "inGame": false,
+   "note": "not a character in this game; file kept for future use"
+  },
+  {
+   "key": "arina",
+   "name": "Arina",
+   "decks": [
+    "RPG028_8_Arina"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "barbara",
+   "name": "Barbara",
+   "decks": [
+    "RPG088_5_Barbara"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "bazil",
+   "name": "Bazil",
+   "decks": [
+    "RPG105_3_Bazil"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "bomer",
+   "name": "Bomer",
+   "decks": [
+    "RPG008_8_Bomer_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "brave",
+   "name": "Brave",
+   "decks": [
+    "RPG103_7_Brave_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "breo",
+   "name": "Breo",
+   "decks": [
+    "RPG096_7_Breo_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "bronson",
+   "name": "Bronson",
+   "decks": [
+    "RPG052_1_Bronson"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "bruno",
+   "name": "Bruno Borrelli",
+   "decks": [],
+   "aliases": [
+    "antinomy",
+    "bruno_borrelli"
+   ]
+  },
+  {
+   "key": "bus",
+   "name": "Bus",
+   "decks": [
+    "RPG043_6_Bus_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "carly",
+   "name": "Carly Carmine",
+   "decks": [
+    "RPG049_6_Nagisa"
+   ],
+   "aliases": [
+    "carly_carmine",
+    "dark_signers",
+    "nagisa"
+   ]
+  },
+  {
+   "key": "cols",
+   "name": "Cols",
+   "decks": [
+    "RPG045_4_Cols"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "crazo",
+   "name": "Crazo",
+   "decks": [
+    "RPG067_3_Crazo"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "crint",
+   "name": "Crint",
+   "decks": [
+    "RPG106_1_Crint"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "crow",
+   "name": "Crow Hogan",
+   "decks": [
+    "RPG057_2_Crow",
+    "RPG077_8_Crow",
+    "RPG078_6_Crow_Rd"
+   ],
+   "aliases": [
+    "crow_hogan"
+   ]
+  },
+  {
+   "key": "dojima",
+   "name": "Dojima",
+   "decks": [
+    "RPG011_4_Dojima"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "dragan",
+   "name": "Dragan",
+   "decks": [
+    "RPG102_7_Dragan_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "figaro",
+   "name": "Figaro",
+   "decks": [
+    "RPG022_4_Figaro"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "ghost",
+   "name": "Ghost",
+   "decks": [
+    "RPG118_6_Ghost_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "glaton",
+   "name": "Glaton",
+   "decks": [
+    "RPG046_8_Glaton"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "globe",
+   "name": "Globe",
+   "decks": [
+    "RPG030_8_Globe"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "godon",
+   "name": "Godon",
+   "decks": [
+    "RPG061_2_Godon"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "guramy",
+   "name": "Guramy",
+   "decks": [
+    "RPG027_8_Guramy"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "hakamada",
+   "name": "Hakamada",
+   "decks": [
+    "RPG010_6_Hakamada_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "hana",
+   "name": "Hana",
+   "decks": [
+    "RPG054_6_Hana"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "hans",
+   "name": "Hans",
+   "decks": [
+    "RPG100_7_Hans_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "harald",
+   "name": "Harald",
+   "decks": [
+    "RPG101_7_Harald_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "hayakawa",
+   "name": "Hayakawa",
+   "decks": [
+    "RPG016_2_Hayakawa"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "herio",
+   "name": "Herio",
+   "decks": [
+    "RPG039_4_Herio"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "herman",
+   "name": "Herman",
+   "decks": [
+    "RPG098_7_Herman_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "honda",
+   "name": "Honda",
+   "decks": [
+    "RPG040_4_Honda"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "ida",
+   "name": "Ida",
+   "decks": [
+    "RPG036_6_Ida"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "iranami",
+   "name": "Iranami",
+   "decks": [
+    "RPG029_1_Iranami"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "jack",
+   "name": "Jack Atlas",
+   "decks": [
+    "RPG056_2_Jack",
+    "RPG074_8_Jack",
+    "RPG075_8_Jack_Rd",
+    "RPG076_6_Jack"
+   ],
+   "aliases": [
+    "jack_atlas"
+   ]
+  },
+  {
+   "key": "jakob",
+   "name": "Jakob",
+   "decks": [
+    "RPG081_7_Jose_Rd"
+   ],
+   "aliases": [
+    "jacob",
+    "jose",
+    "primo_lester_jakob"
+   ]
+  },
+  {
+   "key": "jan",
+   "name": "Jan",
+   "decks": [
+    "RPG097_7_Jan_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "jenma",
+   "name": "Jenma",
+   "decks": [
+    "RPG108_3_Jenma"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "jill",
+   "name": "Jill",
+   "decks": [
+    "RPG015_8_Jill"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "kalin",
+   "name": "Kalin Kessler",
+   "decks": [
+    "RPG050_2_Kiryu",
+    "RPG082_5_Kiryu"
+   ],
+   "aliases": [
+    "dark_signers",
+    "kalin_kessler",
+    "kiryu"
+   ]
+  },
+  {
+   "key": "kameno",
+   "name": "Kameno",
+   "decks": [
+    "RPG037_6_Kameno"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "karisse",
+   "name": "Karisse",
+   "decks": [
+    "RPG033_8_Karisse"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "kazuhiro",
+   "name": "Kazuhiro",
+   "decks": [
+    "RPG020_4_Kazuhiro"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "kuroe",
+   "name": "Kuroe",
+   "decks": [
+    "RPG009_6_Kuroe"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "kyono",
+   "name": "Kyono",
+   "decks": [
+    "RPG018_7_Kyono"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "lagoon",
+   "name": "Lagoon",
+   "decks": [
+    "RPG031_8_Lagoon"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "lazar",
+   "name": "Lazar",
+   "decks": [
+    "RPG047_7_Yeager"
+   ],
+   "aliases": [
+    "yeager"
+   ]
+  },
+  {
+   "key": "leo",
+   "name": "Leo",
+   "decks": [
+    "RPG113_6_Rua"
+   ],
+   "aliases": [
+    "leo_luna",
+    "rua"
+   ]
+  },
+  {
+   "key": "lester",
+   "name": "Lester",
+   "decks": [
+    "RPG080_7_Luciano_Rd"
+   ],
+   "aliases": [
+    "luciano",
+    "primo_lester_jakob"
+   ]
+  },
+  {
+   "key": "lili",
+   "name": "Lili",
+   "decks": [
+    "RPG063_2_Lili"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "luna",
+   "name": "Luna",
+   "decks": [
+    "RPG114_6_Ruka"
+   ],
+   "aliases": [
+    "leo_luna",
+    "ruka"
+   ]
+  },
+  {
+   "key": "malcom",
+   "name": "Malcom",
+   "decks": [
+    "RPG086_5_Malcom"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "masaki",
+   "name": "Masaki",
+   "decks": [
+    "RPG034_2_Masaki"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "mc",
+   "name": "Mc",
+   "decks": [
+    "RPG035_7_Mc"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "mina",
+   "name": "Mina Simington",
+   "decks": [
+    "RPG117_7_Mikage"
+   ],
+   "aliases": [
+    "mikage",
+    "mina_simington"
+   ]
+  },
+  {
+   "key": "minegishi",
+   "name": "Minegishi",
+   "decks": [
+    "RPG109_1_Minegishi"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "misaki",
+   "name": "Misaki",
+   "decks": [
+    "RPG070_4_Misaki",
+    "RPG071_7_Misaki_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "mizoguchi",
+   "name": "Mizoguchi",
+   "decks": [
+    "RPG084_7_Mizoguchi_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "morrison",
+   "name": "Morrison",
+   "decks": [
+    "RPG066_8_Morrison"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "mukuro",
+   "name": "Mukuro",
+   "decks": [
+    "RPG007_8_Mukuro_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "narumi",
+   "name": "Narumi",
+   "decks": [
+    "RPG024_8_Narumi"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "natumi",
+   "name": "Natumi",
+   "decks": [
+    "RPG041_6_Natumi"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "nelson",
+   "name": "Nelson",
+   "decks": [
+    "RPG048_4_Nelson"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "nico",
+   "name": "Nico",
+   "decks": [
+    "RPG091_1_Nico"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "nicolas",
+   "name": "Nicolas",
+   "decks": [
+    "RPG099_7_Nicolas_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "nikaido",
+   "name": "Nikaido",
+   "decks": [
+    "RPG064_7_Nikaido"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "nise",
+   "name": "Nise",
+   "decks": [
+    "RPG115_6_Nise_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "oscar",
+   "name": "Oscar",
+   "decks": [
+    "RPG032_8_Oscar"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "primo",
+   "name": "Primo",
+   "decks": [
+    "RPG079_7_Placido_Rd"
+   ],
+   "aliases": [
+    "placido",
+    "primo_lester_jakob"
+   ]
+  },
+  {
+   "key": "ramon",
+   "name": "Ramon",
+   "decks": [
+    "RPG085_5_Ramon"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "rd",
+   "name": "Rd",
+   "decks": [
+    "RPG002_0_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "rdroid",
+   "name": "Rdroid",
+   "decks": [
+    "RPG119_8_Rdroid_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "regurus",
+   "name": "Regurus",
+   "decks": [
+    "RPG053_8_Regurus"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "reymi",
+   "name": "Reymi",
+   "decks": [
+    "RPG017_2_Reymi"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "richard",
+   "name": "Richard",
+   "decks": [
+    "RPG051_4_Richard"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "robo",
+   "name": "Robo",
+   "decks": [
+    "RPG112_7_Robo"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "rossi",
+   "name": "Rossi",
+   "decks": [
+    "RPG023_4_Rossi"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "rotton",
+   "name": "Rotton",
+   "decks": [
+    "RPG087_5_Rotton"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "saiga",
+   "name": "Saiga",
+   "decks": [
+    "RPG013_4_Saiga"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "sarida",
+   "name": "Sarida",
+   "decks": [
+    "RPG026_8_Sarida"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "satukawa",
+   "name": "Satukawa",
+   "decks": [
+    "RPG019_7_Satukawa"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "scotch",
+   "name": "Scotch",
+   "decks": [
+    "RPG107_3_Scotch"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "sergio",
+   "name": "Sergio",
+   "decks": [
+    "RPG094_8_Sergio"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "seria",
+   "name": "Seria",
+   "decks": [
+    "RPG021_7_Seria"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "seruga",
+   "name": "Seruga",
+   "decks": [
+    "RPG110_5_Seruga"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "sherry",
+   "name": "Sherry LeBlanc",
+   "decks": [
+    "RPG083_7_Sherry_Rd"
+   ],
+   "aliases": [
+    "sherry_leblanc"
+   ]
+  },
+  {
+   "key": "shizaki",
+   "name": "Shizaki",
+   "decks": [
+    "RPG012_4_Shizaki"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "sid",
+   "name": "Sid",
+   "decks": [
+    "RPG116_6_Sid"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "siegel",
+   "name": "Siegel",
+   "decks": [
+    "RPG111_5_Siegel"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "stephanie",
+   "name": "Stephanie",
+   "decks": [
+    "RPG104_6_Stephanie"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "sumetana",
+   "name": "Sumetana",
+   "decks": [
+    "RPG042_8_Sumetana"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "syoki",
+   "name": "Syoki",
+   "decks": [
+    "RPG001_0_Syoki"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "takasu",
+   "name": "Takasu",
+   "decks": [
+    "RPG006_7_Takasu"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "tanner",
+   "name": "Bolt Tanner",
+   "decks": [
+    "RPG005_4_Himuro"
+   ],
+   "aliases": [
+    "himuro"
+   ]
+  },
+  {
+   "key": "tenpei",
+   "name": "Tenpei",
+   "decks": [
+    "RPG058_6_Tenpei"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "toru",
+   "name": "Toru",
+   "decks": [
+    "RPG068_4_Toru",
+    "RPG069_4_Toru_Rd"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "torunka",
+   "name": "Torunka",
+   "decks": [
+    "RPG062_8_Torunka"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "trudge",
+   "name": "Tetsu Trudge",
+   "decks": [
+    "RPG004_7_Usio_Rd"
+   ],
+   "aliases": [
+    "tetsu_trudge",
+    "usio"
+   ]
+  },
+  {
+   "key": "uryu",
+   "name": "Uryu",
+   "decks": [
+    "RPG003_4_Uryu"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs001moja",
+   "name": "Wcs001Moja",
+   "decks": [
+    "WCS001_Moja"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs002tomabo",
+   "name": "Wcs002Tomabo",
+   "decks": [
+    "WCS002_Tomabo"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs003hyupuno",
+   "name": "Wcs003Hyupuno",
+   "decks": [
+    "WCS003_Hyupuno"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs004cherry",
+   "name": "Wcs004Cherry",
+   "decks": [
+    "WCS004_Cherry"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs005elekin",
+   "name": "Wcs005Elekin",
+   "decks": [
+    "WCS005_Elekin"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs006statue",
+   "name": "Wcs006Statue",
+   "decks": [
+    "WCS006_Statue"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs007laval",
+   "name": "Wcs007Laval",
+   "decks": [
+    "WCS007_Laval"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs008ritua",
+   "name": "Wcs008Ritua",
+   "decks": [
+    "WCS008_Ritua"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs009axel",
+   "name": "Wcs009Axel",
+   "decks": [
+    "WCS009_Axel"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs010gemknight",
+   "name": "Wcs010Gemknight",
+   "decks": [
+    "WCS010_GemKnight"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs011tunicorn",
+   "name": "Wcs011Tunicorn",
+   "decks": [
+    "WCS011_Tunicorn"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs012winda",
+   "name": "Wcs012Winda",
+   "decks": [
+    "WCS012_Winda"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs013masked",
+   "name": "Wcs013Masked",
+   "decks": [
+    "WCS013_Masked"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs014wanfu",
+   "name": "Wcs014Wanfu",
+   "decks": [
+    "WCS014_Wanfu"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs015waitomea",
+   "name": "Wcs015Waitomea",
+   "decks": [
+    "WCS015_Waitomea"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs016amazoness",
+   "name": "Wcs016Amazoness",
+   "decks": [
+    "WCS016_Amazoness"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs017vaski",
+   "name": "Wcs017Vaski",
+   "decks": [
+    "WCS017_Vaski"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs018garzett",
+   "name": "Wcs018Garzett",
+   "decks": [
+    "WCS018_Garzett"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs019brade",
+   "name": "Wcs019Brade",
+   "decks": [
+    "WCS019_Brade"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs020bancar",
+   "name": "Wcs020Bancar",
+   "decks": [
+    "WCS020_Bancar"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs021zakka",
+   "name": "Wcs021Zakka",
+   "decks": [
+    "WCS021_Zakka"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs022jujutuka",
+   "name": "Wcs022Jujutuka",
+   "decks": [
+    "WCS022_Jujutuka"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs023ikikaeru",
+   "name": "Wcs023Ikikaeru",
+   "decks": [
+    "WCS023_Ikikaeru"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs024omega",
+   "name": "Wcs024Omega",
+   "decks": [
+    "WCS024_Omega"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs025bamboo",
+   "name": "Wcs025Bamboo",
+   "decks": [
+    "WCS025_Bamboo"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs026elekima",
+   "name": "Wcs026Elekima",
+   "decks": [
+    "WCS026_Elekima"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs027magoshin",
+   "name": "Wcs027Magoshin",
+   "decks": [
+    "WCS027_Magoshin"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs028illidan",
+   "name": "Wcs028Illidan",
+   "decks": [
+    "WCS028_Illidan"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs029maximam",
+   "name": "Wcs029Maximam",
+   "decks": [
+    "WCS029_Maximam"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs030hakamori",
+   "name": "Wcs030Hakamori",
+   "decks": [
+    "WCS030_Hakamori"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs031pardeku",
+   "name": "Wcs031Pardeku",
+   "decks": [
+    "WCS031_Pardeku"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs032flamvell",
+   "name": "Wcs032Flamvell",
+   "decks": [
+    "WCS032_Flamvell"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs033scraptwin",
+   "name": "Wcs033Scraptwin",
+   "decks": [
+    "WCS033_Scraptwin"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs034ccapacapu",
+   "name": "Wcs034Ccapacapu",
+   "decks": [
+    "WCS034_Ccapacapu"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs035gazas",
+   "name": "Wcs035Gazas",
+   "decks": [
+    "WCS035_Gazas"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs036diva",
+   "name": "Wcs036Diva",
+   "decks": [
+    "WCS036_Diva"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs037hyuperion",
+   "name": "Wcs037Hyuperion",
+   "decks": [
+    "WCS037_Hyuperion"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs038powertool",
+   "name": "Wcs038Powertool",
+   "decks": [
+    "WCS038_PowerTool"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs039baster",
+   "name": "Wcs039Baster",
+   "decks": [
+    "WCS039_Baster"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs040darksim",
+   "name": "Wcs040Darksim",
+   "decks": [
+    "WCS040_DarkSim"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs041raioh",
+   "name": "Wcs041Raioh",
+   "decks": [
+    "WCS041_Raioh"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs042artemis",
+   "name": "Wcs042Artemis",
+   "decks": [
+    "WCS042_Artemis"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs043rose",
+   "name": "Wcs043Rose",
+   "decks": [
+    "WCS043_Rose"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs044granel",
+   "name": "Wcs044Granel",
+   "decks": [
+    "WCS044_Granel"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs045cris",
+   "name": "Wcs045Cris",
+   "decks": [
+    "WCS045_Cris"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs046darkgaia",
+   "name": "Wcs046Darkgaia",
+   "decks": [
+    "WCS046_DarkGaia"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs047eatos",
+   "name": "Wcs047Eatos",
+   "decks": [
+    "WCS047_Eatos"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs048testaros",
+   "name": "Wcs048Testaros",
+   "decks": [
+    "WCS048_Testaros"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs049gaiza",
+   "name": "Wcs049Gaiza",
+   "decks": [
+    "WCS049_Gaiza"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs050souza",
+   "name": "Wcs050Souza",
+   "decks": [
+    "WCS050_Souza"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs051death",
+   "name": "Wcs051Death",
+   "decks": [
+    "WCS051_Death"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs052destroyer",
+   "name": "Wcs052Destroyer",
+   "decks": [
+    "WCS052_Destroyer"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs053sinparadox",
+   "name": "Wcs053Sinparadox",
+   "decks": [
+    "WCS053_SinParadox"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs054eilin",
+   "name": "Wcs054Eilin",
+   "decks": [
+    "WCS054_Eilin"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs055levatein",
+   "name": "Wcs055Levatein",
+   "decks": [
+    "WCS055_Levatein"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs056shining",
+   "name": "Wcs056Shining",
+   "decks": [
+    "WCS056_Shining"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs057redame",
+   "name": "Wcs057Redame",
+   "decks": [
+    "WCS057_Redame"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs058zepyuros",
+   "name": "Wcs058Zepyuros",
+   "decks": [
+    "WCS058_Zepyuros"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs059sinrokubu",
+   "name": "Wcs059Sinrokubu",
+   "decks": [
+    "WCS059_SinRokubu"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs060machina",
+   "name": "Wcs060Machina",
+   "decks": [
+    "WCS060_Machina"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs061barrier",
+   "name": "Wcs061Barrier",
+   "decks": [
+    "WCS061_Barrier"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs062create",
+   "name": "Wcs062Create",
+   "decks": [
+    "WCS062_Create"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs063maji",
+   "name": "Wcs063Maji",
+   "decks": [
+    "WCS063_Maji"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs064osyare",
+   "name": "Wcs064Osyare",
+   "decks": [
+    "WCS064_Osyare"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs065yasya",
+   "name": "Wcs065Yasya",
+   "decks": [
+    "WCS065_Yasya"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs066gundari",
+   "name": "Wcs066Gundari",
+   "decks": [
+    "WCS066_Gundari"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs067sikkoku",
+   "name": "Wcs067Sikkoku",
+   "decks": [
+    "WCS067_Sikkoku"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs068fits",
+   "name": "Wcs068Fits",
+   "decks": [
+    "WCS068_Fits"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs069spore",
+   "name": "Wcs069Spore",
+   "decks": [
+    "WCS069_Spore"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs070watapon",
+   "name": "Wcs070Watapon",
+   "decks": [
+    "WCS070_Watapon"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs071ka2",
+   "name": "Wcs071Ka2",
+   "decks": [
+    "WCS071_KA2"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs072chopper",
+   "name": "Wcs072Chopper",
+   "decks": [
+    "WCS072_Chopper"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs073bamboo",
+   "name": "Wcs073Bamboo",
+   "decks": [
+    "WCS073_Bamboo"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs074o7",
+   "name": "Wcs074O7",
+   "decks": [
+    "WCS074_O7"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs075bigbang",
+   "name": "Wcs075Bigbang",
+   "decks": [
+    "WCS075_Bigbang"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs076datenshi",
+   "name": "Wcs076Datenshi",
+   "decks": [
+    "WCS076_Datenshi"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs077gallis",
+   "name": "Wcs077Gallis",
+   "decks": [
+    "WCS077_Gallis"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs078kakashi",
+   "name": "Wcs078Kakashi",
+   "decks": [
+    "WCS078_Kakashi"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs079demon",
+   "name": "Wcs079Demon",
+   "decks": [
+    "WCS079_Demon"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs080samon",
+   "name": "Wcs080Samon",
+   "decks": [
+    "WCS080_Samon"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs081akids",
+   "name": "Wcs081Akids",
+   "decks": [
+    "WCS081_Akids"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs082repti",
+   "name": "Wcs082Repti",
+   "decks": [
+    "WCS082_Repti"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs083shooting",
+   "name": "Wcs083Shooting",
+   "decks": [
+    "WCS083_Shooting"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs084formula",
+   "name": "Wcs084Formula",
+   "decks": [
+    "WCS084_Formula"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs085ashigaru",
+   "name": "Wcs085Ashigaru",
+   "decks": [
+    "WCS085_Ashigaru"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs086yoriko",
+   "name": "Wcs086Yoriko",
+   "decks": [
+    "WCS086_Yoriko"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs087kunrensei",
+   "name": "Wcs087Kunrensei",
+   "decks": [
+    "WCS087_Kunrensei"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs088harpie",
+   "name": "Wcs088Harpie",
+   "decks": [
+    "WCS088_Harpie"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs089soulogre",
+   "name": "Wcs089Soulogre",
+   "decks": [
+    "WCS089_SoulOgre"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs090demise",
+   "name": "Wcs090Demise",
+   "decks": [
+    "WCS090_Demise"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs091emerald",
+   "name": "Wcs091Emerald",
+   "decks": [
+    "WCS091_Emerald"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs092prisma",
+   "name": "Wcs092Prisma",
+   "decks": [
+    "WCS092_Prisma"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs093jin",
+   "name": "Wcs093Jin",
+   "decks": [
+    "WCS093_Jin"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs094youkaityo",
+   "name": "Wcs094Youkaityo",
+   "decks": [
+    "WCS094_Youkaityo"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs095seikansya",
+   "name": "Wcs095Seikansya",
+   "decks": [
+    "WCS095_Seikansya"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs096teisatuki",
+   "name": "Wcs096Teisatuki",
+   "decks": [
+    "WCS096_Teisatuki"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs097sapphire",
+   "name": "Wcs097Sapphire",
+   "decks": [
+    "WCS097_Sapphire"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs098badend",
+   "name": "Wcs098Badend",
+   "decks": [
+    "WCS098_Badend"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs099inti",
+   "name": "Wcs099Inti",
+   "decks": [
+    "WCS099_Inti"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wcs100quilla",
+   "name": "Wcs100Quilla",
+   "decks": [
+    "WCS100_Quilla"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "west",
+   "name": "West",
+   "decks": [
+    "RPG089_1_West"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd001syokenshi",
+   "name": "Wrd001Syokenshi",
+   "decks": [
+    "WRD001_Syokenshi"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd002dragonrider",
+   "name": "Wrd002Dragonrider",
+   "decks": [
+    "WRD002_Dragonrider"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd003steamroid",
+   "name": "Wrd003Steamroid",
+   "decks": [
+    "WRD003_Steamroid"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd004commander",
+   "name": "Wrd004Commander",
+   "decks": [
+    "WRD004_Commander"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd005dragonfly",
+   "name": "Wrd005Dragonfly",
+   "decks": [
+    "WRD005_Dragonfly"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd006skull",
+   "name": "Wrd006Skull",
+   "decks": [
+    "WRD006_Skull"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd007mefist",
+   "name": "Wrd007Mefist",
+   "decks": [
+    "WRD007_Mefist"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd008delta",
+   "name": "Wrd008Delta",
+   "decks": [
+    "WRD008_Delta"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd009sigma",
+   "name": "Wrd009Sigma",
+   "decks": [
+    "WRD009_Sigma"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd010researcher",
+   "name": "Wrd010Researcher",
+   "decks": [
+    "WRD010_Researcher"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd011kasya",
+   "name": "Wrd011Kasya",
+   "decks": [
+    "WRD011_Kasya"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd012dashguy",
+   "name": "Wrd012Dashguy",
+   "decks": [
+    "WRD012_Dashguy"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd013gaiadrake",
+   "name": "Wrd013Gaiadrake",
+   "decks": [
+    "WRD013_Gaiadrake"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd014pakike",
+   "name": "Wrd014Pakike",
+   "decks": [
+    "WRD014_Pakike"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd015geiborug",
+   "name": "Wrd015Geiborug",
+   "decks": [
+    "WRD015_Geiborug"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd016formula",
+   "name": "Wrd016Formula",
+   "decks": [
+    "WRD016_Formula"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd017asllapiscu",
+   "name": "Wrd017Asllapiscu",
+   "decks": [
+    "WRD017_Asllapiscu"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd018judgment",
+   "name": "Wrd018Judgment",
+   "decks": [
+    "WRD018_Judgment"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd019machina",
+   "name": "Wrd019Machina",
+   "decks": [
+    "WRD019_Machina"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd020sinstar",
+   "name": "Wrd020Sinstar",
+   "decks": [
+    "WRD020_Sinstar"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd021ansaiku",
+   "name": "Wrd021Ansaiku",
+   "decks": [
+    "WRD021_Ansaiku"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd022trainer",
+   "name": "Wrd022Trainer",
+   "decks": [
+    "WRD022_Trainer"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd023duck",
+   "name": "Wrd023Duck",
+   "decks": [
+    "WRD023_Duck"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd024roadrunner",
+   "name": "Wrd024Roadrunner",
+   "decks": [
+    "WRD024_Roadrunner"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd025kenkakuju",
+   "name": "Wrd025Kenkakuju",
+   "decks": [
+    "WRD025_Kenkakuju"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd026abare",
+   "name": "Wrd026Abare",
+   "decks": [
+    "WRD026_Abare"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd027gira",
+   "name": "Wrd027Gira",
+   "decks": [
+    "WRD027_Gira"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd028hamster",
+   "name": "Wrd028Hamster",
+   "decks": [
+    "WRD028_Hamster"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd029fisherman",
+   "name": "Wrd029Fisherman",
+   "decks": [
+    "WRD029_Fisherman"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd030shark",
+   "name": "Wrd030Shark",
+   "decks": [
+    "WRD030_Shark"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd031diskrider",
+   "name": "Wrd031Diskrider",
+   "decks": [
+    "WRD031_Diskrider"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd032gustaph",
+   "name": "Wrd032Gustaph",
+   "decks": [
+    "WRD032_Gustaph"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd033helltwin",
+   "name": "Wrd033Helltwin",
+   "decks": [
+    "WRD033_Helltwin"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd034hellway",
+   "name": "Wrd034Hellway",
+   "decks": [
+    "WRD034_Hellway"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd035nightmare",
+   "name": "Wrd035Nightmare",
+   "decks": [
+    "WRD035_Nightmare"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd036yamimakai",
+   "name": "Wrd036Yamimakai",
+   "decks": [
+    "WRD036_Yamimakai"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd037babydragon",
+   "name": "Wrd037Babydragon",
+   "decks": [
+    "WRD037_Babydragon"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd038zepyuros",
+   "name": "Wrd038Zepyuros",
+   "decks": [
+    "WRD038_Zepyuros"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd039chotatu",
+   "name": "Wrd039Chotatu",
+   "decks": [
+    "WRD039_Chotatu"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "wrd040wingman",
+   "name": "Wrd040Wingman",
+   "decks": [
+    "WRD040_Wingman"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "yanagiura",
+   "name": "Yanagiura",
+   "decks": [
+    "RPG065_4_Yanagiura"
+   ],
+   "aliases": []
+  },
+  {
+   "key": "yusei",
+   "name": "Yusei Fudo",
+   "decks": [
+    "RPG055_2_Yusei",
+    "RPG072_8_Yusei",
+    "RPG073_8_Yusei_Rd"
+   ],
+   "aliases": [
+    "yusei_fudo"
+   ]
+  }
+ ]
+}

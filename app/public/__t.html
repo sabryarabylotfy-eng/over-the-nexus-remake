@@ -1,0 +1,10 @@
+<!doctype html><html><body><pre id="out">pending</pre>
+<script src="/music.js"></script>
+<script>
+(async () => {
+  const keys = ['yusei','jack','crow','akiza','trudge','leo','luna','kalin','carly','bruno','antinomy','primo','lester','jakob','jacob','aporia','dark_signers','sherry','ramon','mina'];
+  const lines = [];
+  for (const k of keys) lines.push(k.padEnd(13) + ' -> ' + (await Music.find(k)));
+  document.getElementById('out').textContent = lines.join('\n');
+})();
+</script></body></html>

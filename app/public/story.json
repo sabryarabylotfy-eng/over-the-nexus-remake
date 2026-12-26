@@ -1,0 +1,4025 @@
+{
+  "chapters": [
+    {
+      "scene": "dae05",
+      "title": "The Boost Output Program",
+      "label_ja": "ダイモンエリア　ガレージ",
+      "background": "/story/bg73.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "203": "/story/bu203.png",
+        "300": "/story/bu300.png"
+      },
+      "lines": [
+        {
+          "speaker": 202,
+          "text": "Did you forget something, Misaki?"
+        },
+        {
+          "speaker": 203,
+          "text": "...Toru, a souvenir."
+        },
+        {
+          "speaker": 202,
+          "text": "Huh?\nWhat's with you all of a sudden?"
+        },
+        {
+          "speaker": 203,
+          "text": "...Toru, you dummy.\nCrash Town is far away."
+        },
+        {
+          "speaker": 203,
+          "text": "...Do you really think you could\nget there in this short of a time?"
+        },
+        {
+          "speaker": 202,
+          "text": "Oh, um, yeah, I guess not."
+        },
+        {
+          "speaker": 202,
+          "text": "So then, why are you here?"
+        },
+        {
+          "speaker": 300,
+          "text": "You explained the conditions at\nCrash Town and talks about moving."
+        },
+        {
+          "speaker": 202,
+          "text": "I see... I'm worried about West\nand Nico, but now that their dad\nis okay, they should be fine."
+        },
+        {
+          "speaker": 202,
+          "text": "But wow, it's really been a long\ntime since we've had this group\nall together, huh!"
+        },
+        {
+          "speaker": 202,
+          "text": "What team?\nOf course a riding team!"
+        }
+      ]
+    },
+    {
+      "scene": "bad01",
+      "title": "Crash Town",
+      "label_ja": "ダイダロスブリッジ前（北）",
+      "background": "/story/bg22.png",
+      "portraits": {
+        "138": "/story/bu138.png",
+        "125": "/story/bu125.png"
+      },
+      "lines": [
+        {
+          "speaker": 138,
+          "text": "Wahhh!\nCrow!"
+        },
+        {
+          "speaker": 125,
+          "text": "Lilie! I was worried about you!\nYou weren't at home and all..."
+        },
+        {
+          "speaker": 125,
+          "text": "...What?!"
+        },
+        {
+          "speaker": 125,
+          "text": "Why you...!\nHow could you kidnap\nsuch a small child?!"
+        },
+        {
+          "speaker": 125,
+          "text": "I can't forgive you!"
+        },
+        {
+          "speaker": 138,
+          "text": "N-no...!"
+        },
+        {
+          "speaker": 125,
+          "text": "Come on!\nGet your guard up, kidnapper!"
+        },
+        {
+          "speaker": 125,
+          "text": "You're not bad...but I won't\nforgive you for what you did!"
+        },
+        {
+          "speaker": 125,
+          "text": "Take that, you kidnapper!\nBut that's not enough to\npunish you for what you did!"
+        },
+        {
+          "speaker": 138,
+          "text": "Crow, why are you so stupid!\nWhat are you talking about?!"
+        },
+        {
+          "speaker": 138,
+          "text": "This person helped me get here!"
+        },
+        {
+          "speaker": 125,
+          "text": "What?!"
+        }
+      ]
+    },
+    {
+      "scene": "crs01",
+      "title": "Crash Town, South Gate",
+      "background": "/story/bg62.png",
+      "portraits": {
+        "110": "/story/bu110.png",
+        "205": "/story/bu205.png",
+        "219": "/story/bu219.png",
+        "220": "/story/bu220.png"
+      },
+      "lines": [
+        {
+          "speaker": 205,
+          "text": "Leave this one to me!\nHurry up and get to the kids!"
+        },
+        {
+          "speaker": 166,
+          "text": "Hehe, don't worry... You'll all\nbe taken care of sooner or later!"
+        },
+        {
+          "speaker": 219,
+          "text": "Come on, Nico, quit being so slow\nand lazy!"
+        },
+        {
+          "speaker": 220,
+          "text": "I can't help it. You're too fast!\nYou're gonna fall down and hurt\nyourself someday, you know."
+        },
+        {
+          "speaker": 219,
+          "text": "Heh, I'm not a little kid,\nso I think I'll be okay."
+        },
+        {
+          "speaker": 219,
+          "text": "...Oh yeah!\nToday's the day that the card shop\nis finally going to open!"
+        },
+        {
+          "speaker": 219,
+          "text": "I can't just stand around here and\nwait like this... I'm gonna go ahead\nand go back to our hideout!"
+        },
+        {
+          "speaker": 220,
+          "text": "Sigh... After I just told him\nit's dangerous to be running around\nlike that..."
+        },
+        {
+          "speaker": 220,
+          "text": "You should come with us! We'll be\nat our hideout in the mountain north\nof the crossroads."
+        },
+        {
+          "speaker": 110,
+          "text": "Hey, you from around here?\nWhere's the card shop?"
+        },
+        {
+          "speaker": 110,
+          "text": "I'm entered in the Rental Deck\nDuel Tournament, so I'm in town\nto compete."
+        },
+        {
+          "speaker": 110,
+          "text": "...What?! It's over already?!\nAnd YOU filled in for me?!"
+        }
+      ]
+    },
+    {
+      "scene": "hom01",
+      "title": "Home",
+      "background": "/story/bg64.png",
+      "portraits": {
+        "201": "/story/bu201.png"
+      },
+      "lines": [
+        {
+          "speaker": 201,
+          "text": "FINALLY! I thought you were actually\ndead there for a minute!"
+        },
+        {
+          "speaker": 201,
+          "text": "What's wrong with you today?\nIt's me, Klaus!"
+        },
+        {
+          "speaker": 201,
+          "text": "I bet you were probably dreaming\nabout being a hotshot turbo duelist\nagain, weren't ya?"
+        },
+        {
+          "speaker": 201,
+          "text": "I know you've been saying you want\nto be a turbo duelist in the City,\nbut that's nothing but a fantasy."
+        },
+        {
+          "speaker": 201,
+          "text": "Anyway, I'm going to work. I've\ngotta go dig up Dyne from the mine."
+        },
+        {
+          "speaker": 201,
+          "text": "Dyne is necessary to make Duel\nRunners run, and excavating it is\nhow we make our living here."
+        },
+        {
+          "speaker": 201,
+          "text": "Anyway, I'll be back later."
+        },
+        {
+          "speaker": 201,
+          "text": "Oh yeah, I almost forgot.\nYour deck is on top of the table."
+        },
+        {
+          "speaker": 201,
+          "text": "A real duelist will always keep his\ndeck by his side, no matter what."
+        },
+        {
+          "speaker": 201,
+          "text": "Oh, you're back!\nI was waiting for you."
+        },
+        {
+          "speaker": 201,
+          "text": "Do you have any free time tomorrow?\nWell, I don't really have to ask...\nI know you're not doing anything!"
+        },
+        {
+          "speaker": 201,
+          "text": "So, I'm going to Satellite for\nshopping, and you're coming with me."
+        }
+      ]
+    },
+    {
+      "scene": "bad02",
+      "title": "The B.A.D. Area",
+      "background": "/story/bg23.png",
+      "portraits": {
+        "124": "/story/bu124.png",
+        "138": "/story/bu138.png",
+        "201": "/story/bu201.png"
+      },
+      "lines": [
+        {
+          "speaker": 124,
+          "text": "Well, I haven't had so much fun in\na long time. How about letting Kalin\nhave more fun next?"
+        },
+        {
+          "speaker": 124,
+          "text": "Are those parts made by Yusei?\nYou've gotta admire such a skilled\nworker."
+        },
+        {
+          "speaker": 124,
+          "text": "I reckon it'd be fun to tag duel\nwith you sometime."
+        },
+        {
+          "speaker": 201,
+          "text": "I'm glad we got here\nin one piece."
+        },
+        {
+          "speaker": 201,
+          "text": "You've come to buy the Duel Runner\nparts that Toru requested, right?"
+        },
+        {
+          "speaker": 201,
+          "text": "This isn't a very safe part of town.\nWatch yourself."
+        },
+        {
+          "speaker": 201,
+          "text": "We'll meet up here when you're\nfinished shopping, okay?"
+        },
+        {
+          "speaker": 138,
+          "text": "Hey, you over there.\nCome over here."
+        },
+        {
+          "speaker": 138,
+          "text": "Have you seen Crow around?"
+        },
+        {
+          "speaker": 138,
+          "text": "Huh? You don't know Crow?\nHe's got orange pointy hair."
+        },
+        {
+          "speaker": 138,
+          "text": "Actually, Crow's gone missing.\nHe's such a bother.\nCan you help me find him?"
+        },
+        {
+          "speaker": 138,
+          "text": "Thanks a lot! I didn't get all\nthat far... I mean...he couldn't\nhave gone that far!"
+        }
+      ]
+    },
+    {
+      "scene": "std01",
+      "title": "The WRGP Begins",
+      "label_ja": "スタジアム　Dホイール整備場",
+      "background": "/story/bg12.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "203": "/story/bu203.png",
+        "207": "/story/bu207.png",
+        "242": "/story/bu242.png"
+      },
+      "lines": [
+        {
+          "speaker": 202,
+          "text": "It's finally about to begin...\nThis is what I've always\ndreamed of..."
+        },
+        {
+          "speaker": 203,
+          "text": "...Toru's already getting all\nsentimental. ...The real battle\nhasn't even started yet."
+        },
+        {
+          "speaker": 202,
+          "text": "Ah, you're right... We haven't\nreached our goal yet. We have to\nwin it all the way!"
+        },
+        {
+          "speaker": 203,
+          "text": "...Yeah!"
+        },
+        {
+          "speaker": 203,
+          "text": "...But if we're late, then we lose\nby default. ...Let's hurry up and\nget to the pit area."
+        },
+        {
+          "speaker": 202,
+          "text": "Misaki, we're gonna go ahead and\ngo grab some seats. You just come\nwhenever you're ready."
+        },
+        {
+          "speaker": 207,
+          "text": "All right, Toru... Let's race to\nsee who can make it to the stands\nfirst!"
+        },
+        {
+          "speaker": 202,
+          "text": "My pleasure!"
+        },
+        {
+          "speaker": 203,
+          "text": "...What about your injuries,\nyou two?"
+        },
+        {
+          "speaker": 163,
+          "text": "Owww! Watch where you're walking!"
+        },
+        {
+          "speaker": 242,
+          "text": "I'm sorry, but you jumped out in\nfront of me..."
+        },
+        {
+          "speaker": 163,
+          "text": "Huh?!\nYou sayin' it was MY fault?!"
+        }
+      ]
+    },
+    {
+      "scene": "pit01",
+      "title": "The Pit",
+      "label_ja": "スタジアム　ピット（中央）",
+      "background": "/story/bg72.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "203": "/story/bu203.png"
+      },
+      "lines": [
+        {
+          "speaker": 202,
+          "text": "So this is the pit, eh? Now that\nI'm actually here, I'm starting to\nget a little nervous..."
+        },
+        {
+          "speaker": 203,
+          "text": "...Toru, just breathe."
+        },
+        {
+          "speaker": 202,
+          "text": "...Ahhh!\n0...All right, I feel better now!"
+        },
+        {
+          "speaker": 203,
+          "text": "... ... ... ...Phew..."
+        },
+        {
+          "speaker": 202,
+          "text": "Hey, are you nervous too, Misaki?"
+        },
+        {
+          "speaker": 203,
+          "text": "...A little."
+        },
+        {
+          "speaker": 202,
+          "text": "I can't blame you... The first\nmatch is coming up soon."
+        },
+        {
+          "speaker": 202,
+          "text": "...Okay, our riding order is ready.\nI'll be going out there first!"
+        },
+        {
+          "speaker": 203,
+          "text": "...Any reasoning behind that?"
+        },
+        {
+          "speaker": 202,
+          "text": "And, well...I just can't wait for\nthat long to get out there and do\nmy thing!"
+        }
+      ]
+    },
+    {
+      "scene": "std04",
+      "title": "The First Corner",
+      "label_ja": "スタジアム　コース（ループ）",
+      "background": "/story/bg16.png",
+      "portraits": {
+        "34": "/story/bu034.png",
+        "223": "/story/bu223.png",
+        "202": "/story/bu202.png"
+      },
+      "lines": [
+        {
+          "speaker": 34,
+          "text": "Toru takes the first corner!\nThe duel starts with Toru making\nthe first move!"
+        },
+        {
+          "speaker": 223,
+          "text": "Heh, you're faster than you used\nto be!"
+        },
+        {
+          "speaker": 202,
+          "text": "Told ya! Now I'm gonna go ahead\nand win this thing!"
+        },
+        {
+          "speaker": 189,
+          "text": "Duel!"
+        },
+        {
+          "speaker": 34,
+          "text": "Toru unleashes a relentless attack!\nBreo can only defend, but he's\nlooking for a chance to strike!"
+        },
+        {
+          "speaker": 34,
+          "text": "Breo pulls off an amazing combo!\nHe just sent 10 cards from Toru's\ndeck to his Graveyard!"
+        },
+        {
+          "speaker": 34,
+          "text": "Breo's turn is finally over! Now\nit's Toru's turn again...but wait!"
+        },
+        {
+          "speaker": 223,
+          "text": "Your deck is out of cards!\nYou can't draw! You lose!"
+        },
+        {
+          "speaker": 202,
+          "text": "Ack!"
+        },
+        {
+          "speaker": 34,
+          "text": "Breo's deck destruction strategy\nwas a success!"
+        },
+        {
+          "speaker": 34,
+          "text": "Breo is victorious in this first\nduel of the match!"
+        },
+        {
+          "speaker": 34,
+          "text": "Toru is being replaced by their\nsecond duelist, Misaki, in the pit\narea!"
+        }
+      ]
+    },
+    {
+      "scene": "sta01",
+      "title": "After the Race",
+      "label_ja": "スタジアム　通路",
+      "background": "/story/bg38.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "203": "/story/bu203.png",
+        "206": "/story/bu206.png"
+      },
+      "lines": [
+        {
+          "speaker": 202,
+          "text": "Hey, you guys won!\nI knew you'd come through!"
+        },
+        {
+          "speaker": 203,
+          "text": "...Toru, how are your injuries?"
+        },
+        {
+          "speaker": 202,
+          "text": "I got everything fixed up of course!"
+        },
+        {
+          "speaker": 202,
+          "text": "Doctors these days are pretty\namazing! They said I'd be all\nbetter by the next match!"
+        },
+        {
+          "speaker": 203,
+          "text": "... ... ..."
+        },
+        {
+          "speaker": 202,
+          "text": "I'm glad you guys won, though.\nmade it through the qualifiers!"
+        },
+        {
+          "speaker": 202,
+          "text": "What's wrong, Misaki?"
+        },
+        {
+          "speaker": 203,
+          "text": "... ... ..."
+        },
+        {
+          "speaker": 202,
+          "text": "...?"
+        },
+        {
+          "speaker": 202,
+          "text": "Owww!\nWhat was that for?!"
+        },
+        {
+          "speaker": 203,
+          "text": "... ... ..."
+        },
+        {
+          "speaker": 206,
+          "text": "Say that one more time,\nand I swear I will...!"
+        }
+      ]
+    },
+    {
+      "scene": "sta02",
+      "title": "The Waiting Room",
+      "label_ja": "スタジアム　控え室（東）",
+      "background": "/story/bg38.png",
+      "portraits": {
+        "300": "/story/bu300.png",
+        "103": "/story/bu103.png"
+      },
+      "lines": [
+        {
+          "speaker": 300,
+          "text": "There's a card in front of\nthe computer that wasn't there\nbefore the duel."
+        },
+        {
+          "speaker": 300,
+          "text": "It's probably okay to take it."
+        },
+        {
+          "speaker": 103,
+          "text": "Hey, aren't you..."
+        },
+        {
+          "speaker": 103,
+          "text": "I know you are an elite duelist.\nThat's why I need you to help me\nwith something."
+        },
+        {
+          "speaker": 103,
+          "text": "Whenever the WRGP is over...\nI'm having some trouble with\nmy computer over there."
+        },
+        {
+          "speaker": 103,
+          "text": "It won't turn on or do anything at\nall, but if I move it or throw it\naway, it keeps coming back!"
+        },
+        {
+          "speaker": 103,
+          "text": "It's really weird... Would you\nmind taking a look at it for me\nsometime?"
+        },
+        {
+          "speaker": 103,
+          "text": "You dueled against Team New World?"
+        },
+        {
+          "speaker": 103,
+          "text": "What are you talking about? Nobody\nhas seen them since the WRGP."
+        },
+        {
+          "speaker": 103,
+          "text": "...What? You dueled them on\nthe computer? It can do that?!"
+        },
+        {
+          "speaker": 103,
+          "text": "That computer is really weird. How\ndoes it keep coming back even when\nI throw it in the garbage?"
+        },
+        {
+          "speaker": 103,
+          "text": "Eheeheehee!\nThe WRGP is really popping!"
+        }
+      ]
+    },
+    {
+      "scene": "lan01",
+      "title": "The Duel Lane",
+      "label_ja": "ネオ童実野シティ　デュエルレーン入口",
+      "background": "/story/bg70.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "203": "/story/bu203.png",
+        "207": "/story/bu207.png"
+      },
+      "lines": [
+        {
+          "speaker": 202,
+          "text": "Hey, both of ya!\nLet's get started already!"
+        },
+        {
+          "speaker": 202,
+          "text": "Oh yeah... How do you do\nthe Start Dash again?"
+        },
+        {
+          "speaker": 203,
+          "text": "...I totally forgot to explain."
+        },
+        {
+          "speaker": 203,
+          "text": "When the second to last signal\nlights up, just press and hold\nthe A Button."
+        },
+        {
+          "speaker": 202,
+          "text": "Second to last signal, eh?\nGot it!"
+        },
+        {
+          "speaker": 203,
+          "text": "...I want to see how well you two\ncan do out there."
+        },
+        {
+          "speaker": 203,
+          "text": "...When you're ready,\ncome talk to me."
+        },
+        {
+          "speaker": 203,
+          "text": "...Let's go."
+        },
+        {
+          "speaker": 207,
+          "text": "Hey, we both made it through\nthe qualifying round! Awesome!"
+        },
+        {
+          "speaker": 207,
+          "text": "By the way, how is Toru doing?\nDo you think he'll be better in\ntime for the main event?"
+        },
+        {
+          "speaker": 207,
+          "text": "Nice, well that's good to hear.\nEverybody was worried about him."
+        },
+        {
+          "speaker": 207,
+          "text": "All right, what do you say we train\ntogether? The tournament is about\nto get serious, so let's practice!"
+        }
+      ]
+    },
+    {
+      "scene": "lan02",
+      "title": "The Monument",
+      "background": "/story/bg71.png",
+      "portraits": {
+        "205": "/story/bu205.png",
+        "206": "/story/bu206.png",
+        "209": "/story/bu209.png",
+        "210": "/story/bu210.png"
+      },
+      "lines": [
+        {
+          "speaker": 170,
+          "text": "...What a worthless bunch."
+        },
+        {
+          "speaker": 170,
+          "text": "I suppose I have no choice\nbut to handle things myself..."
+        },
+        {
+          "speaker": 205,
+          "text": "So together we drove the Ghosts\naway, but..."
+        },
+        {
+          "speaker": 171,
+          "text": "Bwahahahahaha!\nLike I would unleash such a pathetic\nbunch of robots like that!"
+        },
+        {
+          "speaker": 206,
+          "text": "Who's there?!"
+        },
+        {
+          "speaker": 210,
+          "text": "My name is Jakob."
+        },
+        {
+          "speaker": 209,
+          "text": "And I am Lester."
+        },
+        {
+          "speaker": 209,
+          "text": "And finally the biker you saw\nearlier is Primo, though he's not\nin the best of shape right now."
+        },
+        {
+          "speaker": 210,
+          "text": "We are the Three Emperors of\nYliaster."
+        },
+        {
+          "speaker": 205,
+          "text": "The Three Emperors of Yliaster...?"
+        },
+        {
+          "speaker": 205,
+          "text": "Why have you done this?!"
+        },
+        {
+          "speaker": 209,
+          "text": "I don't know. Ask that one to Primo.\nEither way, it will make New Domino\nCity disappear eventually."
+        }
+      ]
+    },
+    {
+      "scene": "std03",
+      "title": "The Opening Ceremony",
+      "background": "/story/bg16.png",
+      "portraits": {
+        "34": "/story/bu034.png",
+        "300": "/story/bu300.png"
+      },
+      "lines": [
+        {
+          "speaker": 34,
+          "text": "The moment you have all been\nwaiting for has arrived!"
+        },
+        {
+          "speaker": 34,
+          "text": "Who could have predicted things\nwould turn out the way they have?!"
+        },
+        {
+          "speaker": 34,
+          "text": "Was this fate? Was this destiny?\nWas it nothing more than pure\nchance?!"
+        },
+        {
+          "speaker": 34,
+          "text": "No! This is the product of hard\nwork and never giving up!"
+        },
+        {
+          "speaker": 300,
+          "text": "Time passes, and the day of\nthe WRGP finally arrives..."
+        },
+        {
+          "speaker": 34,
+          "text": "Duel fans all across the globe,\nthis is the moment you have been\nwaiting for!"
+        },
+        {
+          "speaker": 34,
+          "text": "You marked your calendars...\nand the day is finally here!"
+        },
+        {
+          "speaker": 34,
+          "text": "Today is not the end,\nbut the beginning!\nThe WRGP starts NOW!"
+        },
+        {
+          "speaker": 34,
+          "text": "First, the rules. The WRGP is a\n3-person team knockout tournament.\nDefeat the other team to win!"
+        },
+        {
+          "speaker": 34,
+          "text": "When a duelist changes, cards\non the field will stay, but the\nGraveyard and your hand will not!"
+        },
+        {
+          "speaker": 34,
+          "text": "Today begins the qualifying round!\nTwo victories are required to make\nit into the tournament rounds."
+        },
+        {
+          "speaker": 34,
+          "text": "The first match-up is...!"
+        }
+      ],
+      "scene3d": "/dw_lean/index.html"
+    },
+    {
+      "scene": "sta05",
+      "title": "Questions",
+      "background": "/story/bg38.png",
+      "portraits": {
+        "23": "/story/bu023.png"
+      },
+      "lines": [
+        {
+          "speaker": 23,
+          "text": "Let me ask you a few questions.\nDo you know of a woman by the name\nof Sherry LeBlanc?"
+        },
+        {
+          "speaker": 23,
+          "text": "...You do? I have heard that she\nis going around acting as if she\nwere a knight."
+        },
+        {
+          "speaker": 23,
+          "text": "So I felt like I needed to go and\nteach her a thing or two about what\nit means to be a real knight."
+        },
+        {
+          "speaker": 23,
+          "text": "Could you take me to her?"
+        },
+        {
+          "speaker": 23,
+          "text": "Ah, has my time for revenge finally\ncome?"
+        },
+        {
+          "speaker": 23,
+          "text": "Hm? So you will take me to see this\nSherry LeBlanc?"
+        },
+        {
+          "speaker": 23,
+          "text": "To Sherry!"
+        },
+        {
+          "speaker": 23,
+          "text": "Great! Let's head out."
+        },
+        {
+          "speaker": 23,
+          "text": "Very well, then. I will wait."
+        },
+        {
+          "speaker": 23,
+          "text": "Ah, I understand.\nSorry to bother you."
+        },
+        {
+          "speaker": 23,
+          "text": "I may have lost, but I still won't\naccept your knighthood!"
+        },
+        {
+          "speaker": 23,
+          "text": "I have to get my revenge."
+        }
+      ]
+    },
+    {
+      "scene": "pit03",
+      "title": "The East Pit",
+      "background": "/story/bg72.png",
+      "portraits": {
+        "222": "/story/bu222.png",
+        "223": "/story/bu223.png",
+        "224": "/story/bu224.png",
+        "225": "/story/bu225.png",
+        "226": "/story/bu226.png",
+        "227": "/story/bu227.png"
+      },
+      "lines": [
+        {
+          "speaker": 223,
+          "text": "Andre, it's up to you now!\nThey're better than I thought...\nDon't get caught off-guard!"
+        },
+        {
+          "speaker": 222,
+          "text": "Don't worry, I was watching.\nI don't care who I have to face...\nI'll do my best!"
+        },
+        {
+          "speaker": 222,
+          "text": "Sorry, it's up to you now."
+        },
+        {
+          "speaker": 224,
+          "text": "This is not how I planned it, but\nit's no problem. I will finish this."
+        },
+        {
+          "speaker": 227,
+          "text": "Why should I lose first?"
+        },
+        {
+          "speaker": 225,
+          "text": "I thought it'd be better if we got\ntheir hopes up before crushing them\nin defeat."
+        },
+        {
+          "speaker": 227,
+          "text": "That's just plain mean."
+        },
+        {
+          "speaker": 225,
+          "text": "I'll take that as a compliment."
+        },
+        {
+          "speaker": 226,
+          "text": "Come on, don't put all the pressure\non me."
+        },
+        {
+          "speaker": 225,
+          "text": "Hehe, sorry!"
+        },
+        {
+          "speaker": 226,
+          "text": "Oh well. I'll make sure the next\none won't be able to stand back\nup again."
+        },
+        {
+          "speaker": 227,
+          "text": "But I wonder what happened to that\nguy..."
+        }
+      ]
+    },
+    {
+      "scene": "kch01",
+      "title": "Crash Town, Secret Base",
+      "background": "/story/bg62.png",
+      "portraits": {
+        "219": "/story/bu219.png",
+        "220": "/story/bu220.png"
+      },
+      "lines": [
+        {
+          "speaker": 220,
+          "text": "I'm sure you'll have a good time.\nBut it'll take a little bit to get\nready, so wait a few minutes!"
+        },
+        {
+          "speaker": 219,
+          "text": "Okay... How about we duel until\neverything's ready?"
+        },
+        {
+          "speaker": 219,
+          "text": "Hey, do you remember the Crash\nTown Style rule to determine who\ngoes first? I can teach you!"
+        },
+        {
+          "speaker": 219,
+          "text": "First, 5 cards are dealt to each\nplayer face down."
+        },
+        {
+          "speaker": 219,
+          "text": "On the front of these cards are\ncommands corresponding to the A, B, \nX, Y, L, R Buttons and +Control Pad."
+        },
+        {
+          "speaker": 219,
+          "text": "Next, when the cards in front of\nyou are turned over, enter those\ncommands as fast as you can."
+        },
+        {
+          "speaker": 219,
+          "text": "Unless you input a correct command,\nyou won't be able to proceed.\nYou cannot use the stylus."
+        },
+        {
+          "speaker": 219,
+          "text": "Whoever inputs all their commands\nfirst will be able to go first in\nthe duel."
+        },
+        {
+          "speaker": 219,
+          "text": "Just let me know when you're ready.\nYou can check the Crash Town Style\nrules too, if you want!"
+        },
+        {
+          "speaker": 219,
+          "text": "Don't go easy on me!\nI can hold my own, ya know!"
+        },
+        {
+          "speaker": 219,
+          "text": "Awww, I lost...\nSomething's not right..."
+        },
+        {
+          "speaker": 219,
+          "text": "Here, I'm not gonna use this,\nso I guess you can have it!"
+        }
+      ]
+    },
+    {
+      "scene": "crs02",
+      "title": "The Crossroads",
+      "background": "/story/bg62.png",
+      "portraits": {
+        "219": "/story/bu219.png"
+      },
+      "lines": [
+        {
+          "speaker": 219,
+          "text": "Oh yeah, a little later, this shop\nis going to hold a Rental Deck Duel\nTournament!"
+        },
+        {
+          "speaker": 219,
+          "text": "A rental deck is just a deck that's\nalready been made, so you can try\nall kinds of different decks!"
+        },
+        {
+          "speaker": 219,
+          "text": "They're different from the regular\nstructured decks at the shop\nbecause they are all original!"
+        },
+        {
+          "speaker": 219,
+          "text": "But the lady at the shop said\none of the competitors hasn't\nshown up yet."
+        },
+        {
+          "speaker": 219,
+          "text": "Nico and I already signed up!"
+        },
+        {
+          "speaker": 155,
+          "text": "Thank you all for waiting!\nLet the Rental Deck Duel\nTournament begin!"
+        },
+        {
+          "speaker": 155,
+          "text": "This is a round-robin tournament\nbetween our four competitors.\nThe winner will receive a prize!"
+        },
+        {
+          "speaker": 155,
+          "text": "Let's begin!\nThe first match-up is..."
+        },
+        {
+          "speaker": 155,
+          "text": "West is a youngster from Crash Town,\nbut he can duel with the best of\nthem! Let's see what he's got!"
+        },
+        {
+          "speaker": 155,
+          "text": "Pick your deck and let's duel! Just\nremember, you have to turn those\ndecks back in when you're done!"
+        },
+        {
+          "speaker": 219,
+          "text": "I lost! Maybe the deck I was using\nwasn't up to it..."
+        },
+        {
+          "speaker": 219,
+          "text": "Oh yay!\nI guess this kind of deck\ncould work, huh..."
+        }
+      ]
+    },
+    {
+      "scene": "min02",
+      "title": "The Mine",
+      "background": "/story/bg79.png",
+      "portraits": {
+        "205": "/story/bu205.png",
+        "211": "/story/bu211.png",
+        "221": "/story/bu221.png"
+      },
+      "lines": [
+        {
+          "speaker": 221,
+          "text": "Why are you in Crash Town?"
+        },
+        {
+          "speaker": 221,
+          "text": "I see... Nico and West did...\nI thought maybe they'd already\nleft town..."
+        },
+        {
+          "speaker": 221,
+          "text": "Sorry to cause so much trouble,\nbut now that I'm here, there's\nnothing to do but work."
+        },
+        {
+          "speaker": 205,
+          "text": "I've found a hole that looks\nlike it will lead outside.\nLet's use it to escape."
+        },
+        {
+          "speaker": 205,
+          "text": "You come with us, too."
+        },
+        {
+          "speaker": 221,
+          "text": "You probably can't get out there.\nI've tried many times, but never\nsucceeded."
+        },
+        {
+          "speaker": 205,
+          "text": "Oh, you came to rescue him?\nWell then, I guess we really\ncan't leave him behind."
+        },
+        {
+          "speaker": 221,
+          "text": "I decided this is where\nI would die."
+        },
+        {
+          "speaker": 221,
+          "text": "If you get out safely, tell\nmy kids to leave the town.\nAnd...tell them I'm sorry."
+        },
+        {
+          "speaker": 211,
+          "text": "(Children...?)"
+        },
+        {
+          "speaker": 205,
+          "text": "Don't you want to see your kids?"
+        },
+        {
+          "speaker": 221,
+          "text": "I want to see them if I could,\nbut I'm so tired."
+        }
+      ]
+    },
+    {
+      "scene": "pop02",
+      "title": "The Clock Shop",
+      "background": "/story/bg75.png",
+      "portraits": {
+        "8": "/story/bu008.png",
+        "205": "/story/bu205.png",
+        "248": "/story/bu248.png"
+      },
+      "lines": [
+        {
+          "speaker": 205,
+          "text": "I left this in the garage, huh?\nThanks for your trouble."
+        },
+        {
+          "speaker": 205,
+          "text": "Yeah, here's where I live with\nJack and Crow and the gang...\nTraining for the WRGP, of course."
+        },
+        {
+          "speaker": 8,
+          "text": "Oh, I see Yusei's here."
+        },
+        {
+          "speaker": 8,
+          "text": "And I think I met you once back in\nCrash Town. I owe you one for what \nhappened back then."
+        },
+        {
+          "speaker": 248,
+          "text": "I'm his superior, Mina Simington,\nthe Sector Chief of Special\nInvestigations. It's a pleasure."
+        },
+        {
+          "speaker": 205,
+          "text": "So...what's the matter?"
+        },
+        {
+          "speaker": 8,
+          "text": "There have been several attacks on\nturbo duelists recently."
+        },
+        {
+          "speaker": 8,
+          "text": "Apparently, the victims were\nchallenged to a duel, but then\nknocked off the road."
+        },
+        {
+          "speaker": 248,
+          "text": "The mystery rider responsible goes\nby the name \"Ghost\", but we haven't \nbeen able to ID him yet..."
+        },
+        {
+          "speaker": 8,
+          "text": "I suggest you don't accept any\nchallenges from someone\nyou don't know."
+        },
+        {
+          "speaker": 248,
+          "text": "Just make sure you watch your\nbacks. We must get back to work\nnow..."
+        },
+        {
+          "speaker": 205,
+          "text": "\"Ghost\", huh..."
+        }
+      ]
+    },
+    {
+      "scene": "hom03",
+      "title": "The Hidden Room",
+      "background": "/story/bg64.png",
+      "portraits": {
+        "201": "/story/bu201.png"
+      },
+      "lines": [
+        {
+          "speaker": 201,
+          "text": "This was your father's. He had an\naccident while riding it and died\nalong with your mother."
+        },
+        {
+          "speaker": 201,
+          "text": "That's why I didn't want you\ngetting involved with any of this\nDuel Runner stuff..."
+        },
+        {
+          "speaker": 201,
+          "text": "You know, Toru's parents died\nin the same accident, too."
+        },
+        {
+          "speaker": 201,
+          "text": "Your parents were good friends with\nToru's parents."
+        },
+        {
+          "speaker": 201,
+          "text": "In fact, your father became a turbo\nduelist mainly because of Toru's\nfather. Like father like son, eh?"
+        },
+        {
+          "speaker": 201,
+          "text": "However, Toru has already finished\nhis Duel Runner and has left."
+        },
+        {
+          "speaker": 201,
+          "text": "And you have grown quite proficient\nas a duelist."
+        },
+        {
+          "speaker": 201,
+          "text": "I can't stop you any longer.\nThis Duel Runner is yours.\nUse it to pursue your dreams."
+        },
+        {
+          "speaker": 201,
+          "text": "Besides, this town is in danger.\nMalcolm and Ramon could butt\nheads at any time."
+        },
+        {
+          "speaker": 201,
+          "text": "This is actually a good time for us\nto move to the City."
+        },
+        {
+          "speaker": 201,
+          "text": "Could you go and tell Nico and West\nthat we're moving?"
+        },
+        {
+          "speaker": 201,
+          "text": "Everything's probably cooled off and\nthey're likely in the hideout now.\nI'll get ready while you're gone."
+        }
+      ]
+    },
+    {
+      "scene": "wht01",
+      "title": "White Space",
+      "background": "/story/bg15.png",
+      "portraits": {
+        "208": "/story/bu208.png",
+        "209": "/story/bu209.png",
+        "210": "/story/bu210.png"
+      },
+      "lines": [
+        {
+          "speaker": 210,
+          "text": "Looks like we lost.\nI suppose the completion of\nthe circuit is impossible now."
+        },
+        {
+          "speaker": 210,
+          "text": "New Domino City has been saved by\nyour hands."
+        },
+        {
+          "speaker": 209,
+          "text": "But what are we going to do about\nthe Ener-D? It's unstable without\nthe circuit."
+        },
+        {
+          "speaker": 210,
+          "text": "That's true."
+        },
+        {
+          "speaker": 210,
+          "text": "However, the god of fate has put\nthe future in their hands. It shows\nin the way they duel."
+        },
+        {
+          "speaker": 208,
+          "text": "...Fate has nothing to do with this!"
+        },
+        {
+          "speaker": 208,
+          "text": "Are you saying I lost because of\nthe will of the gods? I won't\naccept it!"
+        },
+        {
+          "speaker": 209,
+          "text": "Why do you always have to make\nthings so complicated?"
+        },
+        {
+          "speaker": 208,
+          "text": "These young duelists forged\nthe future with their own hands!"
+        },
+        {
+          "speaker": 208,
+          "text": "It had nothing to do with the will\nof the gods!"
+        },
+        {
+          "speaker": 210,
+          "text": "...You're right, Primo."
+        },
+        {
+          "speaker": 210,
+          "text": "They did take the future into their\nown hands."
+        }
+      ]
+    },
+    {
+      "scene": "crs03",
+      "title": "Crash Town, North Gate",
+      "background": "/story/bg62.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "221": "/story/bu221.png"
+      },
+      "lines": [
+        {
+          "speaker": 221,
+          "text": "Well, if it isn't Toru."
+        },
+        {
+          "speaker": 202,
+          "text": "Oh, hey Sergio!\nIt sure has been a while!"
+        },
+        {
+          "speaker": 221,
+          "text": "I see you haven't changed much.\nGood to see you're doing well."
+        },
+        {
+          "speaker": 202,
+          "text": "Thanks. So I heard about you\nlosing your memory and all that.\nThat must've been pretty rough."
+        },
+        {
+          "speaker": 202,
+          "text": "Well, don't stress out West and\nNico too much. You know they're\nstill just kids."
+        },
+        {
+          "speaker": 221,
+          "text": "You know I don't want to hear that!\nBut I understand... I'm okay now."
+        },
+        {
+          "speaker": 221,
+          "text": "Those two are in their hideout as\nusual. Why don't you stop by and\nvisit them?"
+        },
+        {
+          "speaker": 202,
+          "text": "Sure thing! I'll go and teach 'em\na thing or two about dueling!"
+        },
+        {
+          "speaker": 221,
+          "text": "Both you and Toru have become\nsuch magnificent duelists."
+        },
+        {
+          "speaker": 221,
+          "text": "You know, I used to be quite\nthe duelist back in the day."
+        },
+        {
+          "speaker": 221,
+          "text": "I cannot believe you have gotten so\nstrong... I lost, but at the same\ntime, I am rather happy for you."
+        },
+        {
+          "speaker": 221,
+          "text": "I suppose I'm still pretty good\nafter all, eh?"
+        }
+      ]
+    },
+    {
+      "scene": "bar01",
+      "title": "Bootleg",
+      "background": "/story/bg39.png",
+      "portraits": {
+        "22": "/story/bu022.png"
+      },
+      "lines": [
+        {
+          "speaker": 22,
+          "text": "What can I do for you?"
+        },
+        {
+          "speaker": 22,
+          "text": "Oh, Duel Runner parts, eh?\nWell, I think I might know\nsomething."
+        },
+        {
+          "speaker": 22,
+          "text": "But don't think you can get\nsome good info for free."
+        },
+        {
+          "speaker": 22,
+          "text": "Here are 5 duel puzzles.\nIf you get 3 correct, I'll tell\nyou what I know about parts."
+        },
+        {
+          "speaker": 22,
+          "text": "As promised, I'll give you\ninformation on Duel Runner parts."
+        },
+        {
+          "speaker": 22,
+          "text": "Do you know the apartment to\nthe east of the closed Duel\nRunner shop?"
+        },
+        {
+          "speaker": 22,
+          "text": "Oh, you live there?\nThen this'll be quick."
+        },
+        {
+          "speaker": 22,
+          "text": "There is a man called Blister on\nthe 4th floor of the apartment you\nlive in. Show him this letter."
+        },
+        {
+          "speaker": 22,
+          "text": "Seems like you got some parts from\nBlister. You'll have to find out\nthe rest for yourselves."
+        },
+        {
+          "speaker": 22,
+          "text": "A superior duelist is one\nwho listens to what people\nhave to say."
+        },
+        {
+          "speaker": 22,
+          "text": "A duelist of stature has good eyes."
+        },
+        {
+          "speaker": 22,
+          "text": "You've already answered this one\ncorrectly. No point in answering\nit again."
+        }
+      ]
+    },
+    {
+      "scene": "man03",
+      "title": "Blister's Room",
+      "background": "/story/bg41.png",
+      "portraits": {
+        "9": "/story/bu009.png",
+        "21": "/story/bu021.png"
+      },
+      "lines": [
+        {
+          "speaker": 21,
+          "text": "Hey, you're the one who recently \nmoved into the 2nd floor here."
+        },
+        {
+          "speaker": 21,
+          "text": "Huh? You have something for me?"
+        },
+        {
+          "speaker": 21,
+          "text": "Oh, it's from the owner.\nLet me see, let me see..."
+        },
+        {
+          "speaker": 21,
+          "text": "I see. Duel Runner parts.\nHold on a second."
+        },
+        {
+          "speaker": 21,
+          "text": "Here you go. It's a CPU."
+        },
+        {
+          "speaker": 21,
+          "text": "That's all I have at the moment."
+        },
+        {
+          "speaker": 21,
+          "text": "You know what? The underground\nduel arena near Bootleg opened up\nrecently."
+        },
+        {
+          "speaker": 21,
+          "text": "A lot of people gather there,\nso you might be able to find\nsome new information."
+        },
+        {
+          "speaker": 21,
+          "text": "We're not trying to get you to do\nanything tough. We just want you \nto play a little game with us."
+        },
+        {
+          "speaker": 21,
+          "text": "You solve some ciphers that we \ncome up with, and tell us whose \nwas harder."
+        },
+        {
+          "speaker": 9,
+          "text": "Also, there are some cards at\nthe locations indicated by the \nciphers, and you can keep those."
+        },
+        {
+          "speaker": 21,
+          "text": "Come back and report to us\nonce you've cracked both ciphers."
+        }
+      ]
+    },
+    {
+      "scene": "man10",
+      "title": "Your Room",
+      "background": "/story/bg41.png",
+      "portraits": {
+        "201": "/story/bu201.png"
+      },
+      "lines": [
+        {
+          "speaker": 201,
+          "text": "Oh boy...\nFinally finished moving."
+        },
+        {
+          "speaker": 201,
+          "text": "It's new land.\nWhy don't you take a look around?"
+        },
+        {
+          "speaker": 201,
+          "text": "Why do you look so happy?\nDid you find a princess or\nsomething?"
+        },
+        {
+          "speaker": 201,
+          "text": "Huh? Toru?!\nNeighbors with him again. You two\nmust have some weird connection."
+        },
+        {
+          "speaker": 201,
+          "text": "And your Duel Runner got fixed?\nThat's great news!"
+        },
+        {
+          "speaker": 201,
+          "text": "Don't get too happy. It's important\nto remember Duel Runners can be\ndangerous."
+        },
+        {
+          "speaker": 201,
+          "text": "I really sound old and preachy.\nYou're tired, right? You should\nrest now."
+        },
+        {
+          "speaker": 201,
+          "text": "Oh, you're up early today.\nI have something to give\nto you actually."
+        },
+        {
+          "speaker": 201,
+          "text": "A riding suit. You'll need these\nif you'll be riding on Duel Runners,\nright?"
+        },
+        {
+          "speaker": 201,
+          "text": "I lectured you a bit yesterday, but\nremember, I'm always on your side.\nYou do what you think is best."
+        },
+        {
+          "speaker": 201,
+          "text": "But no matter what, always\nremember your friends."
+        },
+        {
+          "speaker": 201,
+          "text": "Oh, you're awake.\nIt was really loud last night."
+        }
+      ]
+    },
+    {
+      "scene": "dae03",
+      "title": "Daimon Area, Centre",
+      "background": "/story/bg13.png",
+      "portraits": {
+        "203": "/story/bu203.png"
+      },
+      "lines": [
+        {
+          "speaker": 203,
+          "text": "...I thought so.\nI'm Misaki."
+        },
+        {
+          "speaker": 203,
+          "text": "...Why do I know who you are?\n...I'll tell you if you win\nthe duel."
+        },
+        {
+          "speaker": 203,
+          "text": "...Duel."
+        },
+        {
+          "speaker": 203,
+          "text": "...I'd heard you were strong.\nI guess I heard right."
+        },
+        {
+          "speaker": 203,
+          "text": "...This is your welcome gift."
+        },
+        {
+          "speaker": 203,
+          "text": "...I'll tell you who I am.\nCome with me."
+        },
+        {
+          "speaker": 203,
+          "text": "...I don't really like talking."
+        },
+        {
+          "speaker": 203,
+          "text": "...Was that your best?\nYou won't get by with that."
+        },
+        {
+          "speaker": 203,
+          "text": "...You'll understand\nif you go in here."
+        },
+        {
+          "speaker": 203,
+          "text": "...Did you find the parts?"
+        },
+        {
+          "speaker": 203,
+          "text": "...Oh."
+        },
+        {
+          "speaker": 203,
+          "text": "...I found a frame in the plaza\nbehind the garage."
+        }
+      ]
+    },
+    {
+      "scene": "dae04",
+      "title": "Daimon Area, Underground Entrance",
+      "background": "/story/bg13.png",
+      "portraits": {
+        "67": "/story/bu067.png",
+        "69": "/story/bu069.png",
+        "148": "/story/bu148.png"
+      },
+      "lines": [
+        {
+          "speaker": 169,
+          "text": "You're Angie's new boyfriend,\naren't you?!"
+        },
+        {
+          "speaker": 169,
+          "text": "You're Angie's new boyfriend,\naren't you?! Why are you dressed\nlike a girl?!"
+        },
+        {
+          "speaker": 69,
+          "text": "No! No way, Angie!"
+        },
+        {
+          "speaker": 148,
+          "text": "Why, why did you leave me?!"
+        },
+        {
+          "speaker": 69,
+          "text": "And you're with this guy...\nWake up already, Angie!"
+        },
+        {
+          "speaker": 148,
+          "text": "Come on, get away from this lout\nright now!"
+        },
+        {
+          "speaker": 188,
+          "text": "I'll make you remember\nwhat real love is!"
+        },
+        {
+          "speaker": 69,
+          "text": "You don't know when to quit."
+        },
+        {
+          "speaker": 148,
+          "text": "We'll beat you as many times as \nit takes!"
+        },
+        {
+          "speaker": 69,
+          "text": "We-we lost...\nI can't believe it..."
+        },
+        {
+          "speaker": 148,
+          "text": "Does this mean our love was not \nenough...?"
+        },
+        {
+          "speaker": 67,
+          "text": "You are both misguided.\nMy darling is at the entrance to\nthe underground duel arena."
+        }
+      ]
+    },
+    {
+      "scene": "und01",
+      "title": "Underground Duel Arena, Entrance",
+      "background": "/story/bg34.png",
+      "portraits": {
+        "67": "/story/bu067.png",
+        "104": "/story/bu104.png"
+      },
+      "lines": [
+        {
+          "speaker": 67,
+          "text": "Darling!"
+        },
+        {
+          "speaker": 104,
+          "text": "What is it, Angie?"
+        },
+        {
+          "speaker": 67,
+          "text": "Oh?\nDidn't a pair come through here?"
+        },
+        {
+          "speaker": 104,
+          "text": "Oh, yeah, they came. They made\nsome kind of clumsy duel challenge.\nIt's no big deal."
+        },
+        {
+          "speaker": 67,
+          "text": "Oh, darling, you're amazing!\nI could fall in love with you\nall over again!"
+        },
+        {
+          "speaker": 104,
+          "text": "It was nothing."
+        },
+        {
+          "speaker": 104,
+          "text": "From what I heard, you protected\nAngie, right? Here's a token of\nmy appreciation. Please take it."
+        },
+        {
+          "speaker": 104,
+          "text": "I made them promise never to\nstalk you again, so you can\nwalk around without fear."
+        },
+        {
+          "speaker": 67,
+          "text": "Oh, darling, thank you!\nNow then, I'll be back soon!"
+        },
+        {
+          "speaker": 104,
+          "text": "A coffee discount ticket...?\nI could take Angie."
+        },
+        {
+          "speaker": 67,
+          "text": "Yay!\nA coffee date with my darling!"
+        },
+        {
+          "speaker": 104,
+          "text": "Angie is just like a goddess.\nI'll look out for her my whole life."
+        }
+      ]
+    },
+    {
+      "scene": "und02",
+      "title": "Underground Duel Arena",
+      "background": "/story/bg14.png",
+      "portraits": {
+        "29": "/story/bu029.png",
+        "68": "/story/bu068.png",
+        "300": "/story/bu300.png"
+      },
+      "lines": [
+        {
+          "speaker": 29,
+          "text": "Duel Runner parts?\nHow would I know?!"
+        },
+        {
+          "speaker": 29,
+          "text": "Everything around here was\nthrown out by someone."
+        },
+        {
+          "speaker": 29,
+          "text": "If you find something you can use,\nI'm sure you can take it."
+        },
+        {
+          "speaker": 29,
+          "text": "Oh, don't waste time thanking me.\nI'm not interested! Now, go away!"
+        },
+        {
+          "speaker": 300,
+          "text": "There's a dull light emitting from\nthe shadow of the box."
+        },
+        {
+          "speaker": 68,
+          "text": "Oh wow, what cool clothes.\nI think they'd suit me, too..."
+        },
+        {
+          "speaker": 29,
+          "text": "What are you talking about?!\nYou're a century too early to\nbe thinking about your looks!"
+        },
+        {
+          "speaker": 68,
+          "text": "Ahhh...I'll...just carry on in\nthese clothes..."
+        },
+        {
+          "speaker": 68,
+          "text": "I really don't think I suit\nthe whole underground dueling\nscene..."
+        },
+        {
+          "speaker": 68,
+          "text": "I don't mind losing duels.\nI find meaning in the duel itself."
+        },
+        {
+          "speaker": 68,
+          "text": "It's a duel!\nI-I won't lose!"
+        },
+        {
+          "speaker": 29,
+          "text": "Great, it's a duel.\nCome on, Corse, let's get ready."
+        }
+      ]
+    },
+    {
+      "scene": "tow04",
+      "title": "New Highway Entrance",
+      "background": "/story/bg11.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "203": "/story/bu203.png",
+        "207": "/story/bu207.png"
+      },
+      "lines": [
+        {
+          "speaker": 202,
+          "text": "looks like everyone's here!"
+        },
+        {
+          "speaker": 202,
+          "text": "Don't hold anything back!\nGet out there and burn some rubber!"
+        },
+        {
+          "speaker": 203,
+          "text": "...Was that a...Ghost?"
+        },
+        {
+          "speaker": 202,
+          "text": "So that was it..."
+        },
+        {
+          "speaker": 202,
+          "text": "What was that huge robot thing...?"
+        },
+        {
+          "speaker": 202,
+          "text": "He was trying to summon some kind\nof crazy monster..."
+        },
+        {
+          "speaker": 203,
+          "text": "...Such power."
+        },
+        {
+          "speaker": 202,
+          "text": "Yeah, we were all right this\ntime, but who knows what might\nhappen next time around..."
+        },
+        {
+          "speaker": 203,
+          "text": "...We need to power ourselves up\nand our Duel Runners."
+        },
+        {
+          "speaker": 202,
+          "text": "For now, let's head back to\nthe garage and tune up our\nDuel Runners!"
+        },
+        {
+          "speaker": 207,
+          "text": "...Hm? Where's Misaki?"
+        },
+        {
+          "speaker": 202,
+          "text": "Oh, she said she'd be here soon\nafter she finishes tuning up her\nDuel Runner."
+        }
+      ]
+    },
+    {
+      "scene": "pss01",
+      "title": "The Drive-In",
+      "background": "/story/bg67.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "203": "/story/bu203.png"
+      },
+      "lines": [
+        {
+          "speaker": 202,
+          "text": "Oh, you don't know the rules for\nTurbo Duels, do you? Do you wanna\ngo through them real quick?"
+        },
+        {
+          "speaker": 202,
+          "text": "Okay then, I'll show you how to \ndo it, so listen up!"
+        },
+        {
+          "speaker": 203,
+          "text": "...I'm the one who taught Toru."
+        },
+        {
+          "speaker": 202,
+          "text": "I know that, but it'll be faster \nif I explain, right? Or do you \nwant to explain, Misaki?"
+        },
+        {
+          "speaker": 203,
+          "text": "...All right Toru, you do it."
+        },
+        {
+          "speaker": 202,
+          "text": "Okay. Here goes..."
+        },
+        {
+          "speaker": 202,
+          "text": "You draw 5 cards and you have 8,000\nLife Points at the beginning.\nThis is the same as a normal duel."
+        },
+        {
+          "speaker": 202,
+          "text": "The Duel Field is the same size,\nbut this time, it's controlled by\nthe Speed World 2."
+        },
+        {
+          "speaker": 202,
+          "text": "Now, here comes the really cool\npart about Turbo Duels!"
+        },
+        {
+          "speaker": 202,
+          "text": "Thanks to the effects of the Speed\nWorld 2, you're able to use what\nare called Speed Spell Cards."
+        },
+        {
+          "speaker": 202,
+          "text": "Problem is, you can't use any\nregular Spell Cards."
+        },
+        {
+          "speaker": 202,
+          "text": "The number of Speed Counters you\nhave determines your ability to\nactivate certain Speed Spell Cards."
+        }
+      ]
+    },
+    {
+      "scene": "scg01",
+      "title": "Outside the Security Vault",
+      "background": "/story/bg10.png",
+      "portraits": {
+        "203": "/story/bu203.png",
+        "248": "/story/bu248.png"
+      },
+      "lines": [
+        {
+          "speaker": 203,
+          "text": "...If you think I'm good enough."
+        },
+        {
+          "speaker": 248,
+          "text": "Thank you so much!\nCome in here with me."
+        },
+        {
+          "speaker": 203,
+          "text": "...Wait here."
+        },
+        {
+          "speaker": 248,
+          "text": "And not telling you anything\nafter you've helped me..."
+        },
+        {
+          "speaker": 203,
+          "text": "...Plus, it'll be clear in the end."
+        },
+        {
+          "speaker": 248,
+          "text": "Yeah...that's true."
+        },
+        {
+          "speaker": 203,
+          "text": "...I have a favor.\nI'd like you to bring me parts\nJ-ACK-A."
+        },
+        {
+          "speaker": 203,
+          "text": "They should be at any junk shop.\nWhen you get them, bring them to\nthe garage."
+        },
+        {
+          "speaker": 203,
+          "text": "...The parts are ready."
+        },
+        {
+          "speaker": 248,
+          "text": "Thank you!\nNow, let's go in."
+        },
+        {
+          "speaker": 203,
+          "text": "...It's over."
+        },
+        {
+          "speaker": 203,
+          "text": "If you just wait a minute,\nyou'll understand."
+        }
+      ]
+    },
+    {
+      "scene": "car01",
+      "title": "Crash Town Card Shop",
+      "background": "/story/bg04.png",
+      "portraits": {
+        "31": "/story/bu031.png"
+      },
+      "lines": [
+        {
+          "speaker": 155,
+          "text": "...Hey, you there!\nAre you interested in a Rental\nDeck Duel? I know you are!"
+        },
+        {
+          "speaker": 155,
+          "text": "You know about the Rental Deck Duel\nTournament we're about to start,\nright? Of course you do!"
+        },
+        {
+          "speaker": 155,
+          "text": "Actually, one of our participants\nhasn't showed up yet, so we were\nwondering if you'd join instead!"
+        },
+        {
+          "speaker": 155,
+          "text": "...You will? Thank you so much!\nNow we can start the tournament!\nJust tell us your name, please."
+        },
+        {
+          "speaker": 155,
+          "text": "All right, the tournament is about\nto begin. Everyone meet up at the\ncrossroads."
+        },
+        {
+          "speaker": 31,
+          "text": "Welcome!\nPlease have a look around."
+        },
+        {
+          "speaker": 31,
+          "text": "Thank you very much!"
+        },
+        {
+          "speaker": 152,
+          "text": "I indulge my hobby of fortunetelling\nas a side job. Only 50 DP for\na reading. Interested?"
+        },
+        {
+          "speaker": 152,
+          "text": "Very well.\nAllow me to read your fortune...\n... ... ..."
+        },
+        {
+          "speaker": 152,
+          "text": "I see..."
+        },
+        {
+          "speaker": 152,
+          "text": "This is the path you must walk..."
+        },
+        {
+          "speaker": 152,
+          "text": "If you get stuck again, you can\nalways come back for a piece of\nadvice."
+        }
+      ]
+    },
+    {
+      "scene": "pop01",
+      "title": "Fountain Square",
+      "background": "/story/bg74.png",
+      "portraits": {
+        "128": "/story/bu128.png",
+        "206": "/story/bu206.png"
+      },
+      "lines": [
+        {
+          "speaker": 206,
+          "text": "By the way, Bruno was working on\nsomething in your garage and said \nit was about ready."
+        },
+        {
+          "speaker": 206,
+          "text": "Maybe you should go check it out."
+        },
+        {
+          "speaker": 128,
+          "text": "I'm researching cards for\nmy school assignment."
+        },
+        {
+          "speaker": 128,
+          "text": "I'm looking for a certain card.\nI wonder if anyone has\n\"Dark Grepher\"..."
+        },
+        {
+          "speaker": 128,
+          "text": "I'm looking for a certain card.\nI wonder if anyone has\n\"Revived King Ha Des\"..."
+        },
+        {
+          "speaker": 128,
+          "text": "I'm looking for a certain card.\nI wonder if anyone has\n\"Speed Spell - Enemy Controller\"..."
+        },
+        {
+          "speaker": 128,
+          "text": "I'm looking for a certain card.\nI wonder if anyone has\n\"Dimensional Prison\"..."
+        },
+        {
+          "speaker": 128,
+          "text": "I'm looking for a certain card.\nI wonder if anyone has\n\"Speed Spell - Deceased Synchron\"..."
+        },
+        {
+          "speaker": 128,
+          "text": "What?! You have\n\"Dark Grepher\"?!\nCan I take a look at it?"
+        },
+        {
+          "speaker": 128,
+          "text": "What?! You have\n\"Revived King Ha Des\"?!\nCan I take a look at it?"
+        },
+        {
+          "speaker": 128,
+          "text": "What?! You have\n\"Speed Spell - Enemy Controller\"?!\nCan I take a look at it?"
+        },
+        {
+          "speaker": 128,
+          "text": "What?! You have\n\"Dimensional Prison\"?!\nCan I take a look at it?"
+        }
+      ]
+    },
+    {
+      "scene": "min01",
+      "title": "Mine Entrance",
+      "background": "/story/bg66.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "203": "/story/bu203.png",
+        "205": "/story/bu205.png",
+        "211": "/story/bu211.png"
+      },
+      "lines": [
+        {
+          "speaker": 211,
+          "text": "We're outside."
+        },
+        {
+          "speaker": 202,
+          "text": "Huh? They already escaped?"
+        },
+        {
+          "speaker": 203,
+          "text": "...I guess they didn't need help \nafter all?"
+        },
+        {
+          "speaker": 205,
+          "text": "Toru! Misaki!"
+        },
+        {
+          "speaker": 202,
+          "text": "You guys are okay!"
+        },
+        {
+          "speaker": 202,
+          "text": "We can't relax yet, though.\nThere's a war brewing in town!"
+        },
+        {
+          "speaker": 205,
+          "text": "I knew it..."
+        },
+        {
+          "speaker": 202,
+          "text": "You hurry up to town!\nWe'll go and rescue\nthe people from the mine!"
+        },
+        {
+          "speaker": 205,
+          "text": "Thanks both of you!"
+        },
+        {
+          "speaker": 211,
+          "text": "So, they're on our side?"
+        },
+        {
+          "speaker": 205,
+          "text": "Yeah. Don't worry, and\nlet's leave this up to them.\nWe need to hurry to town."
+        },
+        {
+          "speaker": 211,
+          "text": "We're counting on you two!"
+        }
+      ]
+    },
+    {
+      "scene": "min03",
+      "title": "Mine Trolley Yard",
+      "background": "/story/bg79.png",
+      "portraits": {
+        "205": "/story/bu205.png",
+        "211": "/story/bu211.png",
+        "221": "/story/bu221.png"
+      },
+      "lines": [
+        {
+          "speaker": 205,
+          "text": "Be careful not to slip.\nIf you fall..."
+        },
+        {
+          "speaker": 221,
+          "text": "Watch out!"
+        },
+        {
+          "speaker": 211,
+          "text": "Old man!"
+        },
+        {
+          "speaker": 221,
+          "text": "Gah..."
+        },
+        {
+          "speaker": 205,
+          "text": "I can't reach from here...!\nI need something long!"
+        },
+        {
+          "speaker": 221,
+          "text": "Kalin...\nAre you okay?"
+        },
+        {
+          "speaker": 211,
+          "text": "Old man!\nWhy did you help me?!"
+        },
+        {
+          "speaker": 211,
+          "text": "You need to see your kids!\nIt's more important that\nyou get out alive than me!"
+        },
+        {
+          "speaker": 221,
+          "text": "That's not true. You provide hope\nto people. You also led your group\nand have done great things."
+        },
+        {
+          "speaker": 211,
+          "text": "You knew about that...?"
+        },
+        {
+          "speaker": 221,
+          "text": "Yes, my kids talked about you\na lot."
+        },
+        {
+          "speaker": 211,
+          "text": "But I betrayed my friends,\nand the team disbanded\nin the worst possible way."
+        }
+      ]
+    },
+    {
+      "scene": "hom02",
+      "title": "Crash Town, Friend's House",
+      "background": "/story/bg64.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "300": "/story/bu300.png"
+      },
+      "lines": [
+        {
+          "speaker": 202,
+          "text": "Oh, thanks for going shopping for\nme yesterday."
+        },
+        {
+          "speaker": 202,
+          "text": "I was gonna stop by at your place\nlater on, but yeah, you dropping by\nworks, too."
+        },
+        {
+          "speaker": 202,
+          "text": "Um, isn't this a little different\nfrom the one I asked for?"
+        },
+        {
+          "speaker": 202,
+          "text": "...Hm?\n...Hmmm?"
+        },
+        {
+          "speaker": 202,
+          "text": "Whoa, this thing is awesome!\nThis one is way better than\nthe one I asked for!"
+        },
+        {
+          "speaker": 300,
+          "text": "You tell Toru all about what\nhappened the other day and\nreturns his money."
+        },
+        {
+          "speaker": 202,
+          "text": "I see... I had no idea.\nNow that you mention it, it does\nlook handmade."
+        },
+        {
+          "speaker": 202,
+          "text": "Still, look! It looks really good \nfor being handmade! But that's to be\nexpected from Yusei Fudo, huh?"
+        },
+        {
+          "speaker": 202,
+          "text": "I can't believe Team Satisfaction\nhelped you out, and you got to duel\nwith them! West'll be jealous!"
+        },
+        {
+          "speaker": 202,
+          "text": "You should go tell him all\nabout it! I'm sure he'll be\nat the hideout soon."
+        },
+        {
+          "speaker": 202,
+          "text": "Go tell West and Nico about your\nrun-in with Team Satisfaction. They\nshould be at the hideout soon."
+        },
+        {
+          "speaker": 202,
+          "text": "Hm? The Rental Deck Duel Tournament?\nI'm kind of busy working on my\nDuel Runner right now. Sorry!"
+        }
+      ]
+    },
+    {
+      "scene": "skb01",
+      "title": "Crash Town, Saloon (West)",
+      "background": "/story/bg63.png",
+      "portraits": {
+        "216": "/story/bu216.png",
+        "238": "/story/bu238.png"
+      },
+      "lines": [
+        {
+          "speaker": 238,
+          "text": "What do you want?"
+        },
+        {
+          "speaker": 238,
+          "text": "...Huh? You want to see Malcolm?\nSorry, but nobody can just waltz in\nand see our boss that easily."
+        },
+        {
+          "speaker": 238,
+          "text": "The boss is busy getting ready for\nour daily duels against the Ramon\nGroup."
+        },
+        {
+          "speaker": 238,
+          "text": "But hey...if you can beat me in\na duel, then I guess I could let\nyou meet with him."
+        },
+        {
+          "speaker": 238,
+          "text": "All right, if you wanna meet with\nthe boss, then you better beat me."
+        },
+        {
+          "speaker": 238,
+          "text": "I can't believe you actually beat\nme... All right, a promise is a\npromise. You can see Malcolm."
+        },
+        {
+          "speaker": 238,
+          "text": "...But it looks like we don't even\nhave to worry about that anymore."
+        },
+        {
+          "speaker": 216,
+          "text": "You're pretty good."
+        },
+        {
+          "speaker": 216,
+          "text": "So, you wanted to see me?"
+        },
+        {
+          "speaker": 216,
+          "text": "Wait. Before you say anything and\nbefore I'll listen...you'll have\nto beat me in a duel."
+        },
+        {
+          "speaker": 238,
+          "text": "Sorry pal, if that's all you've\ngot, then I can't let you meet\nwith Malcolm."
+        },
+        {
+          "speaker": 238,
+          "text": "Why don't you come back and try\nagain after you've trained a little\nharder?"
+        }
+      ]
+    },
+    {
+      "scene": "skb02",
+      "title": "Crash Town, Saloon (East)",
+      "background": "/story/bg63.png",
+      "portraits": {
+        "236": "/story/bu236.png"
+      },
+      "lines": [
+        {
+          "speaker": 236,
+          "text": "I know it's hard for everyone to\nget along sometimes, but it'll get\nbetter as time goes on."
+        },
+        {
+          "speaker": 236,
+          "text": "I wanna have a huge festival here\ntoo someday!"
+        },
+        {
+          "speaker": 236,
+          "text": "Oh, you wanna duel?\nFine, I'm right here! I ain't\ngonna run from the likes of you!"
+        },
+        {
+          "speaker": 236,
+          "text": "Are you kidding me?!\nHow could I lose..."
+        },
+        {
+          "speaker": 236,
+          "text": "Oh yeah! I win! How's that feel?\nNot too good, I bet!"
+        },
+        {
+          "speaker": 236,
+          "text": "Well, that was a pretty cool finish!\nHey, we should duel again sometime."
+        }
+      ]
+    },
+    {
+      "scene": "crs04",
+      "title": "Crash Town, West Gate",
+      "background": "/story/bg62.png",
+      "portraits": {},
+      "lines": [
+        {
+          "speaker": 160,
+          "text": "Th-that mine isn't a vo-volcano,\nis it? I hope it doesn't e-erupt..."
+        },
+        {
+          "speaker": 160,
+          "text": "Th-there won't be any s-sandstorms\nor a-anything, will there? I don't\nwant to be b-buried alive..."
+        },
+        {
+          "speaker": 160,
+          "text": "Y-you want to duel?\nUhhh, sure... Okay then."
+        },
+        {
+          "speaker": 160,
+          "text": "S-see? You won.\nAre you happy now?"
+        },
+        {
+          "speaker": 160,
+          "text": "S-see? I won.\nAre you happy now?"
+        },
+        {
+          "speaker": 160,
+          "text": "S-see? A draw.\nAre you happy now?"
+        }
+      ]
+    },
+    {
+      "scene": "crs05",
+      "title": "Crash Town, East Gate",
+      "background": "/story/bg62.png",
+      "portraits": {
+        "236": "/story/bu236.png"
+      },
+      "lines": [
+        {
+          "speaker": 159,
+          "text": "Outside the city is a perfect place\nfor a nice jog. Just don't forget\nto drink plenty of water!"
+        },
+        {
+          "speaker": 159,
+          "text": "Life Points are always equal, right?\nI'm in better shape than anyone else\nso I think I should get more..."
+        },
+        {
+          "speaker": 159,
+          "text": "Oh, you wanna duel?\nFine, but if you lose,\nyou gotta do 20 push-ups!"
+        },
+        {
+          "speaker": 159,
+          "text": "Agh... This loss is nothing but\na mere step towards my next victory!"
+        },
+        {
+          "speaker": 159,
+          "text": "I'm really looking forward to our\nnext duel!"
+        },
+        {
+          "speaker": 159,
+          "text": "Overtime!\n...Wait, there's no overtime\nin dueling?"
+        },
+        {
+          "speaker": 236,
+          "text": "This is Ramon's turf. Sorry,\nbut I can't let ya through here."
+        },
+        {
+          "speaker": 236,
+          "text": "Oh, you wanna duel?\nFine, I'm right here! I ain't\ngonna run from the likes of you!"
+        },
+        {
+          "speaker": 236,
+          "text": "Are you kidding me?!\nHow could I lose..."
+        },
+        {
+          "speaker": 236,
+          "text": "Oh yeah! I win! How's that feel?\nNot too good, I bet!"
+        },
+        {
+          "speaker": 236,
+          "text": "Well, that was a pretty cool finish!\nHey, we should duel again sometime."
+        }
+      ]
+    },
+    {
+      "scene": "flw01",
+      "title": "Crash Town, Flower Shop",
+      "background": "/story/bg65.png",
+      "portraits": {
+        "218": "/story/bu218.png"
+      },
+      "lines": [
+        {
+          "speaker": 218,
+          "text": "Do you like flowers? 'Cause I do!"
+        },
+        {
+          "speaker": 218,
+          "text": "Don't touch the flowers like that!\nYou have to be gentle with them."
+        },
+        {
+          "speaker": 218,
+          "text": "So, you wanna duel me? Okay, sure.\nI'm not doing anything anyway."
+        },
+        {
+          "speaker": 218,
+          "text": "Hey, I like tough guys. I also like\nguys with a lot of power."
+        },
+        {
+          "speaker": 218,
+          "text": "Did you think you'd actually be\nable to beat me? Ha! Better not\nunderestimate me next time!"
+        },
+        {
+          "speaker": 218,
+          "text": "Oh, what? A draw? I guess you\njust didn't have the guts to\npull off a win."
+        }
+      ]
+    },
+    {
+      "scene": "car02",
+      "title": "Card Shop (Daimon)",
+      "background": "/story/bg04.png",
+      "portraits": {
+        "47": "/story/bu047.png"
+      },
+      "lines": [
+        {
+          "speaker": 47,
+          "text": "I've never met anyone with more\ncards than me. Are you jealous?"
+        },
+        {
+          "speaker": 47,
+          "text": "I've got every card that was used\nin the WRGP. Are you jealous?"
+        },
+        {
+          "speaker": 47,
+          "text": "My deck's established quite\na reputation. Are you jealous?"
+        },
+        {
+          "speaker": 47,
+          "text": "So, what card are you going to\ngive me!? Hehe, I bet everyone\nis going to be so jealous."
+        },
+        {
+          "speaker": 47,
+          "text": "My losses will only make me stronger.\nAre you jealous?"
+        },
+        {
+          "speaker": 47,
+          "text": "My wins are almost uncountable.\nAre you jealous?"
+        },
+        {
+          "speaker": 47,
+          "text": "I can even get a tie with my deck\nintentionally. Are you jealous?"
+        },
+        {
+          "speaker": 47,
+          "text": "Say, let's trade again sometime!"
+        },
+        {
+          "speaker": 153,
+          "text": "Welcome.\nWe have great cards here."
+        },
+        {
+          "speaker": 153,
+          "text": "Thank you very much."
+        },
+        {
+          "speaker": 154,
+          "text": "I do my hobby on the side for a\nlittle pin money. Want me to tell\nyour fortune? It's...um...50 DP."
+        },
+        {
+          "speaker": 154,
+          "text": "Um, okay. Well, let's begin.\nHmmm..."
+        }
+      ]
+    },
+    {
+      "scene": "bad03",
+      "title": "Daidalos Bridge (South)",
+      "background": "/story/bg22.png",
+      "portraits": {
+        "107": "/story/bu107.png",
+        "123": "/story/bu123.png",
+        "124": "/story/bu124.png",
+        "204": "/story/bu204.png"
+      },
+      "lines": [
+        {
+          "speaker": 163,
+          "text": "Hey, what do you think you're doing,\nwandering into someone's house\nwithout permission!"
+        },
+        {
+          "speaker": 163,
+          "text": "Huh? A dude with a bowl cut,\na toothbrush moustache, and a pink\nshirt? I haven't seen him!"
+        },
+        {
+          "speaker": 163,
+          "text": "Stop accusing me of such stupid\nstuff! Now, get outta here!"
+        },
+        {
+          "speaker": 163,
+          "text": "If you're not leaving, I guess I'll\nhave to teach you a thing or two\nabout my strength..."
+        },
+        {
+          "speaker": 204,
+          "text": "Come on now...\nCan you be any more stereotypical?"
+        },
+        {
+          "speaker": 107,
+          "text": "Anyway, surely, this area's been\ncontrolled by our Team Satisfaction,\neh?"
+        },
+        {
+          "speaker": 123,
+          "text": "More importantly, we can't let\na villain like him run wild."
+        },
+        {
+          "speaker": 164,
+          "text": "Huh?!\nWho are you guys?!"
+        },
+        {
+          "speaker": 204,
+          "text": "We just introduced ourselves, Team\nSatisfaction. You're not just bad,\nbut stupid too, apparently."
+        },
+        {
+          "speaker": 165,
+          "text": "What?!\nWhat the heck is a team\nWhatchamacallit?!"
+        },
+        {
+          "speaker": 124,
+          "text": "You've never heard of us?\nWell, we're going to have to\nteach you, aren't we?"
+        },
+        {
+          "speaker": 107,
+          "text": "Hey you! You're chasing the guy\nthat came inside, right? Go on,\nwe got it here!"
+        }
+      ]
+    },
+    {
+      "scene": "bad04",
+      "title": "Bowling Alley Ruins",
+      "background": "/story/bg23.png",
+      "portraits": {
+        "24": "/story/bu024.png",
+        "33": "/story/bu033.png",
+        "132": "/story/bu132.png",
+        "300": "/story/bu300.png"
+      },
+      "lines": [
+        {
+          "speaker": 132,
+          "text": "Hey, I don't think I've seen you\naround here. Looking for something?"
+        },
+        {
+          "speaker": 132,
+          "text": "...Duel Runner parts someone\nasked you to buy? Well, I know just\nthe right place. Come with me."
+        },
+        {
+          "speaker": 300,
+          "text": "The parts you just bought...\nThey're gone!"
+        },
+        {
+          "speaker": 300,
+          "text": "They must have been stolen\nby that guy. Go after him."
+        },
+        {
+          "speaker": 24,
+          "text": "See that bowling alley? It used to\nbe the most popular place in town,\nya know..."
+        },
+        {
+          "speaker": 24,
+          "text": "Come on, let's duel."
+        },
+        {
+          "speaker": 24,
+          "text": "Awww, I lost.\nHow embarrassing..."
+        },
+        {
+          "speaker": 24,
+          "text": "Oh, I won!\nI'm so happy I could dance!"
+        },
+        {
+          "speaker": 24,
+          "text": "Well, an undramatic conclusion.\nThink of it as a good thing, right?"
+        },
+        {
+          "speaker": 33,
+          "text": "Which pack shall I buy with my next\nallowance? Maybe I should save\nsome money instead..."
+        },
+        {
+          "speaker": 33,
+          "text": "Oh, I've no idea which deck to\nuse. This one, perhaps...\nNo, this one!"
+        },
+        {
+          "speaker": 33,
+          "text": "Ah, I might have won if I'd used\nthe other deck..."
+        }
+      ]
+    },
+    {
+      "scene": "bad09",
+      "title": "The Dead End",
+      "background": "/story/bg23.png",
+      "portraits": {
+        "17": "/story/bu017.png",
+        "107": "/story/bu107.png",
+        "123": "/story/bu123.png",
+        "132": "/story/bu132.png"
+      },
+      "lines": [
+        {
+          "speaker": 132,
+          "text": "This is the shop. They have other\nstuff apart from Duel Runner parts,\nbut it's all high quality."
+        },
+        {
+          "speaker": 132,
+          "text": "If you tell them Gordon sent you,\nthey'll treat you well."
+        },
+        {
+          "speaker": 107,
+          "text": "This should be it!"
+        },
+        {
+          "speaker": 107,
+          "text": "So it's you! You're a crook\nwho sells fake goods!"
+        },
+        {
+          "speaker": 17,
+          "text": "Oh, Kalin!\nWhat are you talking about?"
+        },
+        {
+          "speaker": 107,
+          "text": "Stop acting all innocent!\nI know you're the culprit!"
+        },
+        {
+          "speaker": 17,
+          "text": "Nooo...!"
+        },
+        {
+          "speaker": 123,
+          "text": "I think we'd better wait here..."
+        },
+        {
+          "speaker": 107,
+          "text": "We got your money back,\nbut I don't see any official\nproducts around anywhere."
+        },
+        {
+          "speaker": 123,
+          "text": "All of these look just like\nthey were put together randomly.\nI doubt any of them work."
+        },
+        {
+          "speaker": 123,
+          "text": "You mentioned that your friend asked \nyou? Do you have the product name\nwritten anywhere? Like on a memo?"
+        },
+        {
+          "speaker": 123,
+          "text": "I think I can help you.\nAre you still okay on time?"
+        }
+      ]
+    },
+    {
+      "scene": "bad10",
+      "title": "The Fake D-Wheel Shop",
+      "background": "/story/bg05.png",
+      "portraits": {
+        "17": "/story/bu017.png"
+      },
+      "lines": [
+        {
+          "speaker": 17,
+          "text": "What is it? You want something?"
+        },
+        {
+          "speaker": 17,
+          "text": "Oh, Gordon sent you?"
+        },
+        {
+          "speaker": 17,
+          "text": "Hehehe, welcome.\nWhat're you looking for?"
+        },
+        {
+          "speaker": 17,
+          "text": "This? Hold on a minute."
+        },
+        {
+          "speaker": 17,
+          "text": "It's around here someplace...\nOh, here it is."
+        },
+        {
+          "speaker": 17,
+          "text": "Come back anytime if there's\nanything you need.\nI'll give you a good discount."
+        },
+        {
+          "speaker": 17,
+          "text": "Hehehe, welcome."
+        },
+        {
+          "speaker": 17,
+          "text": "I just got a hold of a large\nquantity of cheap Duel Runner parts.\nThey're on special offer today!"
+        },
+        {
+          "speaker": 17,
+          "text": "Hm? I've seen you around\nsomewhere..."
+        },
+        {
+          "speaker": 17,
+          "text": "Oh, I remember!\nYou're Kalin's friend, aren't you?"
+        },
+        {
+          "speaker": 17,
+          "text": "Doesn't look like you're with Kalin\nright now, though.\n...So, what's up?"
+        },
+        {
+          "speaker": 17,
+          "text": "A Duel Runner theft ring?"
+        }
+      ]
+    },
+    {
+      "scene": "bik01",
+      "title": "D-Wheel Shop (Mountain Pass)",
+      "background": "/story/bg05.png",
+      "portraits": {
+        "32": "/story/bu032.png",
+        "108": "/story/bu108.png"
+      },
+      "lines": [
+        {
+          "speaker": 32,
+          "text": "Welcome.\nTake your time and look around."
+        },
+        {
+          "speaker": 32,
+          "text": "Come again."
+        },
+        {
+          "speaker": 156,
+          "text": "I'm real big into fortunetelling.\nWanna give it a try? Only 50 DP."
+        },
+        {
+          "speaker": 156,
+          "text": "Okay then, let's begin!\nHmmm..."
+        },
+        {
+          "speaker": 156,
+          "text": "I can see something..."
+        },
+        {
+          "speaker": 156,
+          "text": "Are you ready to hear your future?"
+        },
+        {
+          "speaker": 156,
+          "text": "If you're stuck, you should come\nsee me again."
+        },
+        {
+          "speaker": 156,
+          "text": "You need more DP than that!\nCome back when you have enough!"
+        },
+        {
+          "speaker": 156,
+          "text": "Aw, too bad!\nI hope you'll come again sometime."
+        },
+        {
+          "speaker": 108,
+          "text": "I'm confident with a Bolger &\nCompany Duel Runner!"
+        },
+        {
+          "speaker": 108,
+          "text": "The Duel Runner shop that was \nat the mountain pass moved here!"
+        },
+        {
+          "speaker": 108,
+          "text": "Do you use a race simulator?\nThey're great and let you do a lot!"
+        }
+      ]
+    },
+    {
+      "scene": "bik02",
+      "title": "D-Wheel Shop (Daimon)",
+      "background": "/story/bg05.png",
+      "portraits": {
+        "30": "/story/bu030.png"
+      },
+      "lines": [
+        {
+          "speaker": 157,
+          "text": "Howdy and welcome!\nWe have quite a variety here."
+        },
+        {
+          "speaker": 157,
+          "text": "Come again."
+        },
+        {
+          "speaker": 158,
+          "text": "I'm good at fortunetelling, so I've\nmade a business out of it. 50 DP\nper reading. You interested?"
+        },
+        {
+          "speaker": 158,
+          "text": "All right... Let's peer into your\nfuture, shall we? Hmmm..."
+        },
+        {
+          "speaker": 158,
+          "text": "Hmmm...\nOh...\nWell..."
+        },
+        {
+          "speaker": 158,
+          "text": "That's it. What do you think?\nDid that answer all your questions?"
+        },
+        {
+          "speaker": 158,
+          "text": "Knowing you, there will be times\nyou'll get stuck. When that happens,\ncome back and see me."
+        },
+        {
+          "speaker": 158,
+          "text": "Hm? You don't have enough DP, noob.\nThis isn't volunteer work for me.\nCome back when you have more DP."
+        },
+        {
+          "speaker": 158,
+          "text": "Really? Huh. Well, when you change\nyour mind, just come by."
+        },
+        {
+          "speaker": 30,
+          "text": "Oh, that's the outfit of\nthe ex-King! It suits you!"
+        },
+        {
+          "speaker": 30,
+          "text": "...Oh, I couldn't wear that! I take\npride in what I wear. No way I want\nto look like an ex-King."
+        },
+        {
+          "speaker": 30,
+          "text": "Sitting here surrounded by\nparts is very relaxing."
+        }
+      ]
+    },
+    {
+      "scene": "crt01",
+      "title": "The Crater",
+      "background": "/story/bg78.png",
+      "portraits": {},
+      "lines": [
+        {
+          "speaker": 169,
+          "text": "The ability to forge your own\ndestiny..."
+        }
+      ]
+    },
+    {
+      "scene": "dae02",
+      "title": "Daimon Area, West Street",
+      "background": "/story/bg13.png",
+      "portraits": {
+        "27": "/story/bu027.png",
+        "56": "/story/bu056.png",
+        "202": "/story/bu202.png"
+      },
+      "lines": [
+        {
+          "speaker": 202,
+          "text": "Oh, good timing.\nI came to pick you up."
+        },
+        {
+          "speaker": 202,
+          "text": "I couldn't just sit around\nbefore the duel. I figured I could\ngive you a piece of advice..."
+        },
+        {
+          "speaker": 202,
+          "text": "I'll head to the outer rim\nfirst. You come when you're ready."
+        },
+        {
+          "speaker": 56,
+          "text": "You can practice racing on\nthe racing simulator at\nthe Duel Runner shop."
+        },
+        {
+          "speaker": 56,
+          "text": "No matter how many duels I do,\nI don't see an end to all of this."
+        },
+        {
+          "speaker": 56,
+          "text": "Did beating me show you anything?"
+        },
+        {
+          "speaker": 56,
+          "text": "Your dueling wasn't bad either."
+        },
+        {
+          "speaker": 56,
+          "text": "Rare things sometimes happen,\nbut there's still no end to\nthe duels."
+        },
+        {
+          "speaker": 27,
+          "text": "Do you know what a Star Chip is?"
+        },
+        {
+          "speaker": 27,
+          "text": "They seem to be rare items that \nduelists put their lives on the \nline to collect a long time ago."
+        },
+        {
+          "speaker": 27,
+          "text": "My younger sister got really\ninterested in collecting them\nand made me help her."
+        },
+        {
+          "speaker": 27,
+          "text": "So anyway, if you find any Star \nChips, would you give them to me?"
+        }
+      ]
+    },
+    {
+      "scene": "emp01",
+      "title": "The Emperor's Room",
+      "background": "/story/bg77.png",
+      "portraits": {},
+      "lines": [
+        {
+          "speaker": 168,
+          "text": "Perhaps that fate cannot be avoided.\nIn the history that man creates,\ncan we not escape destruction?"
+        },
+        {
+          "speaker": 170,
+          "text": "That's why the three of us came\nback here, is it not?"
+        },
+        {
+          "speaker": 171,
+          "text": "We still have time. Let's just\nstay relaxed and focus.\nBwahahahahaha!"
+        },
+        {
+          "speaker": 170,
+          "text": "Wait... Did the circuit just\nrespond?"
+        },
+        {
+          "speaker": 171,
+          "text": "It's all in your head. Maybe you've\nfinally gone mad. Bwahahaha!"
+        },
+        {
+          "speaker": 168,
+          "text": "The circuit will not appear for\na while yet."
+        },
+        {
+          "speaker": 168,
+          "text": "That is why we are preparing\nthe Duel Bot."
+        },
+        {
+          "speaker": 170,
+          "text": "... ... ..."
+        },
+        {
+          "speaker": 171,
+          "text": "What's with that Duel Bot?\nWhat a useless piece of junk!"
+        },
+        {
+          "speaker": 170,
+          "text": "We were better off with the Ghosts.\nAt least we could make a ton of\nthose."
+        },
+        {
+          "speaker": 171,
+          "text": "Huh?"
+        },
+        {
+          "speaker": 170,
+          "text": "The circuit has appeared?!"
+        }
+      ]
+    },
+    {
+      "scene": "gor02",
+      "title": "The Recreation Room",
+      "background": "/story/bg82.png",
+      "portraits": {
+        "26": "/story/bu026.png",
+        "240": "/story/bu240.png"
+      },
+      "lines": [
+        {
+          "speaker": 26,
+          "text": "That Guard Robot...\nIt's not gonna go mad again, is it?"
+        },
+        {
+          "speaker": 26,
+          "text": "A duel challenge must be fought to\nthe very end!"
+        },
+        {
+          "speaker": 26,
+          "text": "Argh! I wasn't ready for that!"
+        },
+        {
+          "speaker": 26,
+          "text": "Brave of you to fight me,\nbut this is the result."
+        },
+        {
+          "speaker": 26,
+          "text": "Well, the duel's over,\nbut there's no winner."
+        },
+        {
+          "speaker": 240,
+          "text": "Chance of escape from this facility.\n... ... ...0%."
+        },
+        {
+          "speaker": 240,
+          "text": "Chance of own defeat.\n... ... ...1–99%."
+        },
+        {
+          "speaker": 240,
+          "text": "Duels don't often go according to\nstatistics."
+        },
+        {
+          "speaker": 240,
+          "text": "This victory was confirmed\n5 minutes ago."
+        },
+        {
+          "speaker": 240,
+          "text": "Chance of draw...\nLess than 0.1%."
+        }
+      ]
+    },
+    {
+      "scene": "krm01",
+      "title": "The Siege Building, 1F East",
+      "background": "/story/bg34.png",
+      "portraits": {
+        "132": "/story/bu132.png"
+      },
+      "lines": [
+        {
+          "speaker": 132,
+          "text": "Ugh! What were they doing?!"
+        },
+        {
+          "speaker": 132,
+          "text": "I suppose you've come to get back\nthose parts, right?"
+        },
+        {
+          "speaker": 132,
+          "text": "You know, in this town, it's the\nvictims who are to blame. Think of\nit as a lesson and move on."
+        },
+        {
+          "speaker": 132,
+          "text": "...Or do you wanna duel with me\nand WIN those parts back?"
+        },
+        {
+          "speaker": 132,
+          "text": "Okay, are you ready?"
+        },
+        {
+          "speaker": 132,
+          "text": "A man never goes back on his word.\nI'll return these to you."
+        },
+        {
+          "speaker": 132,
+          "text": "What? It's your fault for being\ntricked. It was a good lesson,\nright?"
+        },
+        {
+          "speaker": 132,
+          "text": "My cards are all messed up,\nso I don't really wanna duel..."
+        },
+        {
+          "speaker": 132,
+          "text": "Well, are you satisfied?\nNow get outta here."
+        },
+        {
+          "speaker": 132,
+          "text": "This is dueling.\nDid you have a good lesson?"
+        },
+        {
+          "speaker": 132,
+          "text": "What, a draw?\nWhat a boring result."
+        }
+      ]
+    },
+    {
+      "scene": "lan03",
+      "title": "Neo Domino, Duel Lane",
+      "background": "/story/bg80.png",
+      "portraits": {
+        "202": "/story/bu202.png",
+        "206": "/story/bu206.png",
+        "249": "/story/bu249.png",
+        "300": "/story/bu300.png"
+      },
+      "lines": [
+        {
+          "speaker": 249,
+          "text": "Mwahahahaha..."
+        },
+        {
+          "speaker": 300,
+          "text": "Duel Mode: Standby"
+        },
+        {
+          "speaker": 249,
+          "text": "If you wish to defeat me, you must\nfirst summon a Meklord Emperor!"
+        },
+        {
+          "speaker": 249,
+          "text": "You narrowly escaped...this time."
+        },
+        {
+          "speaker": 249,
+          "text": "Mwahahahaha...\nIs that all you've got?!"
+        },
+        {
+          "speaker": 169,
+          "text": "You're pretty fast,\nbut not fast enough."
+        },
+        {
+          "speaker": 169,
+          "text": "You saw the power of the Meklord\nEmperors. You can't defeat them\nat this level."
+        },
+        {
+          "speaker": 169,
+          "text": "You're still weak in front of\nsuch enormous power."
+        },
+        {
+          "speaker": 169,
+          "text": "There is only one way to fight back.\nYou have to evolve your Synchro\nSummon to a higher level!"
+        },
+        {
+          "speaker": 202,
+          "text": "Woohoo, we're doing great!\nI'm really looking forward to\nthe tournament now!"
+        },
+        {
+          "speaker": 202,
+          "text": "Hm? Oh hey, Jack!"
+        },
+        {
+          "speaker": 206,
+          "text": "Gahahaha!\nAll right, let's duel! I'll show\nyou what the King can do!"
+        }
+      ]
+    },
+    {
+      "scene": "man05",
+      "title": "Apartment, 3F Corridor",
+      "background": "/story/bg40.png",
+      "portraits": {
+        "7": "/story/bu007.png"
+      },
+      "lines": [
+        {
+          "speaker": 7,
+          "text": "Who are you? This is mine and\nmy friends' floor. You can't\njust come in."
+        },
+        {
+          "speaker": 7,
+          "text": "...What? You want to investigate\nsome strange noises?"
+        },
+        {
+          "speaker": 7,
+          "text": "We're still not gonna just let\nyou on our floor for that."
+        },
+        {
+          "speaker": 7,
+          "text": "If you want to go past here,\nyou have to get past us!"
+        },
+        {
+          "speaker": 7,
+          "text": "Don't think you can beat me!\nI'm from the City!"
+        },
+        {
+          "speaker": 7,
+          "text": "Doesn't matter how many times\nyou try. You'll never beat me.\nI'm from the City."
+        },
+        {
+          "speaker": 7,
+          "text": "I haven't heard any strange noises."
+        },
+        {
+          "speaker": 7,
+          "text": "What? I lost?\nBut I'm from the City!"
+        },
+        {
+          "speaker": 7,
+          "text": "All right, you can go.\nI gave my word."
+        },
+        {
+          "speaker": 7,
+          "text": "But I've never heard any strange \nnoises."
+        },
+        {
+          "speaker": 7,
+          "text": "Is that all you got? You'll have to\ntry better than that."
+        },
+        {
+          "speaker": 7,
+          "text": "A draw!\nOh well, you still didn't beat me,\nso you still can't go in."
+        }
+      ]
+    },
+    {
+      "scene": "man07",
+      "title": "Apartment, Shizaki-Dojima's Room",
+      "background": "/story/bg41.png",
+      "portraits": {
+        "19": "/story/bu019.png",
+        "20": "/story/bu020.png"
+      },
+      "lines": [
+        {
+          "speaker": 19,
+          "text": "Ahhh, I lost again!\nThat's 3 losses in a row..."
+        },
+        {
+          "speaker": 20,
+          "text": "I'm stronger! \nSss ss ss ss ss ss ss!"
+        },
+        {
+          "speaker": 19,
+          "text": "A visitor.\nDo you want something?"
+        },
+        {
+          "speaker": 20,
+          "text": "...Sss?\nDoes my voice bother you?"
+        },
+        {
+          "speaker": 19,
+          "text": "We have to get along with our\nneighbors."
+        },
+        {
+          "speaker": 19,
+          "text": "I'll try and keep his voice down\na little from now on."
+        },
+        {
+          "speaker": 20,
+          "text": "Sss...\nFine, I'll be quiet."
+        },
+        {
+          "speaker": 20,
+          "text": "Sss...\nI'll be quiet."
+        },
+        {
+          "speaker": 20,
+          "text": "Sss ss ss!\nLet's start the duel!"
+        },
+        {
+          "speaker": 20,
+          "text": "Sss ss ss? \nWhy am I not tagging with Lenny?"
+        },
+        {
+          "speaker": 19,
+          "text": "That's what I should be saying!\nWhy am I teamed with him..."
+        },
+        {
+          "speaker": 20,
+          "text": "Sss...\nI lost..."
+        }
+      ]
+    },
+    {
+      "scene": "man09",
+      "title": "Apartment, The Heartbreak Room",
+      "background": "/story/bg41.png",
+      "portraits": {
+        "69": "/story/bu069.png",
+        "148": "/story/bu148.png"
+      },
+      "lines": [
+        {
+          "speaker": 69,
+          "text": "You must have tricked Angie! \nThat's what must have happened!"
+        },
+        {
+          "speaker": 69,
+          "text": "You think you can defeat me,\none who understands true love?!"
+        },
+        {
+          "speaker": 69,
+          "text": "Let's fight together! \nPartners!"
+        },
+        {
+          "speaker": 148,
+          "text": "Yeah, in the name of love!"
+        },
+        {
+          "speaker": 69,
+          "text": "Angie isn't here to console me\nabout losing..."
+        },
+        {
+          "speaker": 69,
+          "text": "Even though I've won,\nAngie isn't here smiling..."
+        },
+        {
+          "speaker": 69,
+          "text": "Angie and I fell in love\nthrough a draw."
+        },
+        {
+          "speaker": 148,
+          "text": "A stalker? Creepy.\nCan't people just innocently\nlove another like me?"
+        },
+        {
+          "speaker": 148,
+          "text": "I'll get stronger!\nTo take Angie back!"
+        },
+        {
+          "speaker": 148,
+          "text": "I'm weak...\nThat must be why Angie..."
+        },
+        {
+          "speaker": 148,
+          "text": "Angie, I've gotten stronger,\nbut you're already..."
+        },
+        {
+          "speaker": 148,
+          "text": "Don't you think it would be great\nif you could have draws in love?"
+        }
+      ]
+    },
+    {
+      "scene": "nbd01",
+      "title": "New Daidalos Bridge (North)",
+      "background": "/story/bg68.png",
+      "portraits": {
+        "138": "/story/bu138.png",
+        "207": "/story/bu207.png"
+      },
+      "lines": [
+        {
+          "speaker": 138,
+          "text": "Oh, Crow!"
+        },
+        {
+          "speaker": 207,
+          "text": "Hey, how are you doing?"
+        },
+        {
+          "speaker": 138,
+          "text": "Just fine as always!\nI'm even stronger than you now,\nCrow."
+        },
+        {
+          "speaker": 207,
+          "text": "Oh, well, that's amazing.\nI'll have to put that to the test."
+        },
+        {
+          "speaker": 138,
+          "text": "Just what I wanted!"
+        },
+        {
+          "speaker": 138,
+          "text": "Yeah!\nI won!"
+        },
+        {
+          "speaker": 207,
+          "text": "Ugh.\nWhat was that...?"
+        },
+        {
+          "speaker": 138,
+          "text": "Teehee! I told you so!"
+        },
+        {
+          "speaker": 138,
+          "text": "Come back here from time to time,\nand I'll give you special training!"
+        },
+        {
+          "speaker": 207,
+          "text": "Hehe.\nYes, ma'am!"
+        },
+        {
+          "speaker": 138,
+          "text": "I want to see how Crow is,\nso I want you to bring him here."
+        },
+        {
+          "speaker": 138,
+          "text": "Thank you very much."
+        }
+      ]
+    },
+    {
+      "scene": "nbd02",
+      "title": "B.A.D. Area Entrance (Rebuilt)",
+      "background": "/story/bg69.png",
+      "portraits": {
+        "25": "/story/bu025.png"
+      },
+      "lines": [
+        {
+          "speaker": 25,
+          "text": "Oh, you're wearing really loud\nclothes today, aren't you?"
+        },
+        {
+          "speaker": 25,
+          "text": "...I should try them?\nDon't be silly. They look\nreally difficult to wear."
+        },
+        {
+          "speaker": 25,
+          "text": "Plus...I'm not young enough to\nwear clothes like that anymore.\nOh, to be young again..."
+        },
+        {
+          "speaker": 25,
+          "text": "This area has become pretty.\nI wonder if I've grown pretty, too."
+        },
+        {
+          "speaker": 25,
+          "text": "Sigh...\nClouds are so relaxing."
+        },
+        {
+          "speaker": 25,
+          "text": "All righty. I'll take you on\nthough I think you're probably\nbetter than me."
+        },
+        {
+          "speaker": 25,
+          "text": "Well...\nYou could've let me win, you know?"
+        },
+        {
+          "speaker": 25,
+          "text": "Was that really your best?\nI'm just asking, but..."
+        },
+        {
+          "speaker": 25,
+          "text": "Phew... This...is surely the most\ntiring result."
+        }
+      ]
+    },
+    {
+      "scene": "nbd03",
+      "title": "New Daidalos Bridge (South)",
+      "background": "/story/bg68.png",
+      "portraits": {
+        "249": "/story/bu249.png"
+      },
+      "lines": [
+        {
+          "speaker": 249,
+          "text": "I must protect this town.\nRather, I want to protect this town."
+        },
+        {
+          "speaker": 249,
+          "text": "You may be my benefactor,\nbut I won't go easy on you!"
+        },
+        {
+          "speaker": 249,
+          "text": "Just as I thought...\nI must train harder."
+        },
+        {
+          "speaker": 249,
+          "text": "Is this...happiness I feel?"
+        },
+        {
+          "speaker": 249,
+          "text": "Hahaha...\nWhen will the next duel be?"
+        }
+      ]
+    },
+    {
+      "scene": "nbd04",
+      "title": "Bowling Alley Ruins (Rebuilt)",
+      "background": "/story/bg69.png",
+      "portraits": {
+        "24": "/story/bu024.png",
+        "33": "/story/bu033.png"
+      },
+      "lines": [
+        {
+          "speaker": 24,
+          "text": "A beautiful town is a good thing,\nindeed."
+        },
+        {
+          "speaker": 24,
+          "text": "I have decided. From tomorrow,\nI'm going to stop procrastinating!"
+        },
+        {
+          "speaker": 24,
+          "text": "Come on, let's duel."
+        },
+        {
+          "speaker": 24,
+          "text": "Awww, I lost.\nHow embarrassing..."
+        },
+        {
+          "speaker": 24,
+          "text": "Oh, I won!\nI'm so happy I could dance!"
+        },
+        {
+          "speaker": 24,
+          "text": "Well, an undramatic conclusion.\nThink of it as a good thing, right?"
+        },
+        {
+          "speaker": 33,
+          "text": "Even buying one pack of cards is\nsuch a difficult decision."
+        },
+        {
+          "speaker": 33,
+          "text": "Hmmm...I should really fix my deck,\nbut I've got used to this one now."
+        },
+        {
+          "speaker": 33,
+          "text": "Oh, I've no idea which deck to\nuse. This one, perhaps...\nNo, this one!"
+        },
+        {
+          "speaker": 33,
+          "text": "Ah, I might have won if I'd used\nthe other deck..."
+        },
+        {
+          "speaker": 33,
+          "text": "Hehe! What a good choice of\ndeck! I may have lost if I'd\nused the other one!"
+        },
+        {
+          "speaker": 33,
+          "text": "One more time?\nAlthough I may lose...\nOr I might win..."
+        }
+      ]
+    },
+    {
+      "scene": "pit02",
+      "title": "The West Pit",
+      "background": "/story/bg72.png",
+      "portraits": {
+        "222": "/story/bu222.png",
+        "223": "/story/bu223.png",
+        "224": "/story/bu224.png"
+      },
+      "lines": [
+        {
+          "speaker": 223,
+          "text": "I used to have a lot of friends,\nbut I think I felt more lonely then\nthan I do now."
+        },
+        {
+          "speaker": 223,
+          "text": "You think you can beat me one on\none? Be careful. Underestimate me,\nand you might get hurt!"
+        },
+        {
+          "speaker": 223,
+          "text": "There's something about you that\nthe data just doesn't show..."
+        },
+        {
+          "speaker": 223,
+          "text": "I'm going to tell everyone on my\nteam about my victory here today."
+        },
+        {
+          "speaker": 223,
+          "text": "Well, this is unexpected data...\nI better analyze it as soon as\nI can."
+        },
+        {
+          "speaker": 222,
+          "text": "All duels start with a draw."
+        },
+        {
+          "speaker": 222,
+          "text": "Sounds good to me.\nLet's do this!"
+        },
+        {
+          "speaker": 224,
+          "text": "Andre, let's use Plan A!"
+        },
+        {
+          "speaker": 222,
+          "text": "All right, keep it simple, huh?"
+        },
+        {
+          "speaker": 222,
+          "text": "That was a fun duel.\nI can't wait for our next one."
+        },
+        {
+          "speaker": 222,
+          "text": "I'm impressed that you even tried\nto beat me. Nice job!"
+        },
+        {
+          "speaker": 222,
+          "text": "Don't lose to anyone else until we\ncan settle the score between us."
+        }
+      ]
+    },
+    {
+      "scene": "pop03",
+      "title": "The Clock Shop, Back Door",
+      "background": "/story/bg74.png",
+      "portraits": {
+        "58": "/story/bu058.png"
+      },
+      "lines": [
+        {
+          "speaker": 58,
+          "text": "Uh-oh, someone finally found me."
+        },
+        {
+          "speaker": 58,
+          "text": "For finding me, I'll give you this\nlucky item!"
+        },
+        {
+          "speaker": 58,
+          "text": "But it wouldn't be much fun\nif I just went ahead and gave\nit to you."
+        },
+        {
+          "speaker": 58,
+          "text": "So first, I'll test you to see\nif you really deserve this item."
+        },
+        {
+          "speaker": 58,
+          "text": "I'll put this lucky item into one\nof these three boxes."
+        },
+        {
+          "speaker": 58,
+          "text": "If you pick the right box,\nTHEN I'll give it to you."
+        },
+        {
+          "speaker": 58,
+          "text": "BUT you only get one chance,\nso make sure you choose wisely."
+        },
+        {
+          "speaker": 58,
+          "text": "Are you sure you want that box?\nThere's only a 1-in-3 chance!"
+        },
+        {
+          "speaker": 58,
+          "text": "So you really want that one, huh?\nDon't blame me if it's empty!"
+        },
+        {
+          "speaker": 58,
+          "text": "Are you absolutely sure?\nThere's no redo in this game."
+        },
+        {
+          "speaker": 58,
+          "text": "Well, if you're that convinced,\nthen go ahead and open it up."
+        },
+        {
+          "speaker": 58,
+          "text": "Wow, you sure are lucky!\nI guess you really were meant to \nhave the lucky item!"
+        }
+      ]
+    },
+    {
+      "scene": "pop04",
+      "title": "The Secret Entrance",
+      "background": "/story/bg76.png",
+      "portraits": {
+        "300": "/story/bu300.png"
+      },
+      "lines": [
+        {
+          "speaker": 300,
+          "text": "The people managed the unstoppable\nflow by dividing it into \"12\"."
+        },
+        {
+          "speaker": 300,
+          "text": "The path to take is the path at\nhand. Any mistakes shall return\nto the beginning."
+        },
+        {
+          "speaker": 300,
+          "text": "9, 0, 3, 0, and finally 12.\nThere you will find a world\nthat defies all reason."
+        }
+      ]
+    },
+    {
+      "scene": "por01",
+      "title": "Satellite Transport Port",
+      "background": "/story/bg07.png",
+      "portraits": {
+        "40": "/story/bu040.png",
+        "41": "/story/bu041.png",
+        "206": "/story/bu206.png"
+      },
+      "lines": [
+        {
+          "speaker": 40,
+          "text": "Today we got 2 vehicles.\nSimple as pie."
+        },
+        {
+          "speaker": 41,
+          "text": "One of them is an ex-King's Duel\nRunner, so it should get a pretty\ngood price from the hardcore fans."
+        },
+        {
+          "speaker": 40,
+          "text": "You know, nobody would even\nimagine that this ship is\na hideout for thieves."
+        },
+        {
+          "speaker": 40,
+          "text": "Who's there?!"
+        },
+        {
+          "speaker": 40,
+          "text": "You can hide, but I'll find you.\nSo why don't you just come on out?"
+        },
+        {
+          "speaker": 40,
+          "text": "You heard what we were saying...\nwhich means you're not getting\nout of here alive!"
+        },
+        {
+          "speaker": 206,
+          "text": "Wait!"
+        },
+        {
+          "speaker": 206,
+          "text": "So you're the insolent fools\nwho stole my Duel Runner!"
+        },
+        {
+          "speaker": 41,
+          "text": "Pah! A personal appearance, is it?"
+        },
+        {
+          "speaker": 40,
+          "text": "Well, whatever. It's a fair match.\nWe'll beat you 2 on 2!"
+        },
+        {
+          "speaker": 41,
+          "text": "So you used to be King.\nThat doesn't mean anything to us!"
+        },
+        {
+          "speaker": 40,
+          "text": "Even if you beg and cry,\nwe won't go easy on you!"
+        }
+      ]
+    },
+    {
+      "scene": "spi07",
+      "title": "Deep in the Poyal Forest",
+      "background": "/story/bg54.png",
+      "portraits": {
+        "134": "/story/bu134.png"
+      },
+      "lines": [
+        {
+          "speaker": 134,
+          "text": "Wh-who in the world are you?!\nHow did you find me?!"
+        },
+        {
+          "speaker": 134,
+          "text": "Hm?\nCould it be that you are...\none of my fans?"
+        },
+        {
+          "speaker": 134,
+          "text": "The popularity of the pretty, cute,\nand lovely great sage Torunka knows \nno limits!"
+        },
+        {
+          "speaker": 134,
+          "text": "...Or not.\nBut I swear I have seen that face\nsomewhere before."
+        },
+        {
+          "speaker": 134,
+          "text": "I remember now!\nYou're the one who defeated all of\nmy saved residual thoughts!"
+        },
+        {
+          "speaker": 134,
+          "text": "There were a bunch of strong \nthoughts floating around, so I\nstored them in the computer."
+        },
+        {
+          "speaker": 134,
+          "text": "Humph! For a great and wise one\nlike me, it was a piece of cake."
+        },
+        {
+          "speaker": 134,
+          "text": "In fact, I was the one who made it\npossible for the winner to come\nhere."
+        },
+        {
+          "speaker": 134,
+          "text": "By the way, this is called the \nSpirit World, and it works in ways\ndifferent from your world."
+        },
+        {
+          "speaker": 134,
+          "text": "Now, I have a reward for you for\ndefeating all of my residual\nthoughts."
+        },
+        {
+          "speaker": 134,
+          "text": "First is this card.\nYou'd better be happy I'm giving\nyou this thing."
+        },
+        {
+          "speaker": 134,
+          "text": "And one more thing!\nFor each duel win against me, I'll\ngive you a chance at a facelift."
+        }
+      ]
+    },
+    {
+      "scene": "tur01",
+      "title": "The Detention Centre Corridor",
+      "background": "/story/bg84.png",
+      "portraits": {},
+      "lines": [
+        {
+          "speaker": 151,
+          "text": "I hate it when solitary confinement\ncells are full. It means the\nsentries have to work harder."
+        },
+        {
+          "speaker": 151,
+          "text": "Even though you can tag duel here,\nI can't be your partner.\nBear that in mind."
+        },
+        {
+          "speaker": 151,
+          "text": "You want to challenge me to\na duel? What's up? Don't have\nenough losses yet?"
+        },
+        {
+          "speaker": 151,
+          "text": "What's that? Oh, you wanted to lose?\nSorry, my mistake."
+        },
+        {
+          "speaker": 151,
+          "text": "Just as you wanted. A gift for you,\none more loss to your total."
+        },
+        {
+          "speaker": 151,
+          "text": "What happened? Suddenly decided\nyou didn't want to lose after all?"
+        }
+      ]
+    },
+    {
+      "scene": "gor01",
+      "title": "Before the Facility",
+      "background": "/story/bg09.png",
+      "portraits": {
+        "10": "/story/bu010.png",
+        "240": "/story/bu240.png"
+      },
+      "lines": [
+        {
+          "speaker": 240,
+          "text": "This facility has been completely\nsecured. Nobody may pass unless\nthey defeat me in a duel."
+        },
+        {
+          "speaker": 10,
+          "text": "Is anybody there?!\nPlease help!"
+        },
+        {
+          "speaker": 10,
+          "text": "Sector Security sent us this\nGuard Robot to strengthen\nsecurity, but it's malfunctioned!"
+        },
+        {
+          "speaker": 10,
+          "text": "It won't let anyone pass unless\nthey duel with it, and all the\njailers have been locked up."
+        },
+        {
+          "speaker": 10,
+          "text": "Please fight it and set us free.\nPlease!"
+        },
+        {
+          "speaker": 240,
+          "text": "Chance of own defeat.\n... ... ...0%."
+        },
+        {
+          "speaker": 240,
+          "text": "Lockdown cleared.\nLockdown cleared."
+        },
+        {
+          "speaker": 10,
+          "text": "Oh, great job stranger!\nWe can finally get out!"
+        },
+        {
+          "speaker": 10,
+          "text": "On behalf of the facility, I thank\nyou. Please accept this small token\nof our favor."
+        },
+        {
+          "speaker": 10,
+          "text": "I don't wanna get locked up\nagain, so we're keeping the\nGuard Robot safely inside."
+        },
+        {
+          "speaker": 10,
+          "text": "You came here for a visit? All\nright. Go ahead and wander around\nfreely. You have my permission."
+        },
+        {
+          "speaker": 240,
+          "text": "No discrepancy in data.\nYou may not pass."
+        }
+      ],
+      "group": "side"
+    },
+    {
+      "scene": "dok01",
+      "title": "The Detention Block",
+      "background": "/story/bg84.png",
+      "portraits": {
+        "40": "/story/bu040.png",
+        "41": "/story/bu041.png"
+      },
+      "lines": [
+        {
+          "speaker": 40,
+          "text": "Don't you try and be\nfriendly with me!"
+        },
+        {
+          "speaker": 40,
+          "text": "This won't be pretty!\nDon't come complaining to me later!"
+        },
+        {
+          "speaker": 40,
+          "text": "A Tag Duel, eh?\nOkay, we're up for that!"
+        },
+        {
+          "speaker": 41,
+          "text": "You really think you can beat us?\nI just can't stop laughing!"
+        },
+        {
+          "speaker": 40,
+          "text": "What?! You have a problem with me\nlosing?!"
+        },
+        {
+          "speaker": 40,
+          "text": "Ha! Try again...if you dare!"
+        },
+        {
+          "speaker": 40,
+          "text": "What do you think you're doing!\nEither win or lose, don't mess\naround like this!"
+        },
+        {
+          "speaker": 41,
+          "text": "Some say life isn't so bad here,\nbut I don't agree, not one bit!"
+        },
+        {
+          "speaker": 41,
+          "text": "You're going to lose!\nAnd that's a promise!"
+        },
+        {
+          "speaker": 41,
+          "text": "Hey, this is not what we promised!"
+        },
+        {
+          "speaker": 41,
+          "text": "And now you see the truth.\nYou're nothin' but amateurs!"
+        },
+        {
+          "speaker": 41,
+          "text": "Oh, boring!\nWhat did you do that for?!"
+        }
+      ],
+      "group": "side"
+    },
+    {
+      "scene": "dok02",
+      "title": "Detention Block 2",
+      "background": "/story/bg84.png",
+      "portraits": {
+        "246": "/story/bu246.png"
+      },
+      "lines": [
+        {
+          "speaker": 246,
+          "text": "I'll have to practice my swimming\nso I can get away next time."
+        },
+        {
+          "speaker": 246,
+          "text": "All right then.\nLet's get this over with."
+        },
+        {
+          "speaker": 246,
+          "text": "Heh! I guess I got a bit\ncarried away."
+        },
+        {
+          "speaker": 246,
+          "text": "Sorry 'bout that.\nLooks like I'm the winner!"
+        },
+        {
+          "speaker": 246,
+          "text": "What, a draw?\nHow boring."
+        }
+      ],
+      "group": "side"
+    },
+    {
+      "scene": "dok03",
+      "title": "Detention Block 3",
+      "background": "/story/bg84.png",
+      "portraits": {
+        "217": "/story/bu217.png"
+      },
+      "lines": [
+        {
+          "speaker": 217,
+          "text": "I'll get my own city someday!"
+        },
+        {
+          "speaker": 217,
+          "text": "I have high standards.\nI'll make this quick."
+        },
+        {
+          "speaker": 217,
+          "text": "I lost like a real duelist.\nYou should thank me."
+        },
+        {
+          "speaker": 217,
+          "text": "This duel was like your\ntragic ending."
+        },
+        {
+          "speaker": 217,
+          "text": "Well, a real twist in the ending.\nWhat a great scenario."
+        }
+      ],
+      "group": "side"
+    },
+    {
+      "scene": "dok04",
+      "title": "Detention Block 4",
+      "background": "/story/bg84.png",
+      "portraits": {
+        "216": "/story/bu216.png"
+      },
+      "lines": [
+        {
+          "speaker": 216,
+          "text": "What? You want to help me\nescape from here?"
+        },
+        {
+          "speaker": 216,
+          "text": "All right then. Why don't you show\nme what you're made of?"
+        },
+        {
+          "speaker": 216,
+          "text": "How could I lose?!"
+        },
+        {
+          "speaker": 216,
+          "text": "You don't deserve to be called\n\"Master\". Go brush up on your\nskills and come back later."
+        }
+      ],
+      "group": "side"
+    },
+    {
+      "scene": "dok05",
+      "title": "Detention Block 5",
+      "background": "/story/bg84.png",
+      "portraits": {
+        "215": "/story/bu215.png"
+      },
+      "lines": [
+        {
+          "speaker": 215,
+          "text": "I wanna go home soon."
+        },
+        {
+          "speaker": 215,
+          "text": "Thought of any last words?\nI wouldn't want you to regret\nanything later."
+        },
+        {
+          "speaker": 215,
+          "text": "Why...you...\nDid you use some kind of\ncowardly trick?"
+        },
+        {
+          "speaker": 215,
+          "text": "Just give up.\nIt's pointless to strive so hard."
+        },
+        {
+          "speaker": 215,
+          "text": "It's not a loss, which is good.\nFor both of us, that is."
+        }
+      ],
+      "group": "side"
+    }
+  ],
+  "source": "script display calls from RPG_SCRIPT_J (mov ax = portrait id, mov bx = message id, call 0x1afd); text from RPG_SCRIPT_MES_TXT English; portraits from duel2d/BustupR or RPG2D_BU; backgrounds rendered from the ROM",
+  "art": "hd"
+}
