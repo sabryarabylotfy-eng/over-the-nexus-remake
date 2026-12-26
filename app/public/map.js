@@ -9,7 +9,7 @@
 // tools/map/export_mesh.py (apicula's decode of RPG3D_MAP/crs01.lznsbmd), the
 // people from RPG3D, the lines from this map's own text file.
 const canvas = document.getElementById('map-canvas');
-const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });   // we supersample ourselves, and a multisampled canvas cannot be blitted into
 const W = canvas.width, H = canvas.height;
 
 const CAM = { fov: 44, dist: 78, height: 50, aim: 6, follow: 0.18 };
@@ -167,7 +167,9 @@ function program(vs, fs, attribs) {
 
 let mapProg, spriteProg, shadowProg, quadBuf;
 let shadowFB = null, shadowTex = null, lightVP = null;
+let sceneFB = null, sceneTex = null;
 const SHADOW = 2048;
+const SS = 2;                       // draw at twice the size, then downsample
 const textures = {};
 
 function makeTexture(img) {
@@ -223,6 +225,24 @@ Promise.all([
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  // the frame is drawn at SS times the canvas and resolved down, which is the same
+  // supersampling the still render used: real anti-aliasing, no invented pixels
+  sceneTex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, sceneTex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, W * SS, H * SS, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  sceneFB = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFB);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, sceneTex, 0);
+  const depthRB = gl.createRenderbuffer();
+  gl.bindRenderbuffer(gl.RENDERBUFFER, depthRB);
+  gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, W * SS, H * SS);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depthRB);
+  const sceneStatus = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+  console.log('scene fbo: 0x' + sceneStatus.toString(16), 'err', gl.getError());
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
   shadowFB = gl.createFramebuffer();
   gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFB);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shadowTex, 0);
@@ -241,17 +261,17 @@ Promise.all([
   gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
 
-  // Two sets of the same textures: the game's own pixels in /map/tex, and the
-  // upscaled set with a normal map beside each in /map/tex-hd. The game's own
-  // files stay in the build, so this is one constant to switch back.
+  // The game's own pixels, at native size. The relief comes from a normal map made
+  // out of those same pixels, so nothing is upscaled and nothing is invented. The
+  // upscaled set is still in the build behind ?hd=1, off, because it lost the floor.
   const texNames = header.textures;
-  const HD = !/[?&]hd=0/.test(location.search);   // ?hd=0 shows the game's own pixels
+  const HD = /[?&]hd=1/.test(location.search);
   const base = HD ? '/map/tex-hd/' : '/map/tex/';
   const imgs = await Promise.all(texNames.map(nm => loadImage(base + nm)));
-  const normals = HD ? await Promise.all(texNames.map(nm => loadImage(base + nm.replace('.png', '-n.png')))) : [];
+  const normals = HD ? [] : await Promise.all(texNames.map(nm => loadImage('/map/texn/' + nm.replace('.png', '-n.png'))));
   texNames.forEach((nm, i) => {
     textures[nm] = makeTexture(imgs[i]);
-    if (HD) textures[nm + ':n'] = makeTexture(normals[i]);
+    if (!HD) textures[nm + ':n'] = makeTexture(normals[i]);
   });
   for (const npc of npcs) npc.img = await loadImage(`/map/${npc.model}.png`);
   playerImg = await loadImage('/map/player.png');
@@ -342,9 +362,9 @@ function draw() {
   gl.vertexAttribPointer(shadowProg.loc.aPos, 3, gl.FLOAT, false, mesh.stride, 0);
   for (const prim of mesh.prims) gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
 
-  // pass two: the map and the people, lit by the sun's shadow
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  gl.viewport(0, 0, W, H);
+  // pass two: the map and the people, lit by the sun's shadow, at 2x
+  gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFB);
+  gl.viewport(0, 0, W * SS, H * SS);
   gl.clearColor(FOG[0], FOG[1], FOG[2], 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
@@ -415,6 +435,12 @@ function draw() {
     gl.uniform1i(spriteProg.loc.uTex, 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
+
+  // pass three: the 2x frame, resolved down onto the canvas
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, sceneFB);
+  gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+  gl.blitFramebuffer(0, 0, W * SS, H * SS, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.LINEAR);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 }
 
 // A person's height in the map's own units. The models are built on one skeleton
