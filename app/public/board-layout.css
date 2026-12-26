@@ -201,3 +201,9 @@ html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 1
 .card .c-type,
 .card .c-stats { display: none; }
 .card .c-art { border-radius: 5px; }
+
+/* A monster in defence is laid on its side. The card is already taller than the
+   zone is wide when turned, so it is turned and pulled in just enough to sit
+   inside the zone: 90 degrees, and the zone's own width is the limit. */
+.zone > .card.def { transform: translateX(-50%) rotate(90deg) scale(.94); }
+.zone > .card.def:hover { transform: translateX(-50%) rotate(90deg) scale(1.0); }

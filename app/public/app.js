@@ -618,6 +618,10 @@ function render() {
     z.classList.toggle('vacant', !c);
     if (c) {
       const node = cardEl(c);
+      // A monster in defence lies on its side, the way the original lays it: the
+      // engine's own position byte says so (4 or 8), and only the monster row
+      // follows this rule - a set spell or trap stays upright.
+      if (Number(loc) === 4 && c.defense) node.classList.add('def');
       node.addEventListener('click', (ev) => { ev.stopPropagation(); onZoneClick(side, Number(loc), Number(seq)); });
       z.appendChild(node);
     }
