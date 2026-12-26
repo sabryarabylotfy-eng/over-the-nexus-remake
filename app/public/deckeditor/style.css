@@ -23,3 +23,5 @@ h3{font-size:18px;margin-bottom:6px}h3 b{color:#ffd45a;float:right}
 .line .card{width:40px;display:block}.line small{display:block;font-family:system-ui;color:#9fc4ee}
 .full{opacity:.45}
 @media(max-width:900px){body{display:flex;flex-direction:column;height:auto}#pool{max-height:60vh}}
+#back{color:#9fc4ee;align-self:center;text-decoration:none;border-bottom:1px solid rgba(159,196,238,.4);padding-bottom:1px}
+#back:hover{color:#ffd45a;border-color:#ffd45a}

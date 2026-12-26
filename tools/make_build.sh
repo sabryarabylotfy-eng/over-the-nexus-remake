@@ -23,6 +23,7 @@ copy() { # copy one file, retrying on a read error
   echo "FAILED to copy $src" >&2; return 1
 }
 
+sh "$ROOT/tools/build_decks.sh" || exit 1
 rm -rf "$OUT"; mkdir -p "$OUT"
 for f in OverTheNexus-core.exe OverTheNexus.vbs READ-ME.txt; do copy "$ROOT/$f" "$OUT/$f"; done
 if [ -f "$ROOT/OverTheNexus-decks.exe" ]; then copy "$ROOT/OverTheNexus-decks.exe" "$OUT/OverTheNexus-decks.exe"; fi

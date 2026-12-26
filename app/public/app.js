@@ -914,11 +914,20 @@ async function boot() {
     const box = document.getElementById('inspector');
     if (box) box.innerHTML = '<div class="insp-empty">Point at a card, then press i.</div>';
   });
-  // The deck editor is reached from here, not by typing its address.
-  const settingsBtn = document.getElementById('btn-settings');
-  if (settingsBtn) settingsBtn.addEventListener('click', (ev) => {
-    ev.stopPropagation();
-    openMenu([{ label: 'Edit deck', hint: 'build a deck and save it for the next duel', href: '/deckeditor/index.html' }], ev.clientX, ev.clientY);
+  // The deck editor is reached from here, not by typing its address. The gear is
+  // res.js's own button and opens the resolution panel, so the entry goes inside
+  // that panel rather than opening a second menu at the same time. It gets its own
+  // heading, because a deck editor is not a screen size.
+  document.addEventListener('DOMContentLoaded', () => {
+    const resPanel = document.getElementById('res-panel');
+    if (!resPanel) return;
+    const head = document.createElement('div');
+    head.className = 'h';
+    head.textContent = 'Deck';
+    const edit = el('button', '', 'Edit deck');
+    edit.type = 'button';
+    edit.addEventListener('click', () => { location.href = '/deckeditor/index.html'; });
+    resPanel.append(head, edit);
   });
   document.addEventListener('click', (e) => { if (!menu.contains(e.target)) closeMenu(); });
   document.addEventListener('keydown', (e) => {

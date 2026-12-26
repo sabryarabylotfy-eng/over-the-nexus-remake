@@ -95,7 +95,8 @@ const DECK_WRITER = 'http://127.0.0.1:8788';
 $('save').onclick = async () => {
   const p = Rules.problems(deck, db);
   if (p.length) return say('Not saved. ' + p.join(' '), true);
-  const base = ($('name').value.trim() || 'deck').replace(/[^\w.-]+/g, '_'), text = Rules.write(deck);
+  const base = $('name').value.trim().replace(/\.ydk$/i, '').replace(/\s+/g, '_') || 'deck', text = Rules.write(deck);
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(base)) return say('Not saved. Use English letters, digits, dot, dash or underscore in the deck name.', true);
   try {
     const r = await fetch(`${DECK_WRITER}/save?name=${encodeURIComponent(base)}`, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: text });
     const j = await r.json();
@@ -119,6 +120,9 @@ $('save').onclick = async () => {
 };
 $('clear').onclick = () => { if (confirm('Clear the whole deck?')) { deck = { main: [], extra: [], side: [] }; changed(); } };
 onbeforeunload = (e) => { if (dirty) e.preventDefault(); };
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !e.target.matches('input, select')) location.href = '/index.html';
+});
 
 (async () => {
   const controls = document.querySelectorAll('header button, #q, select');
