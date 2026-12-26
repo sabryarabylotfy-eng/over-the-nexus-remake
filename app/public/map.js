@@ -1,37 +1,180 @@
-// Crash Town, South Gate - the first map of the game, walked on the game's own
-// geometry. The map image and the camera come from the build-time renderer, the
-// collision comes from the map's own floor triangles (derived, not from the
-// scripts), and the people standing on it are the game's own character models
-// with lines taken out of this map's own text file.
+// Crash Town, South Gate - the game's own map, drawn live.
+//
+// The map used to be one pre-rendered picture scrolled under a player held at the
+// centre of the screen. It is now the map's own mesh and its own textures, drawn
+// every frame with a camera that follows the player, so the edge of the map is
+// never on screen and a person behind a building is hidden by it.
+//
+// Everything drawn here comes out of the ROM: the mesh and textures through
+// tools/map/export_mesh.py (apicula's decode of RPG3D_MAP/crs01.lznsbmd), the
+// people from RPG3D, the lines from this map's own text file.
 const canvas = document.getElementById('map-canvas');
-const ctx = canvas.getContext('2d');
+const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
 const W = canvas.width, H = canvas.height;
 
-let cam = null, walk = null, npcs = [], mapImg = new Image();
-let player = { x: 0, z: 0, speed: 6.0 };   // world units per second
-let keys = new Set();
-let talk = null;                            // { npc, line } while a line is open
-let baseHeight = 38, baseDepth = 1;         // a person's height in pixels at the start
+const CAM = { fov: 44, dist: 78, height: 50, aim: 6, follow: 0.18 };
+const FOG = [0.02, 0.027, 0.047];
 
+let walk = null, npcs = [], mesh = null, ready = false;
+let player = { x: 0, z: 0, speed: 9.0 };
+let camAt = { x: 0, z: 0 };
+let keys = new Set();
+let talk = null;
+
+/* ── matrices ─────────────────────────────────────────────── */
+function perspective(fovyDeg, aspect, near, far) {
+  const f = 1 / Math.tan(fovyDeg * Math.PI / 360), nf = 1 / (near - far);
+  return new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0]);
+}
+function lookAt(eye, target, up) {
+  const z = norm(sub(eye, target)), x = norm(cross(up, z)), y = cross(z, x);
+  return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0,
+    -dot(x, eye), -dot(y, eye), -dot(z, eye), 1]);
+}
+function mul(a, b) {                      // column-major a * b
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
+    o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  }
+  return o;
+}
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+/* ── shaders ──────────────────────────────────────────────── */
+const VS = `#version 300 es
+in vec3 aPos; in vec2 aUV; in vec4 aCol;
+uniform mat4 uVP; uniform vec3 uEye;
+out vec2 vUV; out vec4 vCol; out float vDist;
+void main() {
+  vUV = aUV; vCol = aCol; vDist = distance(aPos, uEye);
+  gl_Position = uVP * vec4(aPos, 1.0);
+}`;
+const FS = `#version 300 es
+precision mediump float;
+in vec2 vUV; in vec4 vCol; in float vDist;
+uniform sampler2D uTex; uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar;
+out vec4 outColor;
+void main() {
+  vec4 t = texture(uTex, vUV);
+  if (t.a < 0.5) discard;
+  vec3 c = t.rgb * vCol.rgb;
+  float f = clamp((vDist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
+  outColor = vec4(mix(c, uFog, f), 1.0);
+}`;
+const SVS = `#version 300 es
+in vec2 aCorner;
+uniform mat4 uVP; uniform vec3 uEye; uniform vec3 uCentre; uniform vec2 uSize; uniform vec3 uRight; uniform vec3 uUp;
+out vec2 vUV; out float vDist;
+void main() {
+  vec3 p = uCentre + uRight * (aCorner.x - 0.5) * uSize.x + uUp * (0.5 - aCorner.y) * uSize.y;
+  vUV = vec2(aCorner.x, aCorner.y);
+  vDist = distance(p, uEye);
+  gl_Position = uVP * vec4(p, 1.0);
+}`;
+const SFS = `#version 300 es
+precision mediump float;
+in vec2 vUV; in float vDist;
+uniform sampler2D uTex; uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar;
+out vec4 outColor;
+void main() {
+  vec4 t = texture(uTex, vUV);
+  if (t.a < 0.45) discard;
+  float f = clamp((vDist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
+  outColor = vec4(mix(t.rgb, uFog, f), t.a);
+}`;
+
+function program(vs, fs, attribs) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const loc = {};
+  for (const a of attribs) loc[a] = gl.getAttribLocation(p, a);
+  for (const u of ['uVP', 'uEye', 'uTex', 'uFog', 'uFogNear', 'uFogFar', 'uCentre', 'uSize', 'uRight', 'uUp']) {
+    const l = gl.getUniformLocation(p, u);
+    if (l) loc[u] = l;
+  }
+  return { p, loc };
+}
+
+let mapProg, spriteProg, quadBuf;
+const textures = {};
+
+function makeTexture(img) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+function loadImage(src) {
+  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+}
+
+/* ── boot ─────────────────────────────────────────────────── */
 Promise.all([
-  fetch('/map/crs01-camera.json').then(r => r.json()),
   fetch('/map/crs01-walk.json').then(r => r.json()),
   fetch('/map/crs01-npcs.json').then(r => r.json()),
-  new Promise((res) => { mapImg.onload = res; mapImg.src = '/map/crs01.png'; }),
-]).then(([c, w, n]) => {
-  cam = c; walk = w; npcs = n.npcs || [];
-  // start in the middle of the walkable ground, not inside a building
+  fetch('/map/crs01-mesh.json').then(r => r.json()),
+  fetch('/map/crs01-mesh.bin').then(r => r.arrayBuffer()),
+]).then(async ([w, n, header, buf]) => {
+  walk = w; npcs = n.npcs || [];
   const start = findStart();
   player.x = start.x; player.z = start.z;
-  baseDepth = depthOf(player.x, player.z);
-  for (const npc of npcs) { npc.img = new Image(); npc.img.src = `/map/${npc.model}.png`; }
+  camAt.x = player.x; camAt.z = player.z;
+
+  // the mesh: a small header, then interleaved vertices, then 32-bit indices
+  const dv = new DataView(buf);
+  const headerLen = dv.getUint32(0, true), stride = dv.getUint32(4, true);
+  const vcount = header.vertexCount, icount = header.indexCount;
+  const vByteStart = 8 + headerLen;
+  const vbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+  gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(buf, vByteStart, vcount * stride), gl.STATIC_DRAW);
+  const ibo = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(buf, vByteStart + vcount * stride, icount), gl.STATIC_DRAW);
+  mesh = { vbo, ibo, stride, icount, prims: header.prims };
+
+  mapProg = program(VS, FS, ['aPos', 'aUV', 'aCol']);
+  spriteProg = program(SVS, SFS, ['aCorner']);
+  quadBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
+
+  const texNames = header.textures;
+  const imgs = await Promise.all(texNames.map(nm => loadImage('/map/tex/' + nm)));
+  texNames.forEach((nm, i) => { textures[nm] = makeTexture(imgs[i]); });
+  for (const npc of npcs) npc.img = await loadImage(`/map/${npc.model}.png`);
+  playerImg = await loadImage('/map/player.png');
+
+  ready = true;
   requestAnimationFrame(loop);
+}).catch((e) => {
+  const box = document.getElementById('map-dialogue');
+  box.hidden = false;
+  box.textContent = 'The map did not load: ' + e.message;
 });
 
+let playerImg = null;
+
+/* ── the walk grid, from the map's own floor ──────────────── */
 function findStart() {
   const n = walk.n;
-  for (let r = Math.floor(n/2); r < n; r++) {
-    for (let c = Math.floor(n/2); c < n; c++) {
+  for (let r = Math.floor(n / 2); r < n; r++) {
+    for (let c = Math.floor(n / 2); c < n; c++) {
       if (walk.walk[r][c]) return cellCentre(c, r);
     }
   }
@@ -49,32 +192,11 @@ function walkableAt(x, z) {
   return !!walk.walk[r][c];
 }
 
-// world -> screen pixels, using the same projection the map image was rendered with
-function project(x, y, z) {
-  const eye = cam.eye, fwd = cam.fwd, right = cam.right, up = cam.up, f = cam.f;
-  const dx = x - eye[0], dy = y - eye[1], dz = z - eye[2];
-  const zc = dx*fwd[0] + dy*fwd[1] + dz*fwd[2];
-  if (zc <= 1e-6) return null;
-  const xc = dx*right[0] + dy*right[1] + dz*right[2];
-  const yc = dx*up[0] + dy*up[1] + dz*up[2];
-  return { x: cam.W/2 + (xc*f/zc)*(cam.H/2), y: cam.H/2 - (yc*f/zc)*(cam.H/2), zc };
-}
-function depthOf(x, z) {
-  const p = project(x, 0, z);
-  return p ? p.zc : baseDepth;
-}
-// A person is the same size in the world wherever he stands, so his sprite grows
-// as he walks towards the camera and shrinks as he walks away.
-function spriteHeight(zc) { return baseHeight * baseDepth / zc; }
-
-const playerImg = new Image();
-playerImg.src = '/map/player.png';
-
+/* ── frame ────────────────────────────────────────────────── */
 let last = 0;
 function loop(t) {
   const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
   if (!talk) {
-    // camera-relative movement: up the screen is -z, right is +x
     let dx = 0, dz = 0;
     if (keys.has('ArrowUp') || keys.has('w')) dz -= 1;
     if (keys.has('ArrowDown') || keys.has('s')) dz += 1;
@@ -83,89 +205,124 @@ function loop(t) {
     const len = Math.hypot(dx, dz);
     if (len > 0) {
       const step = player.speed * dt;
-      const nx = player.x + dx/len*step, nz = player.z + dz/len*step;
-      // collide per axis so he slides along a wall instead of sticking
+      const nx = player.x + dx / len * step, nz = player.z + dz / len * step;
       if (walkableAt(nx, player.z)) player.x = nx;
       if (walkableAt(player.x, nz)) player.z = nz;
     }
   }
+  // the camera trails him, so it never snaps and never shows the map's edge
+  camAt.x += (player.x - camAt.x) * Math.min(1, CAM.follow + dt * 6);
+  camAt.z += (player.z - camAt.z) * Math.min(1, CAM.follow + dt * 6);
   draw();
+  hud(nearest());
   requestAnimationFrame(loop);
 }
 
-function draw() {
-  if (!cam || !walk || !mapImg.complete) return;
-  const ground = 0;                                  // the floor sits at y = 0 in this map
-  const p = project(player.x, ground, player.z);
-  if (!p) return;
-  // keep the player at the centre of the view by scrolling the map under him
-  const ox = W/2 - p.x * (W / cam.W) * 1.0;
-  const oy = H/2 - p.y * (H / cam.H) * 1.0;
-  ctx.fillStyle = '#05070c';
-  ctx.fillRect(0, 0, W, H);
-  const sx = W / cam.W, sy = H / cam.H;
-  ctx.drawImage(mapImg, ox, oy, cam.W * sx, cam.H * sy);
-
-  // everyone standing on the map, drawn far to near so the near one is in front
-  const people = [];
-  for (const npc of npcs) {
-    const q = project(npc.x, ground, npc.z);
-    if (q) people.push({ zc: q.zc, x: q.x * sx + ox, y: q.y * sy + oy, img: npc.img, npc });
-  }
-  people.push({ zc: p.zc, x: p.x * sx + ox, y: p.y * sy + oy, img: playerImg, me: true });
-  people.sort((a, b) => b.zc - a.zc);
-  for (const who of people) {
-    const h = spriteHeight(who.zc);
-    ctx.save();
-    ctx.globalAlpha = 0.35;
-    ctx.fillStyle = '#000';
-    ctx.beginPath();
-    ctx.ellipse(who.x, who.y, h * 0.33, h * 0.115, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-    if (who.img && who.img.complete && who.img.naturalWidth) {
-      const w = who.img.naturalWidth * h / who.img.naturalHeight;
-      ctx.drawImage(who.img, who.x - w/2, who.y - h + h * 0.08, w, h);
-    }
-  }
-
-  const near = nearest();
-  hud(near);
+function camera() {
+  const eye = [camAt.x, CAM.height, camAt.z + CAM.dist];
+  const target = [camAt.x, CAM.aim, camAt.z];
+  const up = [0, 1, 0];
+  const view = lookAt(eye, target, up);
+  const proj = perspective(CAM.fov, W / H, 1, 1400);
+  const right = norm(cross(sub(target, eye), up));
+  const upv = norm(cross(right, sub(target, eye)));
+  return { eye, vp: mul(proj, view), right, up: upv };
 }
 
+function draw() {
+  if (!ready) return;
+  const cam = camera();
+  gl.viewport(0, 0, W, H);
+  gl.clearColor(FOG[0], FOG[1], FOG[2], 1);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);
+  gl.disable(gl.BLEND);
+
+  // the map, one draw per texture the model uses
+  gl.useProgram(mapProg.p);
+  gl.uniformMatrix4fv(mapProg.loc.uVP, false, cam.vp);
+  gl.uniform3fv(mapProg.loc.uEye, cam.eye);
+  gl.uniform3fv(mapProg.loc.uFog, FOG);
+  gl.uniform1f(mapProg.loc.uFogNear, 220);
+  gl.uniform1f(mapProg.loc.uFogFar, 620);
+  gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+  gl.enableVertexAttribArray(mapProg.loc.aPos);
+  gl.vertexAttribPointer(mapProg.loc.aPos, 3, gl.FLOAT, false, mesh.stride, 0);
+  gl.enableVertexAttribArray(mapProg.loc.aUV);
+  gl.vertexAttribPointer(mapProg.loc.aUV, 2, gl.FLOAT, false, mesh.stride, 12);
+  gl.enableVertexAttribArray(mapProg.loc.aCol);
+  gl.vertexAttribPointer(mapProg.loc.aCol, 4, gl.UNSIGNED_BYTE, true, mesh.stride, 20);
+  gl.activeTexture(gl.TEXTURE0);
+  for (const prim of mesh.prims) {
+    const tex = textures[prim.tex];
+    if (!tex) continue;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(mapProg.loc.uTex, 0);
+    gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
+  }
+
+  // the people: camera-facing quads, depth tested, so a building hides them
+  gl.useProgram(spriteProg.p);
+  gl.uniformMatrix4fv(spriteProg.loc.uVP, false, cam.vp);
+  gl.uniform3fv(spriteProg.loc.uEye, cam.eye);
+  gl.uniform3fv(spriteProg.loc.uFog, FOG);
+  gl.uniform1f(spriteProg.loc.uFogNear, 220);
+  gl.uniform1f(spriteProg.loc.uFogFar, 620);
+  gl.uniform3fv(spriteProg.loc.uRight, cam.right);
+  gl.uniform3fv(spriteProg.loc.uUp, cam.up);
+  gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+  gl.enableVertexAttribArray(spriteProg.loc.aCorner);
+  gl.vertexAttribPointer(spriteProg.loc.aCorner, 2, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  const people = npcs.map(n => ({ img: n.img, x: n.x, z: n.z })).concat([{ img: playerImg, x: player.x, z: player.z }]);
+  for (const who of people) {
+    if (!who.img) continue;
+    const h = PERSON, w = h * who.img.naturalWidth / who.img.naturalHeight;
+    gl.uniform3fv(spriteProg.loc.uCentre, [who.x, h / 2, who.z]);
+    gl.uniform2fv(spriteProg.loc.uSize, [w, h]);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, spriteTexture(who.img));
+    gl.uniform1i(spriteProg.loc.uTex, 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+}
+
+// A person's height in the map's own units. The models are built on one skeleton
+// and stand about this tall next to the map's own doors and walls.
+const PERSON = 13;
+
+const spriteTex = new Map();
+function spriteTexture(img) {
+  if (!spriteTex.has(img)) spriteTex.set(img, makeTexture(img));
+  return spriteTex.get(img);
+}
+
+/* ── talking ──────────────────────────────────────────────── */
 function nearest() {
   let best = null, bestD = 0;
   for (const npc of npcs) {
     const d = Math.hypot(npc.x - player.x, npc.z - player.z);
-    if (d <= 12 && (best === null || d < bestD)) { best = npc; bestD = d; }
+    if (d <= 16 && (best === null || d < bestD)) { best = npc; bestD = d; }
   }
   return best;
 }
-
 function hud(near) {
   const hint = document.querySelector('.mh-hint');
   if (hint && hint.dataset.base === undefined) hint.dataset.base = hint.textContent;
-  if (hint) hint.textContent = near && !talk
-    ? 'E to talk to the person beside you'
-    : hint.dataset.base;
+  if (hint) hint.textContent = near && !talk ? 'E to talk to the person beside you' : hint.dataset.base;
 }
-
 function say(text) {
   const box = document.getElementById('map-dialogue');
   box.textContent = text;
   box.hidden = false;
 }
-
 function closeTalk() {
   talk = null;
   document.getElementById('map-dialogue').hidden = true;
 }
-
-function startTalk(npc) {
-  talk = { npc, line: 0 };
-  say(npc.lines[0]);
-}
-
+function startTalk(npc) { talk = { npc, line: 0 }; say(npc.lines[0]); }
 function nextLine() {
   if (!talk) return;
   talk.line += 1;
@@ -181,18 +338,21 @@ addEventListener('keydown', (e) => {
     if (near) { e.preventDefault(); startTalk(near); return; }
   }
   if (k === 'Escape' && talk) { closeTalk(); return; }
-  window.__keyCount = (window.__keyCount||0)+1;
+  window.__keyCount = (window.__keyCount || 0) + 1;
   keys.add(k);
   if (e.key.startsWith('Arrow')) e.preventDefault();
 });
 addEventListener('keyup', (e) => { keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key); });
 
-window.__pos = () => ({x: +player.x.toFixed(2), z: +player.z.toFixed(2)});
+/* ── what the tests look at ───────────────────────────────── */
+window.__pos = () => ({ x: +player.x.toFixed(2), z: +player.z.toFixed(2) });
 window.__npcs = () => npcs.map(n => ({ model: n.model, x: n.x, z: n.z, lines: n.lines.length,
   away: +Math.hypot(n.x - player.x, n.z - player.z).toFixed(1) }));
 window.__talk = () => (talk ? { model: talk.npc.model, line: talk.line, text: talk.npc.lines[talk.line] } : null);
-// A path across the walkable grid, used by the capture to walk to a person the
-// way a player would: cell to cell, never through a wall.
+window.__near = () => { const n = nearest(); return n ? n.model : null; };
+window.__ready = () => ready;
+window.__camera = () => ({ eye: camera().eye, player: window.__pos(), fov: CAM.fov });
+
 function gridOf(x, z) {
   const [x0, z0] = walk.min, [x1, z1] = walk.max;
   return { c: Math.floor((x - x0) / (x1 - x0) * walk.n), r: Math.floor((z - z0) / (z1 - z0) * walk.n) };
@@ -207,7 +367,7 @@ function bfsPath(sx, sz, tx, tz) {
     const cur = q[i];
     if (cur === goal) break;
     const r = (cur / n) | 0, c = cur % n;
-    for (const [dr, dc] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+    for (const [dr, dc] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const rr = r + dr, cc = c + dc;
       if (rr < 0 || cc < 0 || rr >= n || cc >= n) continue;
       const k = rr * n + cc;
@@ -233,56 +393,26 @@ window.__walkTo = (i, seconds = 8) => {
       const dx = node.x - player.x, dz = node.z - player.z, len = Math.hypot(dx, dz);
       if (len < 0.5) break;
       const step = Math.min(1.0, len, budget);
-      const nx = player.x + dx/len*step, nz = player.z + dz/len*step;
+      const nx = player.x + dx / len * step, nz = player.z + dz / len * step;
       if (walkableAt(nx, player.z)) player.x = nx;
       if (walkableAt(player.x, nz)) player.z = nz;
       budget -= step;
     }
   }
+  camAt.x = player.x; camAt.z = player.z;
   draw();
   return window.__pos();
 };
-window.__near = () => { const n = nearest(); return n ? n.model : null; };
-
-window.__dbg = () => ({
-  keys: [...keys],
-  here: walkableAt(player.x, player.z),
-  north: walkableAt(player.x, player.z - 0.3),
-  east: walkableAt(player.x + 0.3, player.z),
-  grid: walk ? walk.n : 0,
-  pos: {x:+player.x.toFixed(2), z:+player.z.toFixed(2)}
-});
-
 window.__step = (dx, dz, seconds) => {
   const step = player.speed * seconds;
-  const nx = player.x + dx*step, nz = player.z + dz*step;
+  const nx = player.x + dx * step, nz = player.z + dz * step;
   if (walkableAt(nx, player.z)) player.x = nx;
   if (walkableAt(player.x, nz)) player.z = nz;
+  camAt.x = player.x; camAt.z = player.z;
   draw();
-  return {x:+player.x.toFixed(2), z:+player.z.toFixed(2)};
+  return { x: +player.x.toFixed(2), z: +player.z.toFixed(2) };
 };
+window.__dbg = () => ({ keys: [...keys], here: walkableAt(player.x, player.z), grid: walk ? walk.n : 0, pos: window.__pos() });
 window.__keyCount = 0;
-
-window.__collisionTest = () => {
-  // find a blocked cell next to a walkable one, stand on the walkable side and
-  // try to walk into the wall
-  const n = walk.n;
-  for (let r = 1; r < n-1; r++) {
-    for (let c = 1; c < n-1; c++) {
-      if (!walk.walk[r][c] && walk.walk[r][c-1]) {
-        const start = cellCentre(c-1, r), wall = cellCentre(c, r);
-        const keep = {x: player.x, z: player.z};
-        player.x = start.x; player.z = start.z;
-        const before = {x: player.x, z: player.z};
-        window.__step(1, 0, 2.0);            // walk hard to the east, into the wall
-        const after = {x: player.x, z: player.z};
-        const blocked = Math.abs(after.x - wall.x) > 0.001 && after.x <= wall.x + 0.001;
-        player.x = keep.x; player.z = keep.z;
-        return {from: before, wallAt: wall, after, moved: +(after.x-before.x).toFixed(3), stoppedBeforeWall: blocked};
-      }
-    }
-  }
-  return 'no wall found';
-};
 
 document.getElementById('map-duel').addEventListener('click', () => { window.location.href = '/index.html'; });

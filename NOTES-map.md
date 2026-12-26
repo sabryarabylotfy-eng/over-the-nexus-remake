@@ -31,13 +31,22 @@ read out of the ROM.
   across the town, and the note on screen says so in the words that were approved.
 - **Which line goes to which person**: the text file is a flat list; the pairing
   with a body is ours, and each person's three lines are taken in file order.
-- **The camera**: one camera for both the picture and the client's projection. It
-  is a wide view of the whole town. The game's own camera follows the player much
-  more closely; that is the next step, and it needs the geometry drawn live rather
-  than as one pre-rendered picture.
-- **The view scroll**: the map picture moves under a player held at the centre of
-  the screen. Walking to the edge of the picture runs out of town and shows the
-  background; the game's own camera never does.
+- **The camera**: it follows him. The map is no longer a picture: the map's own
+  mesh and its own 26 textures are drawn live, every frame, with the camera 50
+  units up and 78 back at 44 degrees, trailing him so it never snaps. Depth is
+  real, so a building hides a person standing behind it, and the map's edge is
+  never on screen.
+- **The people's sprites**: rendered from the game's models, one view each, and
+  always turned to the camera. The game turns a character to face the way he
+  walks; drawing the other directions is the next step for this map.
+
+## The mesh the browser draws
+
+`tools/map/export_mesh.py` writes `crs01-mesh.bin` (a small header, interleaved
+vertices, 32-bit indices; 104 KB after dropping the vertices the ROM pads but
+never draws) and the model's own textures into `map/tex/`. Positions, UVs and
+vertex colours go out exactly as apicula decoded them; nothing is re-lit or
+re-encoded.
 
 ## Fixed in this pass
 

@@ -1,0 +1,232 @@
+{
+ "name": "crs01",
+ "stride": 24,
+ "vertexCount": 3250,
+ "indexCount": 5790,
+ "prims": [
+  {
+   "tex": "crs_wi01.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "crs_wi03.png",
+   "vstart": 4,
+   "vcount": 12,
+   "istart": 6,
+   "icount": 18
+  },
+  {
+   "tex": "crs_ce02.png",
+   "vstart": 16,
+   "vcount": 10,
+   "istart": 24,
+   "icount": 18
+  },
+  {
+   "tex": "crs_board02.png",
+   "vstart": 26,
+   "vcount": 24,
+   "istart": 42,
+   "icount": 36
+  },
+  {
+   "tex": "crs_gr01.png",
+   "vstart": 50,
+   "vcount": 32,
+   "istart": 78,
+   "icount": 48
+  },
+  {
+   "tex": "crs_fl_du03.png",
+   "vstart": 82,
+   "vcount": 32,
+   "istart": 126,
+   "icount": 54
+  },
+  {
+   "tex": "crs_fl_du02.png",
+   "vstart": 114,
+   "vcount": 36,
+   "istart": 180,
+   "icount": 54
+  },
+  {
+   "tex": "crs01_gate_03.png",
+   "vstart": 150,
+   "vcount": 40,
+   "istart": 234,
+   "icount": 60
+  },
+  {
+   "tex": "crs_h03.png",
+   "vstart": 190,
+   "vcount": 28,
+   "istart": 294,
+   "icount": 60
+  },
+  {
+   "tex": "crs_gr02.png",
+   "vstart": 218,
+   "vcount": 48,
+   "istart": 354,
+   "icount": 72
+  },
+  {
+   "tex": "crs_saku02.png",
+   "vstart": 266,
+   "vcount": 44,
+   "istart": 426,
+   "icount": 84
+  },
+  {
+   "tex": "crs_ce01.png",
+   "vstart": 310,
+   "vcount": 42,
+   "istart": 510,
+   "icount": 72
+  },
+  {
+   "tex": "crs01_gate.png",
+   "vstart": 352,
+   "vcount": 36,
+   "istart": 582,
+   "icount": 96
+  },
+  {
+   "tex": "crs_gr02.png",
+   "vstart": 388,
+   "vcount": 64,
+   "istart": 678,
+   "icount": 96
+  },
+  {
+   "tex": "crs_vertex.png",
+   "vstart": 452,
+   "vcount": 41,
+   "istart": 774,
+   "icount": 93
+  },
+  {
+   "tex": "crs01_gate.png",
+   "vstart": 493,
+   "vcount": 56,
+   "istart": 867,
+   "icount": 90
+  },
+  {
+   "tex": "crs_h02.png",
+   "vstart": 549,
+   "vcount": 65,
+   "istart": 957,
+   "icount": 93
+  },
+  {
+   "tex": "crs_wire.png",
+   "vstart": 614,
+   "vcount": 68,
+   "istart": 1050,
+   "icount": 180
+  },
+  {
+   "tex": "crs_box.png",
+   "vstart": 682,
+   "vcount": 180,
+   "istart": 1230,
+   "icount": 270
+  },
+  {
+   "tex": "crs_wa08.png",
+   "vstart": 862,
+   "vcount": 162,
+   "istart": 1500,
+   "icount": 300
+  },
+  {
+   "tex": "crs_wa07.png",
+   "vstart": 1024,
+   "vcount": 162,
+   "istart": 1800,
+   "icount": 294
+  },
+  {
+   "tex": "crs_yane.png",
+   "vstart": 1186,
+   "vcount": 154,
+   "istart": 2094,
+   "icount": 276
+  },
+  {
+   "tex": "crs_taru.png",
+   "vstart": 1340,
+   "vcount": 160,
+   "istart": 2370,
+   "icount": 390
+  },
+  {
+   "tex": "crs_saku.png",
+   "vstart": 1500,
+   "vcount": 272,
+   "istart": 2760,
+   "icount": 408
+  },
+  {
+   "tex": "crs_floor.png",
+   "vstart": 1772,
+   "vcount": 243,
+   "istart": 3168,
+   "icount": 471
+  },
+  {
+   "tex": "crs_h01.png",
+   "vstart": 2015,
+   "vcount": 335,
+   "istart": 3639,
+   "icount": 591
+  },
+  {
+   "tex": "crs_board.png",
+   "vstart": 2350,
+   "vcount": 482,
+   "istart": 4230,
+   "icount": 762
+  },
+  {
+   "tex": "crs_wa01.png",
+   "vstart": 2832,
+   "vcount": 418,
+   "istart": 4992,
+   "icount": 798
+  }
+ ],
+ "textures": [
+  "crs01_gate.png",
+  "crs_fl_du03.png",
+  "crs_floor.png",
+  "crs01_gate_03.png",
+  "crs_h01.png",
+  "crs_h02.png",
+  "crs_h03.png",
+  "crs_board.png",
+  "crs_vertex.png",
+  "crs_board02.png",
+  "crs_box.png",
+  "crs_ce01.png",
+  "crs_ce02.png",
+  "crs_fl_du02.png",
+  "crs_gr01.png",
+  "crs_gr02.png",
+  "crs_saku02.png",
+  "crs_taru.png",
+  "crs_wa01.png",
+  "crs_wa07.png",
+  "crs_wa08.png",
+  "crs_wi01.png",
+  "crs_wi03.png",
+  "crs_wire.png",
+  "crs_yane.png",
+  "crs_saku.png"
+ ]
+}

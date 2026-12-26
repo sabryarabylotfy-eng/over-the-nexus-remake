@@ -100,12 +100,13 @@ OverTheNexus-decks.exe, started hidden by OverTheNexus.vbs on 127.0.0.1:8788. It
 only answers the game's own page, refuses any other origin, and exits after three
 hours with no request. If it is missing or the port is taken, the deck editor says
 so and exports the .ydk instead, so nothing else breaks.
-## The map camera is one wide picture
+## The people on the map are one picture each
 
-The map is a pre-rendered picture of the whole town, scrolled under a player held
-at the centre of the screen. The game's own camera follows the player closely and
-never shows the edge of the map. A close following camera needs the geometry drawn
-live; that is the next step for the map slice, not something the picture can do.
+The camera now follows him on the game's own mesh, but every person is a single
+camera-facing sprite: he does not turn as he walks, and there is no shadow under
+him. The game turns a character to face the way he walks and draws his shadow on
+the ground. Drawing the other directions from the game's own models is the next
+step for the map slice.
 
 The four people on the map are placed by us, on walkable ground, and each speaks
 three lines from this map's own text file. Which person says which line is ours:
