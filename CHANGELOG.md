@@ -2,6 +2,10 @@
 
 One entry per build, newest first. Each line is a change, not a task.
 
+## Build 31
+- Battle Phase: the phase button advances to Main Phase 2 when the engine offers it, instead of ending the turn and skipping that phase.
+- Duel over: the phase button says the duel is over and how to start another, instead of claiming the engine has not asked for a move.
+
 ## Build 30
 - Title is the game's own frame again: title-rest.png drawn at 1024x768, whole multiples only, nearest neighbour, letterboxed beyond that. The Wi-Fi row and the copyright lines are the frame's own.
 - NEW GAME now opens the story inside the game page instead of navigating to a second HTML file, which is what failed to load on his machine.

@@ -849,7 +849,13 @@ async function boot() {
       if (p.toBattle) { send({ action: 'battle' }); return; }
       if (p.toEnd) { send({ action: 'end' }); return; }
     }
-    if (p && p.kind === 'battle' && p.toEnd) { send({ action: 'end' }); return; }
+    // In the Battle Phase the next phase is Main Phase 2 when the engine offers
+    // it; ending the turn from here skipped it entirely.
+    if (p && p.kind === 'battle') {
+      if (p.toMain2) { send({ action: 'main2' }); return; }
+      if (p.toEnd) { send({ action: 'end' }); return; }
+    }
+    if (view && view.ended) { engineSaid('The duel is over. Press R to duel again.', true); return; }
     // Never a click that does nothing: say what the engine is waiting for.
     engineSaid(p ? `The engine is asking: ${PROMPTS[p.kind] ?? p.kind}` : 'The engine has not asked for a move yet.', true);
   });
