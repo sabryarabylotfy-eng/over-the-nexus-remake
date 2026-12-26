@@ -1,0 +1,80 @@
+{
+  "scene": "kch01",
+  "order": 16,
+  "title": "Crash Town, Secret Base",
+  "background": "/story/bg62.png",
+  "lines": [
+    {
+      "id": "kch01-001",
+      "speaker": 220,
+      "en": "I'm sure you'll have a good time.\nBut it'll take a little bit to get\nready, so wait a few minutes!",
+      "ar": ""
+    },
+    {
+      "id": "kch01-002",
+      "speaker": 219,
+      "en": "Okay... How about we duel until\neverything's ready?",
+      "ar": ""
+    },
+    {
+      "id": "kch01-003",
+      "speaker": 219,
+      "en": "Hey, do you remember the Crash\nTown Style rule to determine who\ngoes first? I can teach you!",
+      "ar": ""
+    },
+    {
+      "id": "kch01-004",
+      "speaker": 219,
+      "en": "First, 5 cards are dealt to each\nplayer face down.",
+      "ar": ""
+    },
+    {
+      "id": "kch01-005",
+      "speaker": 219,
+      "en": "On the front of these cards are\ncommands corresponding to the A, B, \nX, Y, L, R Buttons and +Control Pad.",
+      "ar": ""
+    },
+    {
+      "id": "kch01-006",
+      "speaker": 219,
+      "en": "Next, when the cards in front of\nyou are turned over, enter those\ncommands as fast as you can.",
+      "ar": ""
+    },
+    {
+      "id": "kch01-007",
+      "speaker": 219,
+      "en": "Unless you input a correct command,\nyou won't be able to proceed.\nYou cannot use the stylus.",
+      "ar": ""
+    },
+    {
+      "id": "kch01-008",
+      "speaker": 219,
+      "en": "Whoever inputs all their commands\nfirst will be able to go first in\nthe duel.",
+      "ar": ""
+    },
+    {
+      "id": "kch01-009",
+      "speaker": 219,
+      "en": "Just let me know when you're ready.\nYou can check the Crash Town Style\nrules too, if you want!",
+      "ar": ""
+    },
+    {
+      "id": "kch01-010",
+      "speaker": 219,
+      "en": "Don't go easy on me!\nI can hold my own, ya know!",
+      "ar": ""
+    },
+    {
+      "id": "kch01-011",
+      "speaker": 219,
+      "en": "Awww, I lost...\nSomething's not right...",
+      "ar": ""
+    },
+    {
+      "id": "kch01-012",
+      "speaker": 219,
+      "en": "Here, I'm not gonna use this,\nso I guess you can have it!",
+      "ar": ""
+    }
+  ]
+}

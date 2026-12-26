@@ -1,0 +1,80 @@
+{
+  "scene": "dok01",
+  "order": 70,
+  "title": "The Detention Block",
+  "background": "/story/bg84.png",
+  "lines": [
+    {
+      "id": "dok01-001",
+      "speaker": 40,
+      "en": "Don't you try and be\nfriendly with me!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-002",
+      "speaker": 40,
+      "en": "This won't be pretty!\nDon't come complaining to me later!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-003",
+      "speaker": 40,
+      "en": "A Tag Duel, eh?\nOkay, we're up for that!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-004",
+      "speaker": 41,
+      "en": "You really think you can beat us?\nI just can't stop laughing!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-005",
+      "speaker": 40,
+      "en": "What?! You have a problem with me\nlosing?!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-006",
+      "speaker": 40,
+      "en": "Ha! Try again...if you dare!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-007",
+      "speaker": 40,
+      "en": "What do you think you're doing!\nEither win or lose, don't mess\naround like this!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-008",
+      "speaker": 41,
+      "en": "Some say life isn't so bad here,\nbut I don't agree, not one bit!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-009",
+      "speaker": 41,
+      "en": "You're going to lose!\nAnd that's a promise!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-010",
+      "speaker": 41,
+      "en": "Hey, this is not what we promised!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-011",
+      "speaker": 41,
+      "en": "And now you see the truth.\nYou're nothin' but amateurs!",
+      "ar": ""
+    },
+    {
+      "id": "dok01-012",
+      "speaker": 41,
+      "en": "Oh, boring!\nWhat did you do that for?!",
+      "ar": ""
+    }
+  ]
+}

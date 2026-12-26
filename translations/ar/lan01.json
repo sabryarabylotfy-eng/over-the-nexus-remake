@@ -1,0 +1,80 @@
+{
+  "scene": "lan01",
+  "order": 11,
+  "title": "The Duel Lane",
+  "background": "/story/bg70.png",
+  "lines": [
+    {
+      "id": "lan01-001",
+      "speaker": 202,
+      "en": "Hey, both of ya!\nLet's get started already!",
+      "ar": ""
+    },
+    {
+      "id": "lan01-002",
+      "speaker": 202,
+      "en": "Oh yeah... How do you do\nthe Start Dash again?",
+      "ar": ""
+    },
+    {
+      "id": "lan01-003",
+      "speaker": 203,
+      "en": "...I totally forgot to explain.",
+      "ar": ""
+    },
+    {
+      "id": "lan01-004",
+      "speaker": 203,
+      "en": "When the second to last signal\nlights up, just press and hold\nthe A Button.",
+      "ar": ""
+    },
+    {
+      "id": "lan01-005",
+      "speaker": 202,
+      "en": "Second to last signal, eh?\nGot it!",
+      "ar": ""
+    },
+    {
+      "id": "lan01-006",
+      "speaker": 203,
+      "en": "...I want to see how well you two\ncan do out there.",
+      "ar": ""
+    },
+    {
+      "id": "lan01-007",
+      "speaker": 203,
+      "en": "...When you're ready,\ncome talk to me.",
+      "ar": ""
+    },
+    {
+      "id": "lan01-008",
+      "speaker": 203,
+      "en": "...Let's go.",
+      "ar": ""
+    },
+    {
+      "id": "lan01-009",
+      "speaker": 207,
+      "en": "Hey, we both made it through\nthe qualifying round! Awesome!",
+      "ar": ""
+    },
+    {
+      "id": "lan01-010",
+      "speaker": 207,
+      "en": "By the way, how is Toru doing?\nDo you think he'll be better in\ntime for the main event?",
+      "ar": ""
+    },
+    {
+      "id": "lan01-011",
+      "speaker": 207,
+      "en": "Nice, well that's good to hear.\nEverybody was worried about him.",
+      "ar": ""
+    },
+    {
+      "id": "lan01-012",
+      "speaker": 207,
+      "en": "All right, what do you say we train\ntogether? The tournament is about\nto get serious, so let's practice!",
+      "ar": ""
+    }
+  ]
+}

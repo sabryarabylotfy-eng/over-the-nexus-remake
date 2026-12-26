@@ -1,0 +1,80 @@
+{
+  "scene": "man09",
+  "order": 58,
+  "title": "Apartment, The Heartbreak Room",
+  "background": "/story/bg41.png",
+  "lines": [
+    {
+      "id": "man09-001",
+      "speaker": 69,
+      "en": "You must have tricked Angie! \nThat's what must have happened!",
+      "ar": ""
+    },
+    {
+      "id": "man09-002",
+      "speaker": 69,
+      "en": "You think you can defeat me,\none who understands true love?!",
+      "ar": ""
+    },
+    {
+      "id": "man09-003",
+      "speaker": 69,
+      "en": "Let's fight together! \nPartners!",
+      "ar": ""
+    },
+    {
+      "id": "man09-004",
+      "speaker": 148,
+      "en": "Yeah, in the name of love!",
+      "ar": ""
+    },
+    {
+      "id": "man09-005",
+      "speaker": 69,
+      "en": "Angie isn't here to console me\nabout losing...",
+      "ar": ""
+    },
+    {
+      "id": "man09-006",
+      "speaker": 69,
+      "en": "Even though I've won,\nAngie isn't here smiling...",
+      "ar": ""
+    },
+    {
+      "id": "man09-007",
+      "speaker": 69,
+      "en": "Angie and I fell in love\nthrough a draw.",
+      "ar": ""
+    },
+    {
+      "id": "man09-008",
+      "speaker": 148,
+      "en": "A stalker? Creepy.\nCan't people just innocently\nlove another like me?",
+      "ar": ""
+    },
+    {
+      "id": "man09-009",
+      "speaker": 148,
+      "en": "I'll get stronger!\nTo take Angie back!",
+      "ar": ""
+    },
+    {
+      "id": "man09-010",
+      "speaker": 148,
+      "en": "I'm weak...\nThat must be why Angie...",
+      "ar": ""
+    },
+    {
+      "id": "man09-011",
+      "speaker": 148,
+      "en": "Angie, I've gotten stronger,\nbut you're already...",
+      "ar": ""
+    },
+    {
+      "id": "man09-012",
+      "speaker": 148,
+      "en": "Don't you think it would be great\nif you could have draws in love?",
+      "ar": ""
+    }
+  ]
+}

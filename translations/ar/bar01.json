@@ -1,0 +1,80 @@
+{
+  "scene": "bar01",
+  "order": 23,
+  "title": "Bootleg",
+  "background": "/story/bg39.png",
+  "lines": [
+    {
+      "id": "bar01-001",
+      "speaker": 22,
+      "en": "What can I do for you?",
+      "ar": ""
+    },
+    {
+      "id": "bar01-002",
+      "speaker": 22,
+      "en": "Oh, Duel Runner parts, eh?\nWell, I think I might know\nsomething.",
+      "ar": ""
+    },
+    {
+      "id": "bar01-003",
+      "speaker": 22,
+      "en": "But don't think you can get\nsome good info for free.",
+      "ar": ""
+    },
+    {
+      "id": "bar01-004",
+      "speaker": 22,
+      "en": "Here are 5 duel puzzles.\nIf you get 3 correct, I'll tell\nyou what I know about parts.",
+      "ar": ""
+    },
+    {
+      "id": "bar01-005",
+      "speaker": 22,
+      "en": "As promised, I'll give you\ninformation on Duel Runner parts.",
+      "ar": ""
+    },
+    {
+      "id": "bar01-006",
+      "speaker": 22,
+      "en": "Do you know the apartment to\nthe east of the closed Duel\nRunner shop?",
+      "ar": ""
+    },
+    {
+      "id": "bar01-007",
+      "speaker": 22,
+      "en": "Oh, you live there?\nThen this'll be quick.",
+      "ar": ""
+    },
+    {
+      "id": "bar01-008",
+      "speaker": 22,
+      "en": "There is a man called Blister on\nthe 4th floor of the apartment you\nlive in. Show him this letter.",
+      "ar": ""
+    },
+    {
+      "id": "bar01-009",
+      "speaker": 22,
+      "en": "Seems like you got some parts from\nBlister. You'll have to find out\nthe rest for yourselves.",
+      "ar": ""
+    },
+    {
+      "id": "bar01-010",
+      "speaker": 22,
+      "en": "A superior duelist is one\nwho listens to what people\nhave to say.",
+      "ar": ""
+    },
+    {
+      "id": "bar01-011",
+      "speaker": 22,
+      "en": "A duelist of stature has good eyes.",
+      "ar": ""
+    },
+    {
+      "id": "bar01-012",
+      "speaker": 22,
+      "en": "You've already answered this one\ncorrectly. No point in answering\nit again.",
+      "ar": ""
+    }
+  ]
+}

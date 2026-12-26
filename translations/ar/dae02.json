@@ -1,0 +1,80 @@
+{
+  "scene": "dae02",
+  "order": 51,
+  "title": "Daimon Area, West Street",
+  "background": "/story/bg13.png",
+  "lines": [
+    {
+      "id": "dae02-001",
+      "speaker": 202,
+      "en": "Oh, good timing.\nI came to pick you up.",
+      "ar": ""
+    },
+    {
+      "id": "dae02-002",
+      "speaker": 202,
+      "en": "I couldn't just sit around\nbefore the duel. I figured I could\ngive you a piece of advice...",
+      "ar": ""
+    },
+    {
+      "id": "dae02-003",
+      "speaker": 202,
+      "en": "I'll head to the outer rim\nfirst. You come when you're ready.",
+      "ar": ""
+    },
+    {
+      "id": "dae02-004",
+      "speaker": 56,
+      "en": "You can practice racing on\nthe racing simulator at\nthe Duel Runner shop.",
+      "ar": ""
+    },
+    {
+      "id": "dae02-005",
+      "speaker": 56,
+      "en": "No matter how many duels I do,\nI don't see an end to all of this.",
+      "ar": ""
+    },
+    {
+      "id": "dae02-006",
+      "speaker": 56,
+      "en": "Did beating me show you anything?",
+      "ar": ""
+    },
+    {
+      "id": "dae02-007",
+      "speaker": 56,
+      "en": "Your dueling wasn't bad either.",
+      "ar": ""
+    },
+    {
+      "id": "dae02-008",
+      "speaker": 56,
+      "en": "Rare things sometimes happen,\nbut there's still no end to\nthe duels.",
+      "ar": ""
+    },
+    {
+      "id": "dae02-009",
+      "speaker": 27,
+      "en": "Do you know what a Star Chip is?",
+      "ar": ""
+    },
+    {
+      "id": "dae02-010",
+      "speaker": 27,
+      "en": "They seem to be rare items that \nduelists put their lives on the \nline to collect a long time ago.",
+      "ar": ""
+    },
+    {
+      "id": "dae02-011",
+      "speaker": 27,
+      "en": "My younger sister got really\ninterested in collecting them\nand made me help her.",
+      "ar": ""
+    },
+    {
+      "id": "dae02-012",
+      "speaker": 27,
+      "en": "So anyway, if you find any Star \nChips, would you give them to me?",
+      "ar": ""
+    }
+  ]
+}

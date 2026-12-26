@@ -1,0 +1,80 @@
+{
+  "scene": "sta01",
+  "order": 9,
+  "title": "After the Race",
+  "background": "/story/bg38.png",
+  "lines": [
+    {
+      "id": "sta01-001",
+      "speaker": 202,
+      "en": "Hey, you guys won!\nI knew you'd come through!",
+      "ar": ""
+    },
+    {
+      "id": "sta01-002",
+      "speaker": 203,
+      "en": "...Toru, how are your injuries?",
+      "ar": ""
+    },
+    {
+      "id": "sta01-003",
+      "speaker": 202,
+      "en": "I got everything fixed up of course!",
+      "ar": ""
+    },
+    {
+      "id": "sta01-004",
+      "speaker": 202,
+      "en": "Doctors these days are pretty\namazing! They said I'd be all\nbetter by the next match!",
+      "ar": ""
+    },
+    {
+      "id": "sta01-005",
+      "speaker": 203,
+      "en": "... ... ...",
+      "ar": ""
+    },
+    {
+      "id": "sta01-006",
+      "speaker": 202,
+      "en": "I'm glad you guys won, though.\nmade it through the qualifiers!",
+      "ar": ""
+    },
+    {
+      "id": "sta01-007",
+      "speaker": 202,
+      "en": "What's wrong, Misaki?",
+      "ar": ""
+    },
+    {
+      "id": "sta01-008",
+      "speaker": 203,
+      "en": "... ... ...",
+      "ar": ""
+    },
+    {
+      "id": "sta01-009",
+      "speaker": 202,
+      "en": "...?",
+      "ar": ""
+    },
+    {
+      "id": "sta01-010",
+      "speaker": 202,
+      "en": "Owww!\nWhat was that for?!",
+      "ar": ""
+    },
+    {
+      "id": "sta01-011",
+      "speaker": 203,
+      "en": "... ... ...",
+      "ar": ""
+    },
+    {
+      "id": "sta01-012",
+      "speaker": 206,
+      "en": "Say that one more time,\nand I swear I will...!",
+      "ar": ""
+    }
+  ]
+}

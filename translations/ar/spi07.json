@@ -1,0 +1,80 @@
+{
+  "scene": "spi07",
+  "order": 67,
+  "title": "Deep in the Poyal Forest",
+  "background": "/story/bg54.png",
+  "lines": [
+    {
+      "id": "spi07-001",
+      "speaker": 134,
+      "en": "Wh-who in the world are you?!\nHow did you find me?!",
+      "ar": ""
+    },
+    {
+      "id": "spi07-002",
+      "speaker": 134,
+      "en": "Hm?\nCould it be that you are...\none of my fans?",
+      "ar": ""
+    },
+    {
+      "id": "spi07-003",
+      "speaker": 134,
+      "en": "The popularity of the pretty, cute,\nand lovely great sage Torunka knows \nno limits!",
+      "ar": ""
+    },
+    {
+      "id": "spi07-004",
+      "speaker": 134,
+      "en": "...Or not.\nBut I swear I have seen that face\nsomewhere before.",
+      "ar": ""
+    },
+    {
+      "id": "spi07-005",
+      "speaker": 134,
+      "en": "I remember now!\nYou're the one who defeated all of\nmy saved residual thoughts!",
+      "ar": ""
+    },
+    {
+      "id": "spi07-006",
+      "speaker": 134,
+      "en": "There were a bunch of strong \nthoughts floating around, so I\nstored them in the computer.",
+      "ar": ""
+    },
+    {
+      "id": "spi07-007",
+      "speaker": 134,
+      "en": "Humph! For a great and wise one\nlike me, it was a piece of cake.",
+      "ar": ""
+    },
+    {
+      "id": "spi07-008",
+      "speaker": 134,
+      "en": "In fact, I was the one who made it\npossible for the winner to come\nhere.",
+      "ar": ""
+    },
+    {
+      "id": "spi07-009",
+      "speaker": 134,
+      "en": "By the way, this is called the \nSpirit World, and it works in ways\ndifferent from your world.",
+      "ar": ""
+    },
+    {
+      "id": "spi07-010",
+      "speaker": 134,
+      "en": "Now, I have a reward for you for\ndefeating all of my residual\nthoughts.",
+      "ar": ""
+    },
+    {
+      "id": "spi07-011",
+      "speaker": 134,
+      "en": "First is this card.\nYou'd better be happy I'm giving\nyou this thing.",
+      "ar": ""
+    },
+    {
+      "id": "spi07-012",
+      "speaker": 134,
+      "en": "And one more thing!\nFor each duel win against me, I'll\ngive you a chance at a facelift.",
+      "ar": ""
+    }
+  ]
+}

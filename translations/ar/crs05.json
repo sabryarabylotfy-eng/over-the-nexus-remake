@@ -1,0 +1,74 @@
+{
+  "scene": "crs05",
+  "order": 41,
+  "title": "Crash Town, East Gate",
+  "background": "/story/bg62.png",
+  "lines": [
+    {
+      "id": "crs05-001",
+      "speaker": 159,
+      "en": "Outside the city is a perfect place\nfor a nice jog. Just don't forget\nto drink plenty of water!",
+      "ar": ""
+    },
+    {
+      "id": "crs05-002",
+      "speaker": 159,
+      "en": "Life Points are always equal, right?\nI'm in better shape than anyone else\nso I think I should get more...",
+      "ar": ""
+    },
+    {
+      "id": "crs05-003",
+      "speaker": 159,
+      "en": "Oh, you wanna duel?\nFine, but if you lose,\nyou gotta do 20 push-ups!",
+      "ar": ""
+    },
+    {
+      "id": "crs05-004",
+      "speaker": 159,
+      "en": "Agh... This loss is nothing but\na mere step towards my next victory!",
+      "ar": ""
+    },
+    {
+      "id": "crs05-005",
+      "speaker": 159,
+      "en": "I'm really looking forward to our\nnext duel!",
+      "ar": ""
+    },
+    {
+      "id": "crs05-006",
+      "speaker": 159,
+      "en": "Overtime!\n...Wait, there's no overtime\nin dueling?",
+      "ar": ""
+    },
+    {
+      "id": "crs05-007",
+      "speaker": 236,
+      "en": "This is Ramon's turf. Sorry,\nbut I can't let ya through here.",
+      "ar": ""
+    },
+    {
+      "id": "crs05-008",
+      "speaker": 236,
+      "en": "Oh, you wanna duel?\nFine, I'm right here! I ain't\ngonna run from the likes of you!",
+      "ar": ""
+    },
+    {
+      "id": "crs05-009",
+      "speaker": 236,
+      "en": "Are you kidding me?!\nHow could I lose...",
+      "ar": ""
+    },
+    {
+      "id": "crs05-010",
+      "speaker": 236,
+      "en": "Oh yeah! I win! How's that feel?\nNot too good, I bet!",
+      "ar": ""
+    },
+    {
+      "id": "crs05-011",
+      "speaker": 236,
+      "en": "Well, that was a pretty cool finish!\nHey, we should duel again sometime.",
+      "ar": ""
+    }
+  ]
+}

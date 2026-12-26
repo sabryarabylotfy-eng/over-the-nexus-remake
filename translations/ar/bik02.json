@@ -1,0 +1,80 @@
+{
+  "scene": "bik02",
+  "order": 49,
+  "title": "D-Wheel Shop (Daimon)",
+  "background": "/story/bg05.png",
+  "lines": [
+    {
+      "id": "bik02-001",
+      "speaker": 157,
+      "en": "Howdy and welcome!\nWe have quite a variety here.",
+      "ar": ""
+    },
+    {
+      "id": "bik02-002",
+      "speaker": 157,
+      "en": "Come again.",
+      "ar": ""
+    },
+    {
+      "id": "bik02-003",
+      "speaker": 158,
+      "en": "I'm good at fortunetelling, so I've\nmade a business out of it. 50 DP\nper reading. You interested?",
+      "ar": ""
+    },
+    {
+      "id": "bik02-004",
+      "speaker": 158,
+      "en": "All right... Let's peer into your\nfuture, shall we? Hmmm...",
+      "ar": ""
+    },
+    {
+      "id": "bik02-005",
+      "speaker": 158,
+      "en": "Hmmm...\nOh...\nWell...",
+      "ar": ""
+    },
+    {
+      "id": "bik02-006",
+      "speaker": 158,
+      "en": "That's it. What do you think?\nDid that answer all your questions?",
+      "ar": ""
+    },
+    {
+      "id": "bik02-007",
+      "speaker": 158,
+      "en": "Knowing you, there will be times\nyou'll get stuck. When that happens,\ncome back and see me.",
+      "ar": ""
+    },
+    {
+      "id": "bik02-008",
+      "speaker": 158,
+      "en": "Hm? You don't have enough DP, noob.\nThis isn't volunteer work for me.\nCome back when you have more DP.",
+      "ar": ""
+    },
+    {
+      "id": "bik02-009",
+      "speaker": 158,
+      "en": "Really? Huh. Well, when you change\nyour mind, just come by.",
+      "ar": ""
+    },
+    {
+      "id": "bik02-010",
+      "speaker": 30,
+      "en": "Oh, that's the outfit of\nthe ex-King! It suits you!",
+      "ar": ""
+    },
+    {
+      "id": "bik02-011",
+      "speaker": 30,
+      "en": "...Oh, I couldn't wear that! I take\npride in what I wear. No way I want\nto look like an ex-King.",
+      "ar": ""
+    },
+    {
+      "id": "bik02-012",
+      "speaker": 30,
+      "en": "Sitting here surrounded by\nparts is very relaxing.",
+      "ar": ""
+    }
+  ]
+}

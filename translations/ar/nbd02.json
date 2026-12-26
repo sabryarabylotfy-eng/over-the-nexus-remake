@@ -1,0 +1,62 @@
+{
+  "scene": "nbd02",
+  "order": 60,
+  "title": "B.A.D. Area Entrance (Rebuilt)",
+  "background": "/story/bg69.png",
+  "lines": [
+    {
+      "id": "nbd02-001",
+      "speaker": 25,
+      "en": "Oh, you're wearing really loud\nclothes today, aren't you?",
+      "ar": ""
+    },
+    {
+      "id": "nbd02-002",
+      "speaker": 25,
+      "en": "...I should try them?\nDon't be silly. They look\nreally difficult to wear.",
+      "ar": ""
+    },
+    {
+      "id": "nbd02-003",
+      "speaker": 25,
+      "en": "Plus...I'm not young enough to\nwear clothes like that anymore.\nOh, to be young again...",
+      "ar": ""
+    },
+    {
+      "id": "nbd02-004",
+      "speaker": 25,
+      "en": "This area has become pretty.\nI wonder if I've grown pretty, too.",
+      "ar": ""
+    },
+    {
+      "id": "nbd02-005",
+      "speaker": 25,
+      "en": "Sigh...\nClouds are so relaxing.",
+      "ar": ""
+    },
+    {
+      "id": "nbd02-006",
+      "speaker": 25,
+      "en": "All righty. I'll take you on\nthough I think you're probably\nbetter than me.",
+      "ar": ""
+    },
+    {
+      "id": "nbd02-007",
+      "speaker": 25,
+      "en": "Well...\nYou could've let me win, you know?",
+      "ar": ""
+    },
+    {
+      "id": "nbd02-008",
+      "speaker": 25,
+      "en": "Was that really your best?\nI'm just asking, but...",
+      "ar": ""
+    },
+    {
+      "id": "nbd02-009",
+      "speaker": 25,
+      "en": "Phew... This...is surely the most\ntiring result.",
+      "ar": ""
+    }
+  ]
+}

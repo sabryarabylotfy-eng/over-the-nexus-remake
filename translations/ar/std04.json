@@ -1,0 +1,80 @@
+{
+  "scene": "std04",
+  "order": 8,
+  "title": "The First Corner",
+  "background": "/story/bg16.png",
+  "lines": [
+    {
+      "id": "std04-001",
+      "speaker": 34,
+      "en": "Toru takes the first corner!\nThe duel starts with Toru making\nthe first move!",
+      "ar": ""
+    },
+    {
+      "id": "std04-002",
+      "speaker": 223,
+      "en": "Heh, you're faster than you used\nto be!",
+      "ar": ""
+    },
+    {
+      "id": "std04-003",
+      "speaker": 202,
+      "en": "Told ya! Now I'm gonna go ahead\nand win this thing!",
+      "ar": ""
+    },
+    {
+      "id": "std04-004",
+      "speaker": 189,
+      "en": "Duel!",
+      "ar": ""
+    },
+    {
+      "id": "std04-005",
+      "speaker": 34,
+      "en": "Toru unleashes a relentless attack!\nBreo can only defend, but he's\nlooking for a chance to strike!",
+      "ar": ""
+    },
+    {
+      "id": "std04-006",
+      "speaker": 34,
+      "en": "Breo pulls off an amazing combo!\nHe just sent 10 cards from Toru's\ndeck to his Graveyard!",
+      "ar": ""
+    },
+    {
+      "id": "std04-007",
+      "speaker": 34,
+      "en": "Breo's turn is finally over! Now\nit's Toru's turn again...but wait!",
+      "ar": ""
+    },
+    {
+      "id": "std04-008",
+      "speaker": 223,
+      "en": "Your deck is out of cards!\nYou can't draw! You lose!",
+      "ar": ""
+    },
+    {
+      "id": "std04-009",
+      "speaker": 202,
+      "en": "Ack!",
+      "ar": ""
+    },
+    {
+      "id": "std04-010",
+      "speaker": 34,
+      "en": "Breo's deck destruction strategy\nwas a success!",
+      "ar": ""
+    },
+    {
+      "id": "std04-011",
+      "speaker": 34,
+      "en": "Breo is victorious in this first\nduel of the match!",
+      "ar": ""
+    },
+    {
+      "id": "std04-012",
+      "speaker": 34,
+      "en": "Toru is being replaced by their\nsecond duelist, Misaki, in the pit\narea!",
+      "ar": ""
+    }
+  ]
+}

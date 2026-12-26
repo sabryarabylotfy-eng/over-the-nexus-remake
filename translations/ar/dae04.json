@@ -1,0 +1,80 @@
+{
+  "scene": "dae04",
+  "order": 27,
+  "title": "Daimon Area, Underground Entrance",
+  "background": "/story/bg13.png",
+  "lines": [
+    {
+      "id": "dae04-001",
+      "speaker": 169,
+      "en": "You're Angie's new boyfriend,\naren't you?!",
+      "ar": ""
+    },
+    {
+      "id": "dae04-002",
+      "speaker": 169,
+      "en": "You're Angie's new boyfriend,\naren't you?! Why are you dressed\nlike a girl?!",
+      "ar": ""
+    },
+    {
+      "id": "dae04-003",
+      "speaker": 69,
+      "en": "No! No way, Angie!",
+      "ar": ""
+    },
+    {
+      "id": "dae04-004",
+      "speaker": 148,
+      "en": "Why, why did you leave me?!",
+      "ar": ""
+    },
+    {
+      "id": "dae04-005",
+      "speaker": 69,
+      "en": "And you're with this guy...\nWake up already, Angie!",
+      "ar": ""
+    },
+    {
+      "id": "dae04-006",
+      "speaker": 148,
+      "en": "Come on, get away from this lout\nright now!",
+      "ar": ""
+    },
+    {
+      "id": "dae04-007",
+      "speaker": 188,
+      "en": "I'll make you remember\nwhat real love is!",
+      "ar": ""
+    },
+    {
+      "id": "dae04-008",
+      "speaker": 69,
+      "en": "You don't know when to quit.",
+      "ar": ""
+    },
+    {
+      "id": "dae04-009",
+      "speaker": 148,
+      "en": "We'll beat you as many times as \nit takes!",
+      "ar": ""
+    },
+    {
+      "id": "dae04-010",
+      "speaker": 69,
+      "en": "We-we lost...\nI can't believe it...",
+      "ar": ""
+    },
+    {
+      "id": "dae04-011",
+      "speaker": 148,
+      "en": "Does this mean our love was not \nenough...?",
+      "ar": ""
+    },
+    {
+      "id": "dae04-012",
+      "speaker": 67,
+      "en": "You are both misguided.\nMy darling is at the entrance to\nthe underground duel arena.",
+      "ar": ""
+    }
+  ]
+}

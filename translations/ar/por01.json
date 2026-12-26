@@ -1,0 +1,80 @@
+{
+  "scene": "por01",
+  "order": 66,
+  "title": "Satellite Transport Port",
+  "background": "/story/bg07.png",
+  "lines": [
+    {
+      "id": "por01-001",
+      "speaker": 40,
+      "en": "Today we got 2 vehicles.\nSimple as pie.",
+      "ar": ""
+    },
+    {
+      "id": "por01-002",
+      "speaker": 41,
+      "en": "One of them is an ex-King's Duel\nRunner, so it should get a pretty\ngood price from the hardcore fans.",
+      "ar": ""
+    },
+    {
+      "id": "por01-003",
+      "speaker": 40,
+      "en": "You know, nobody would even\nimagine that this ship is\na hideout for thieves.",
+      "ar": ""
+    },
+    {
+      "id": "por01-004",
+      "speaker": 40,
+      "en": "Who's there?!",
+      "ar": ""
+    },
+    {
+      "id": "por01-005",
+      "speaker": 40,
+      "en": "You can hide, but I'll find you.\nSo why don't you just come on out?",
+      "ar": ""
+    },
+    {
+      "id": "por01-006",
+      "speaker": 40,
+      "en": "You heard what we were saying...\nwhich means you're not getting\nout of here alive!",
+      "ar": ""
+    },
+    {
+      "id": "por01-007",
+      "speaker": 206,
+      "en": "Wait!",
+      "ar": ""
+    },
+    {
+      "id": "por01-008",
+      "speaker": 206,
+      "en": "So you're the insolent fools\nwho stole my Duel Runner!",
+      "ar": ""
+    },
+    {
+      "id": "por01-009",
+      "speaker": 41,
+      "en": "Pah! A personal appearance, is it?",
+      "ar": ""
+    },
+    {
+      "id": "por01-010",
+      "speaker": 40,
+      "en": "Well, whatever. It's a fair match.\nWe'll beat you 2 on 2!",
+      "ar": ""
+    },
+    {
+      "id": "por01-011",
+      "speaker": 41,
+      "en": "So you used to be King.\nThat doesn't mean anything to us!",
+      "ar": ""
+    },
+    {
+      "id": "por01-012",
+      "speaker": 40,
+      "en": "Even if you beg and cry,\nwe won't go easy on you!",
+      "ar": ""
+    }
+  ]
+}

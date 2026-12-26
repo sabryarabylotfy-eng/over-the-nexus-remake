@@ -1,0 +1,80 @@
+{
+  "scene": "crs02",
+  "order": 17,
+  "title": "The Crossroads",
+  "background": "/story/bg62.png",
+  "lines": [
+    {
+      "id": "crs02-001",
+      "speaker": 219,
+      "en": "Oh yeah, a little later, this shop\nis going to hold a Rental Deck Duel\nTournament!",
+      "ar": ""
+    },
+    {
+      "id": "crs02-002",
+      "speaker": 219,
+      "en": "A rental deck is just a deck that's\nalready been made, so you can try\nall kinds of different decks!",
+      "ar": ""
+    },
+    {
+      "id": "crs02-003",
+      "speaker": 219,
+      "en": "They're different from the regular\nstructured decks at the shop\nbecause they are all original!",
+      "ar": ""
+    },
+    {
+      "id": "crs02-004",
+      "speaker": 219,
+      "en": "But the lady at the shop said\none of the competitors hasn't\nshown up yet.",
+      "ar": ""
+    },
+    {
+      "id": "crs02-005",
+      "speaker": 219,
+      "en": "Nico and I already signed up!",
+      "ar": ""
+    },
+    {
+      "id": "crs02-006",
+      "speaker": 155,
+      "en": "Thank you all for waiting!\nLet the Rental Deck Duel\nTournament begin!",
+      "ar": ""
+    },
+    {
+      "id": "crs02-007",
+      "speaker": 155,
+      "en": "This is a round-robin tournament\nbetween our four competitors.\nThe winner will receive a prize!",
+      "ar": ""
+    },
+    {
+      "id": "crs02-008",
+      "speaker": 155,
+      "en": "Let's begin!\nThe first match-up is...",
+      "ar": ""
+    },
+    {
+      "id": "crs02-009",
+      "speaker": 155,
+      "en": "West is a youngster from Crash Town,\nbut he can duel with the best of\nthem! Let's see what he's got!",
+      "ar": ""
+    },
+    {
+      "id": "crs02-010",
+      "speaker": 155,
+      "en": "Pick your deck and let's duel! Just\nremember, you have to turn those\ndecks back in when you're done!",
+      "ar": ""
+    },
+    {
+      "id": "crs02-011",
+      "speaker": 219,
+      "en": "I lost! Maybe the deck I was using\nwasn't up to it...",
+      "ar": ""
+    },
+    {
+      "id": "crs02-012",
+      "speaker": 219,
+      "en": "Oh yay!\nI guess this kind of deck\ncould work, huh...",
+      "ar": ""
+    }
+  ]
+}

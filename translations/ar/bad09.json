@@ -1,0 +1,80 @@
+{
+  "scene": "bad09",
+  "order": 46,
+  "title": "The Dead End",
+  "background": "/story/bg23.png",
+  "lines": [
+    {
+      "id": "bad09-001",
+      "speaker": 132,
+      "en": "This is the shop. They have other\nstuff apart from Duel Runner parts,\nbut it's all high quality.",
+      "ar": ""
+    },
+    {
+      "id": "bad09-002",
+      "speaker": 132,
+      "en": "If you tell them Gordon sent you,\nthey'll treat you well.",
+      "ar": ""
+    },
+    {
+      "id": "bad09-003",
+      "speaker": 107,
+      "en": "This should be it!",
+      "ar": ""
+    },
+    {
+      "id": "bad09-004",
+      "speaker": 107,
+      "en": "So it's you! You're a crook\nwho sells fake goods!",
+      "ar": ""
+    },
+    {
+      "id": "bad09-005",
+      "speaker": 17,
+      "en": "Oh, Kalin!\nWhat are you talking about?",
+      "ar": ""
+    },
+    {
+      "id": "bad09-006",
+      "speaker": 107,
+      "en": "Stop acting all innocent!\nI know you're the culprit!",
+      "ar": ""
+    },
+    {
+      "id": "bad09-007",
+      "speaker": 17,
+      "en": "Nooo...!",
+      "ar": ""
+    },
+    {
+      "id": "bad09-008",
+      "speaker": 123,
+      "en": "I think we'd better wait here...",
+      "ar": ""
+    },
+    {
+      "id": "bad09-009",
+      "speaker": 107,
+      "en": "We got your money back,\nbut I don't see any official\nproducts around anywhere.",
+      "ar": ""
+    },
+    {
+      "id": "bad09-010",
+      "speaker": 123,
+      "en": "All of these look just like\nthey were put together randomly.\nI doubt any of them work.",
+      "ar": ""
+    },
+    {
+      "id": "bad09-011",
+      "speaker": 123,
+      "en": "You mentioned that your friend asked \nyou? Do you have the product name\nwritten anywhere? Like on a memo?",
+      "ar": ""
+    },
+    {
+      "id": "bad09-012",
+      "speaker": 123,
+      "en": "I think I can help you.\nAre you still okay on time?",
+      "ar": ""
+    }
+  ]
+}

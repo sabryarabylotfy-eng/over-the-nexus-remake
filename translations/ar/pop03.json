@@ -1,0 +1,80 @@
+{
+  "scene": "pop03",
+  "order": 64,
+  "title": "The Clock Shop, Back Door",
+  "background": "/story/bg74.png",
+  "lines": [
+    {
+      "id": "pop03-001",
+      "speaker": 58,
+      "en": "Uh-oh, someone finally found me.",
+      "ar": ""
+    },
+    {
+      "id": "pop03-002",
+      "speaker": 58,
+      "en": "For finding me, I'll give you this\nlucky item!",
+      "ar": ""
+    },
+    {
+      "id": "pop03-003",
+      "speaker": 58,
+      "en": "But it wouldn't be much fun\nif I just went ahead and gave\nit to you.",
+      "ar": ""
+    },
+    {
+      "id": "pop03-004",
+      "speaker": 58,
+      "en": "So first, I'll test you to see\nif you really deserve this item.",
+      "ar": ""
+    },
+    {
+      "id": "pop03-005",
+      "speaker": 58,
+      "en": "I'll put this lucky item into one\nof these three boxes.",
+      "ar": ""
+    },
+    {
+      "id": "pop03-006",
+      "speaker": 58,
+      "en": "If you pick the right box,\nTHEN I'll give it to you.",
+      "ar": ""
+    },
+    {
+      "id": "pop03-007",
+      "speaker": 58,
+      "en": "BUT you only get one chance,\nso make sure you choose wisely.",
+      "ar": ""
+    },
+    {
+      "id": "pop03-008",
+      "speaker": 58,
+      "en": "Are you sure you want that box?\nThere's only a 1-in-3 chance!",
+      "ar": ""
+    },
+    {
+      "id": "pop03-009",
+      "speaker": 58,
+      "en": "So you really want that one, huh?\nDon't blame me if it's empty!",
+      "ar": ""
+    },
+    {
+      "id": "pop03-010",
+      "speaker": 58,
+      "en": "Are you absolutely sure?\nThere's no redo in this game.",
+      "ar": ""
+    },
+    {
+      "id": "pop03-011",
+      "speaker": 58,
+      "en": "Well, if you're that convinced,\nthen go ahead and open it up.",
+      "ar": ""
+    },
+    {
+      "id": "pop03-012",
+      "speaker": 58,
+      "en": "Wow, you sure are lucky!\nI guess you really were meant to \nhave the lucky item!",
+      "ar": ""
+    }
+  ]
+}

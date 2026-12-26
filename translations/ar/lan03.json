@@ -1,0 +1,80 @@
+{
+  "scene": "lan03",
+  "order": 55,
+  "title": "Neo Domino, Duel Lane",
+  "background": "/story/bg80.png",
+  "lines": [
+    {
+      "id": "lan03-001",
+      "speaker": 249,
+      "en": "Mwahahahaha...",
+      "ar": ""
+    },
+    {
+      "id": "lan03-002",
+      "speaker": 300,
+      "en": "Duel Mode: Standby",
+      "ar": ""
+    },
+    {
+      "id": "lan03-003",
+      "speaker": 249,
+      "en": "If you wish to defeat me, you must\nfirst summon a Meklord Emperor!",
+      "ar": ""
+    },
+    {
+      "id": "lan03-004",
+      "speaker": 249,
+      "en": "You narrowly escaped...this time.",
+      "ar": ""
+    },
+    {
+      "id": "lan03-005",
+      "speaker": 249,
+      "en": "Mwahahahaha...\nIs that all you've got?!",
+      "ar": ""
+    },
+    {
+      "id": "lan03-006",
+      "speaker": 169,
+      "en": "You're pretty fast,\nbut not fast enough.",
+      "ar": ""
+    },
+    {
+      "id": "lan03-007",
+      "speaker": 169,
+      "en": "You saw the power of the Meklord\nEmperors. You can't defeat them\nat this level.",
+      "ar": ""
+    },
+    {
+      "id": "lan03-008",
+      "speaker": 169,
+      "en": "You're still weak in front of\nsuch enormous power.",
+      "ar": ""
+    },
+    {
+      "id": "lan03-009",
+      "speaker": 169,
+      "en": "There is only one way to fight back.\nYou have to evolve your Synchro\nSummon to a higher level!",
+      "ar": ""
+    },
+    {
+      "id": "lan03-010",
+      "speaker": 202,
+      "en": "Woohoo, we're doing great!\nI'm really looking forward to\nthe tournament now!",
+      "ar": ""
+    },
+    {
+      "id": "lan03-011",
+      "speaker": 202,
+      "en": "Hm? Oh hey, Jack!",
+      "ar": ""
+    },
+    {
+      "id": "lan03-012",
+      "speaker": 206,
+      "en": "Gahahaha!\nAll right, let's duel! I'll show\nyou what the King can do!",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "tow04",
+  "order": 30,
+  "title": "New Highway Entrance",
+  "background": "/story/bg11.png",
+  "lines": [
+    {
+      "id": "tow04-001",
+      "speaker": 202,
+      "en": "looks like everyone's here!",
+      "ar": ""
+    },
+    {
+      "id": "tow04-002",
+      "speaker": 202,
+      "en": "Don't hold anything back!\nGet out there and burn some rubber!",
+      "ar": ""
+    },
+    {
+      "id": "tow04-003",
+      "speaker": 203,
+      "en": "...Was that a...Ghost?",
+      "ar": ""
+    },
+    {
+      "id": "tow04-004",
+      "speaker": 202,
+      "en": "So that was it...",
+      "ar": ""
+    },
+    {
+      "id": "tow04-005",
+      "speaker": 202,
+      "en": "What was that huge robot thing...?",
+      "ar": ""
+    },
+    {
+      "id": "tow04-006",
+      "speaker": 202,
+      "en": "He was trying to summon some kind\nof crazy monster...",
+      "ar": ""
+    },
+    {
+      "id": "tow04-007",
+      "speaker": 203,
+      "en": "...Such power.",
+      "ar": ""
+    },
+    {
+      "id": "tow04-008",
+      "speaker": 202,
+      "en": "Yeah, we were all right this\ntime, but who knows what might\nhappen next time around...",
+      "ar": ""
+    },
+    {
+      "id": "tow04-009",
+      "speaker": 203,
+      "en": "...We need to power ourselves up\nand our Duel Runners.",
+      "ar": ""
+    },
+    {
+      "id": "tow04-010",
+      "speaker": 202,
+      "en": "For now, let's head back to\nthe garage and tune up our\nDuel Runners!",
+      "ar": ""
+    },
+    {
+      "id": "tow04-011",
+      "speaker": 207,
+      "en": "...Hm? Where's Misaki?",
+      "ar": ""
+    },
+    {
+      "id": "tow04-012",
+      "speaker": 202,
+      "en": "Oh, she said she'd be here soon\nafter she finishes tuning up her\nDuel Runner.",
+      "ar": ""
+    }
+  ]
+}

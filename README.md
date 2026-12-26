@@ -139,3 +139,28 @@ The engine and the UI meet at one place: the view JSON the server pushes over
 
 The seam is deliberately thin. Anything that needs to know a rule lives in the
 engine; anything that needs to know a pixel lives in the browser.
+
+## Current state (Dec 26, 8:45pm)
+
+Honest status, so nobody has to guess:
+
+| Area | State |
+| --- | --- |
+| Duel screen | Playable. Board, hand, zones, piles, life points, phase button, End Turn, result screen. The prompt line prints the engine's own refusal text when it refuses a move. |
+| Duel command path | Sends `{"answer":{...}}` to `/api/respond`; the engine's reply is shown. Untested against the real engine from here - it is a Windows binary. |
+| Story | Plays inside the page from `story.json` (74 scenes, 798 lines) as an overlay. |
+| Deck editor | Working: 306 presets, save, add. |
+| Overworld maps | The pipeline works: apicula converts every map to `.glb`, `tools/map/render_map.py` draws it with the map's own meshes, textures and vertex colours. See `tools/map/README.md`. |
+| Map lighting | A directional light plus the game's own vertex colours. Not the game's own light setup yet. |
+| Walking, collision, NPCs | Not built. Placement is not in the map model (one node, `world_root`, at 0,0,0) and not in a data table; the compiled script holds it. The walkable area will be derived from the map's own floor geometry and labelled as derived. |
+| Native client | Not started. A Go + Win32 hello-world window was proven to cross-compile from Linux (PE32+ GUI, 1.3 MB). |
+
+## Working on this repo
+
+- Work on a branch. Never push straight to `main`.
+- One change per commit, and the message says what changed and why.
+- `main` is what the build is cut from; a broken `main` breaks the build.
+- Story translation lives in `translations/` and is deliberately isolated: one
+  file per scene plus `translations/index.json`. A translator only ever touches
+  those files, and `tools/check_translations.py` verifies them. See
+  `translations/README.md`.

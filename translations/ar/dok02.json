@@ -1,0 +1,38 @@
+{
+  "scene": "dok02",
+  "order": 71,
+  "title": "Detention Block 2",
+  "background": "/story/bg84.png",
+  "lines": [
+    {
+      "id": "dok02-001",
+      "speaker": 246,
+      "en": "I'll have to practice my swimming\nso I can get away next time.",
+      "ar": ""
+    },
+    {
+      "id": "dok02-002",
+      "speaker": 246,
+      "en": "All right then.\nLet's get this over with.",
+      "ar": ""
+    },
+    {
+      "id": "dok02-003",
+      "speaker": 246,
+      "en": "Heh! I guess I got a bit\ncarried away.",
+      "ar": ""
+    },
+    {
+      "id": "dok02-004",
+      "speaker": 246,
+      "en": "Sorry 'bout that.\nLooks like I'm the winner!",
+      "ar": ""
+    },
+    {
+      "id": "dok02-005",
+      "speaker": 246,
+      "en": "What, a draw?\nHow boring.",
+      "ar": ""
+    }
+  ]
+}

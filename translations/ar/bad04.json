@@ -1,0 +1,80 @@
+{
+  "scene": "bad04",
+  "order": 45,
+  "title": "Bowling Alley Ruins",
+  "background": "/story/bg23.png",
+  "lines": [
+    {
+      "id": "bad04-001",
+      "speaker": 132,
+      "en": "Hey, I don't think I've seen you\naround here. Looking for something?",
+      "ar": ""
+    },
+    {
+      "id": "bad04-002",
+      "speaker": 132,
+      "en": "...Duel Runner parts someone\nasked you to buy? Well, I know just\nthe right place. Come with me.",
+      "ar": ""
+    },
+    {
+      "id": "bad04-003",
+      "speaker": 300,
+      "en": "The parts you just bought...\nThey're gone!",
+      "ar": ""
+    },
+    {
+      "id": "bad04-004",
+      "speaker": 300,
+      "en": "They must have been stolen\nby that guy. Go after him.",
+      "ar": ""
+    },
+    {
+      "id": "bad04-005",
+      "speaker": 24,
+      "en": "See that bowling alley? It used to\nbe the most popular place in town,\nya know...",
+      "ar": ""
+    },
+    {
+      "id": "bad04-006",
+      "speaker": 24,
+      "en": "Come on, let's duel.",
+      "ar": ""
+    },
+    {
+      "id": "bad04-007",
+      "speaker": 24,
+      "en": "Awww, I lost.\nHow embarrassing...",
+      "ar": ""
+    },
+    {
+      "id": "bad04-008",
+      "speaker": 24,
+      "en": "Oh, I won!\nI'm so happy I could dance!",
+      "ar": ""
+    },
+    {
+      "id": "bad04-009",
+      "speaker": 24,
+      "en": "Well, an undramatic conclusion.\nThink of it as a good thing, right?",
+      "ar": ""
+    },
+    {
+      "id": "bad04-010",
+      "speaker": 33,
+      "en": "Which pack shall I buy with my next\nallowance? Maybe I should save\nsome money instead...",
+      "ar": ""
+    },
+    {
+      "id": "bad04-011",
+      "speaker": 33,
+      "en": "Oh, I've no idea which deck to\nuse. This one, perhaps...\nNo, this one!",
+      "ar": ""
+    },
+    {
+      "id": "bad04-012",
+      "speaker": 33,
+      "en": "Ah, I might have won if I'd used\nthe other deck...",
+      "ar": ""
+    }
+  ]
+}

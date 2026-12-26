@@ -1,0 +1,80 @@
+{
+  "scene": "pss01",
+  "order": 31,
+  "title": "The Drive-In",
+  "background": "/story/bg67.png",
+  "lines": [
+    {
+      "id": "pss01-001",
+      "speaker": 202,
+      "en": "Oh, you don't know the rules for\nTurbo Duels, do you? Do you wanna\ngo through them real quick?",
+      "ar": ""
+    },
+    {
+      "id": "pss01-002",
+      "speaker": 202,
+      "en": "Okay then, I'll show you how to \ndo it, so listen up!",
+      "ar": ""
+    },
+    {
+      "id": "pss01-003",
+      "speaker": 203,
+      "en": "...I'm the one who taught Toru.",
+      "ar": ""
+    },
+    {
+      "id": "pss01-004",
+      "speaker": 202,
+      "en": "I know that, but it'll be faster \nif I explain, right? Or do you \nwant to explain, Misaki?",
+      "ar": ""
+    },
+    {
+      "id": "pss01-005",
+      "speaker": 203,
+      "en": "...All right Toru, you do it.",
+      "ar": ""
+    },
+    {
+      "id": "pss01-006",
+      "speaker": 202,
+      "en": "Okay. Here goes...",
+      "ar": ""
+    },
+    {
+      "id": "pss01-007",
+      "speaker": 202,
+      "en": "You draw 5 cards and you have 8,000\nLife Points at the beginning.\nThis is the same as a normal duel.",
+      "ar": ""
+    },
+    {
+      "id": "pss01-008",
+      "speaker": 202,
+      "en": "The Duel Field is the same size,\nbut this time, it's controlled by\nthe Speed World 2.",
+      "ar": ""
+    },
+    {
+      "id": "pss01-009",
+      "speaker": 202,
+      "en": "Now, here comes the really cool\npart about Turbo Duels!",
+      "ar": ""
+    },
+    {
+      "id": "pss01-010",
+      "speaker": 202,
+      "en": "Thanks to the effects of the Speed\nWorld 2, you're able to use what\nare called Speed Spell Cards.",
+      "ar": ""
+    },
+    {
+      "id": "pss01-011",
+      "speaker": 202,
+      "en": "Problem is, you can't use any\nregular Spell Cards.",
+      "ar": ""
+    },
+    {
+      "id": "pss01-012",
+      "speaker": 202,
+      "en": "The number of Speed Counters you\nhave determines your ability to\nactivate certain Speed Spell Cards.",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "pit02",
+  "order": 63,
+  "title": "The West Pit",
+  "background": "/story/bg72.png",
+  "lines": [
+    {
+      "id": "pit02-001",
+      "speaker": 223,
+      "en": "I used to have a lot of friends,\nbut I think I felt more lonely then\nthan I do now.",
+      "ar": ""
+    },
+    {
+      "id": "pit02-002",
+      "speaker": 223,
+      "en": "You think you can beat me one on\none? Be careful. Underestimate me,\nand you might get hurt!",
+      "ar": ""
+    },
+    {
+      "id": "pit02-003",
+      "speaker": 223,
+      "en": "There's something about you that\nthe data just doesn't show...",
+      "ar": ""
+    },
+    {
+      "id": "pit02-004",
+      "speaker": 223,
+      "en": "I'm going to tell everyone on my\nteam about my victory here today.",
+      "ar": ""
+    },
+    {
+      "id": "pit02-005",
+      "speaker": 223,
+      "en": "Well, this is unexpected data...\nI better analyze it as soon as\nI can.",
+      "ar": ""
+    },
+    {
+      "id": "pit02-006",
+      "speaker": 222,
+      "en": "All duels start with a draw.",
+      "ar": ""
+    },
+    {
+      "id": "pit02-007",
+      "speaker": 222,
+      "en": "Sounds good to me.\nLet's do this!",
+      "ar": ""
+    },
+    {
+      "id": "pit02-008",
+      "speaker": 224,
+      "en": "Andre, let's use Plan A!",
+      "ar": ""
+    },
+    {
+      "id": "pit02-009",
+      "speaker": 222,
+      "en": "All right, keep it simple, huh?",
+      "ar": ""
+    },
+    {
+      "id": "pit02-010",
+      "speaker": 222,
+      "en": "That was a fun duel.\nI can't wait for our next one.",
+      "ar": ""
+    },
+    {
+      "id": "pit02-011",
+      "speaker": 222,
+      "en": "I'm impressed that you even tried\nto beat me. Nice job!",
+      "ar": ""
+    },
+    {
+      "id": "pit02-012",
+      "speaker": 222,
+      "en": "Don't lose to anyone else until we\ncan settle the score between us.",
+      "ar": ""
+    }
+  ]
+}

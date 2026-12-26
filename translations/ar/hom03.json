@@ -1,0 +1,80 @@
+{
+  "scene": "hom03",
+  "order": 20,
+  "title": "The Hidden Room",
+  "background": "/story/bg64.png",
+  "lines": [
+    {
+      "id": "hom03-001",
+      "speaker": 201,
+      "en": "This was your father's. He had an\naccident while riding it and died\nalong with your mother.",
+      "ar": ""
+    },
+    {
+      "id": "hom03-002",
+      "speaker": 201,
+      "en": "That's why I didn't want you\ngetting involved with any of this\nDuel Runner stuff...",
+      "ar": ""
+    },
+    {
+      "id": "hom03-003",
+      "speaker": 201,
+      "en": "You know, Toru's parents died\nin the same accident, too.",
+      "ar": ""
+    },
+    {
+      "id": "hom03-004",
+      "speaker": 201,
+      "en": "Your parents were good friends with\nToru's parents.",
+      "ar": ""
+    },
+    {
+      "id": "hom03-005",
+      "speaker": 201,
+      "en": "In fact, your father became a turbo\nduelist mainly because of Toru's\nfather. Like father like son, eh?",
+      "ar": ""
+    },
+    {
+      "id": "hom03-006",
+      "speaker": 201,
+      "en": "However, Toru has already finished\nhis Duel Runner and has left.",
+      "ar": ""
+    },
+    {
+      "id": "hom03-007",
+      "speaker": 201,
+      "en": "And you have grown quite proficient\nas a duelist.",
+      "ar": ""
+    },
+    {
+      "id": "hom03-008",
+      "speaker": 201,
+      "en": "I can't stop you any longer.\nThis Duel Runner is yours.\nUse it to pursue your dreams.",
+      "ar": ""
+    },
+    {
+      "id": "hom03-009",
+      "speaker": 201,
+      "en": "Besides, this town is in danger.\nMalcolm and Ramon could butt\nheads at any time.",
+      "ar": ""
+    },
+    {
+      "id": "hom03-010",
+      "speaker": 201,
+      "en": "This is actually a good time for us\nto move to the City.",
+      "ar": ""
+    },
+    {
+      "id": "hom03-011",
+      "speaker": 201,
+      "en": "Could you go and tell Nico and West\nthat we're moving?",
+      "ar": ""
+    },
+    {
+      "id": "hom03-012",
+      "speaker": 201,
+      "en": "Everything's probably cooled off and\nthey're likely in the hideout now.\nI'll get ready while you're gone.",
+      "ar": ""
+    }
+  ]
+}

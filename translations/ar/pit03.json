@@ -1,0 +1,80 @@
+{
+  "scene": "pit03",
+  "order": 15,
+  "title": "The East Pit",
+  "background": "/story/bg72.png",
+  "lines": [
+    {
+      "id": "pit03-001",
+      "speaker": 223,
+      "en": "Andre, it's up to you now!\nThey're better than I thought...\nDon't get caught off-guard!",
+      "ar": ""
+    },
+    {
+      "id": "pit03-002",
+      "speaker": 222,
+      "en": "Don't worry, I was watching.\nI don't care who I have to face...\nI'll do my best!",
+      "ar": ""
+    },
+    {
+      "id": "pit03-003",
+      "speaker": 222,
+      "en": "Sorry, it's up to you now.",
+      "ar": ""
+    },
+    {
+      "id": "pit03-004",
+      "speaker": 224,
+      "en": "This is not how I planned it, but\nit's no problem. I will finish this.",
+      "ar": ""
+    },
+    {
+      "id": "pit03-005",
+      "speaker": 227,
+      "en": "Why should I lose first?",
+      "ar": ""
+    },
+    {
+      "id": "pit03-006",
+      "speaker": 225,
+      "en": "I thought it'd be better if we got\ntheir hopes up before crushing them\nin defeat.",
+      "ar": ""
+    },
+    {
+      "id": "pit03-007",
+      "speaker": 227,
+      "en": "That's just plain mean.",
+      "ar": ""
+    },
+    {
+      "id": "pit03-008",
+      "speaker": 225,
+      "en": "I'll take that as a compliment.",
+      "ar": ""
+    },
+    {
+      "id": "pit03-009",
+      "speaker": 226,
+      "en": "Come on, don't put all the pressure\non me.",
+      "ar": ""
+    },
+    {
+      "id": "pit03-010",
+      "speaker": 225,
+      "en": "Hehe, sorry!",
+      "ar": ""
+    },
+    {
+      "id": "pit03-011",
+      "speaker": 226,
+      "en": "Oh well. I'll make sure the next\none won't be able to stand back\nup again.",
+      "ar": ""
+    },
+    {
+      "id": "pit03-012",
+      "speaker": 227,
+      "en": "But I wonder what happened to that\nguy...",
+      "ar": ""
+    }
+  ]
+}

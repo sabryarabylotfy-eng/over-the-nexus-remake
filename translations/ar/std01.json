@@ -1,0 +1,80 @@
+{
+  "scene": "std01",
+  "order": 6,
+  "title": "The WRGP Begins",
+  "background": "/story/bg12.png",
+  "lines": [
+    {
+      "id": "std01-001",
+      "speaker": 202,
+      "en": "It's finally about to begin...\nThis is what I've always\ndreamed of...",
+      "ar": ""
+    },
+    {
+      "id": "std01-002",
+      "speaker": 203,
+      "en": "...Toru's already getting all\nsentimental. ...The real battle\nhasn't even started yet.",
+      "ar": ""
+    },
+    {
+      "id": "std01-003",
+      "speaker": 202,
+      "en": "Ah, you're right... We haven't\nreached our goal yet. We have to\nwin it all the way!",
+      "ar": ""
+    },
+    {
+      "id": "std01-004",
+      "speaker": 203,
+      "en": "...Yeah!",
+      "ar": ""
+    },
+    {
+      "id": "std01-005",
+      "speaker": 203,
+      "en": "...But if we're late, then we lose\nby default. ...Let's hurry up and\nget to the pit area.",
+      "ar": ""
+    },
+    {
+      "id": "std01-006",
+      "speaker": 202,
+      "en": "Misaki, we're gonna go ahead and\ngo grab some seats. You just come\nwhenever you're ready.",
+      "ar": ""
+    },
+    {
+      "id": "std01-007",
+      "speaker": 207,
+      "en": "All right, Toru... Let's race to\nsee who can make it to the stands\nfirst!",
+      "ar": ""
+    },
+    {
+      "id": "std01-008",
+      "speaker": 202,
+      "en": "My pleasure!",
+      "ar": ""
+    },
+    {
+      "id": "std01-009",
+      "speaker": 203,
+      "en": "...What about your injuries,\nyou two?",
+      "ar": ""
+    },
+    {
+      "id": "std01-010",
+      "speaker": 163,
+      "en": "Owww! Watch where you're walking!",
+      "ar": ""
+    },
+    {
+      "id": "std01-011",
+      "speaker": 242,
+      "en": "I'm sorry, but you jumped out in\nfront of me...",
+      "ar": ""
+    },
+    {
+      "id": "std01-012",
+      "speaker": 163,
+      "en": "Huh?!\nYou sayin' it was MY fault?!",
+      "ar": ""
+    }
+  ]
+}

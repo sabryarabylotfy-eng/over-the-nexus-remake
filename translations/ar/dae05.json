@@ -1,0 +1,74 @@
+{
+  "scene": "dae05",
+  "order": 1,
+  "title": "The Boost Output Program",
+  "background": "/story/bg73.png",
+  "lines": [
+    {
+      "id": "dae05-001",
+      "speaker": 202,
+      "en": "Did you forget something, Misaki?",
+      "ar": ""
+    },
+    {
+      "id": "dae05-002",
+      "speaker": 203,
+      "en": "...Toru, a souvenir.",
+      "ar": ""
+    },
+    {
+      "id": "dae05-003",
+      "speaker": 202,
+      "en": "Huh?\nWhat's with you all of a sudden?",
+      "ar": ""
+    },
+    {
+      "id": "dae05-004",
+      "speaker": 203,
+      "en": "...Toru, you dummy.\nCrash Town is far away.",
+      "ar": ""
+    },
+    {
+      "id": "dae05-005",
+      "speaker": 203,
+      "en": "...Do you really think you could\nget there in this short of a time?",
+      "ar": ""
+    },
+    {
+      "id": "dae05-006",
+      "speaker": 202,
+      "en": "Oh, um, yeah, I guess not.",
+      "ar": ""
+    },
+    {
+      "id": "dae05-007",
+      "speaker": 202,
+      "en": "So then, why are you here?",
+      "ar": ""
+    },
+    {
+      "id": "dae05-008",
+      "speaker": 300,
+      "en": "You explained the conditions at\nCrash Town and talks about moving.",
+      "ar": ""
+    },
+    {
+      "id": "dae05-009",
+      "speaker": 202,
+      "en": "I see... I'm worried about West\nand Nico, but now that their dad\nis okay, they should be fine.",
+      "ar": ""
+    },
+    {
+      "id": "dae05-010",
+      "speaker": 202,
+      "en": "But wow, it's really been a long\ntime since we've had this group\nall together, huh!",
+      "ar": ""
+    },
+    {
+      "id": "dae05-011",
+      "speaker": 202,
+      "en": "What team?\nOf course a riding team!",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "car02",
+  "order": 43,
+  "title": "Card Shop (Daimon)",
+  "background": "/story/bg04.png",
+  "lines": [
+    {
+      "id": "car02-001",
+      "speaker": 47,
+      "en": "I've never met anyone with more\ncards than me. Are you jealous?",
+      "ar": ""
+    },
+    {
+      "id": "car02-002",
+      "speaker": 47,
+      "en": "I've got every card that was used\nin the WRGP. Are you jealous?",
+      "ar": ""
+    },
+    {
+      "id": "car02-003",
+      "speaker": 47,
+      "en": "My deck's established quite\na reputation. Are you jealous?",
+      "ar": ""
+    },
+    {
+      "id": "car02-004",
+      "speaker": 47,
+      "en": "So, what card are you going to\ngive me!? Hehe, I bet everyone\nis going to be so jealous.",
+      "ar": ""
+    },
+    {
+      "id": "car02-005",
+      "speaker": 47,
+      "en": "My losses will only make me stronger.\nAre you jealous?",
+      "ar": ""
+    },
+    {
+      "id": "car02-006",
+      "speaker": 47,
+      "en": "My wins are almost uncountable.\nAre you jealous?",
+      "ar": ""
+    },
+    {
+      "id": "car02-007",
+      "speaker": 47,
+      "en": "I can even get a tie with my deck\nintentionally. Are you jealous?",
+      "ar": ""
+    },
+    {
+      "id": "car02-008",
+      "speaker": 47,
+      "en": "Say, let's trade again sometime!",
+      "ar": ""
+    },
+    {
+      "id": "car02-009",
+      "speaker": 153,
+      "en": "Welcome.\nWe have great cards here.",
+      "ar": ""
+    },
+    {
+      "id": "car02-010",
+      "speaker": 153,
+      "en": "Thank you very much.",
+      "ar": ""
+    },
+    {
+      "id": "car02-011",
+      "speaker": 154,
+      "en": "I do my hobby on the side for a\nlittle pin money. Want me to tell\nyour fortune? It's...um...50 DP.",
+      "ar": ""
+    },
+    {
+      "id": "car02-012",
+      "speaker": 154,
+      "en": "Um, okay. Well, let's begin.\nHmmm...",
+      "ar": ""
+    }
+  ]
+}

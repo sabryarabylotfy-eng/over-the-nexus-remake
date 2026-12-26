@@ -1,0 +1,38 @@
+{
+  "scene": "dok05",
+  "order": 74,
+  "title": "Detention Block 5",
+  "background": "/story/bg84.png",
+  "lines": [
+    {
+      "id": "dok05-001",
+      "speaker": 215,
+      "en": "I wanna go home soon.",
+      "ar": ""
+    },
+    {
+      "id": "dok05-002",
+      "speaker": 215,
+      "en": "Thought of any last words?\nI wouldn't want you to regret\nanything later.",
+      "ar": ""
+    },
+    {
+      "id": "dok05-003",
+      "speaker": 215,
+      "en": "Why...you...\nDid you use some kind of\ncowardly trick?",
+      "ar": ""
+    },
+    {
+      "id": "dok05-004",
+      "speaker": 215,
+      "en": "Just give up.\nIt's pointless to strive so hard.",
+      "ar": ""
+    },
+    {
+      "id": "dok05-005",
+      "speaker": 215,
+      "en": "It's not a loss, which is good.\nFor both of us, that is.",
+      "ar": ""
+    }
+  ]
+}

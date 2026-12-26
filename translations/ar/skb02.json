@@ -1,0 +1,44 @@
+{
+  "scene": "skb02",
+  "order": 39,
+  "title": "Crash Town, Saloon (East)",
+  "background": "/story/bg63.png",
+  "lines": [
+    {
+      "id": "skb02-001",
+      "speaker": 236,
+      "en": "I know it's hard for everyone to\nget along sometimes, but it'll get\nbetter as time goes on.",
+      "ar": ""
+    },
+    {
+      "id": "skb02-002",
+      "speaker": 236,
+      "en": "I wanna have a huge festival here\ntoo someday!",
+      "ar": ""
+    },
+    {
+      "id": "skb02-003",
+      "speaker": 236,
+      "en": "Oh, you wanna duel?\nFine, I'm right here! I ain't\ngonna run from the likes of you!",
+      "ar": ""
+    },
+    {
+      "id": "skb02-004",
+      "speaker": 236,
+      "en": "Are you kidding me?!\nHow could I lose...",
+      "ar": ""
+    },
+    {
+      "id": "skb02-005",
+      "speaker": 236,
+      "en": "Oh yeah! I win! How's that feel?\nNot too good, I bet!",
+      "ar": ""
+    },
+    {
+      "id": "skb02-006",
+      "speaker": 236,
+      "en": "Well, that was a pretty cool finish!\nHey, we should duel again sometime.",
+      "ar": ""
+    }
+  ]
+}

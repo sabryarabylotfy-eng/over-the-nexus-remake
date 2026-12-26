@@ -1,0 +1,80 @@
+{
+  "scene": "bad10",
+  "order": 47,
+  "title": "The Fake D-Wheel Shop",
+  "background": "/story/bg05.png",
+  "lines": [
+    {
+      "id": "bad10-001",
+      "speaker": 17,
+      "en": "What is it? You want something?",
+      "ar": ""
+    },
+    {
+      "id": "bad10-002",
+      "speaker": 17,
+      "en": "Oh, Gordon sent you?",
+      "ar": ""
+    },
+    {
+      "id": "bad10-003",
+      "speaker": 17,
+      "en": "Hehehe, welcome.\nWhat're you looking for?",
+      "ar": ""
+    },
+    {
+      "id": "bad10-004",
+      "speaker": 17,
+      "en": "This? Hold on a minute.",
+      "ar": ""
+    },
+    {
+      "id": "bad10-005",
+      "speaker": 17,
+      "en": "It's around here someplace...\nOh, here it is.",
+      "ar": ""
+    },
+    {
+      "id": "bad10-006",
+      "speaker": 17,
+      "en": "Come back anytime if there's\nanything you need.\nI'll give you a good discount.",
+      "ar": ""
+    },
+    {
+      "id": "bad10-007",
+      "speaker": 17,
+      "en": "Hehehe, welcome.",
+      "ar": ""
+    },
+    {
+      "id": "bad10-008",
+      "speaker": 17,
+      "en": "I just got a hold of a large\nquantity of cheap Duel Runner parts.\nThey're on special offer today!",
+      "ar": ""
+    },
+    {
+      "id": "bad10-009",
+      "speaker": 17,
+      "en": "Hm? I've seen you around\nsomewhere...",
+      "ar": ""
+    },
+    {
+      "id": "bad10-010",
+      "speaker": 17,
+      "en": "Oh, I remember!\nYou're Kalin's friend, aren't you?",
+      "ar": ""
+    },
+    {
+      "id": "bad10-011",
+      "speaker": 17,
+      "en": "Doesn't look like you're with Kalin\nright now, though.\n...So, what's up?",
+      "ar": ""
+    },
+    {
+      "id": "bad10-012",
+      "speaker": 17,
+      "en": "A Duel Runner theft ring?",
+      "ar": ""
+    }
+  ]
+}

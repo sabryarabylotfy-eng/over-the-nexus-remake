@@ -1,0 +1,80 @@
+{
+  "scene": "dae03",
+  "order": 26,
+  "title": "Daimon Area, Centre",
+  "background": "/story/bg13.png",
+  "lines": [
+    {
+      "id": "dae03-001",
+      "speaker": 203,
+      "en": "...I thought so.\nI'm Misaki.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-002",
+      "speaker": 203,
+      "en": "...Why do I know who you are?\n...I'll tell you if you win\nthe duel.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-003",
+      "speaker": 203,
+      "en": "...Duel.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-004",
+      "speaker": 203,
+      "en": "...I'd heard you were strong.\nI guess I heard right.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-005",
+      "speaker": 203,
+      "en": "...This is your welcome gift.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-006",
+      "speaker": 203,
+      "en": "...I'll tell you who I am.\nCome with me.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-007",
+      "speaker": 203,
+      "en": "...I don't really like talking.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-008",
+      "speaker": 203,
+      "en": "...Was that your best?\nYou won't get by with that.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-009",
+      "speaker": 203,
+      "en": "...You'll understand\nif you go in here.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-010",
+      "speaker": 203,
+      "en": "...Did you find the parts?",
+      "ar": ""
+    },
+    {
+      "id": "dae03-011",
+      "speaker": 203,
+      "en": "...Oh.",
+      "ar": ""
+    },
+    {
+      "id": "dae03-012",
+      "speaker": 203,
+      "en": "...I found a frame in the plaza\nbehind the garage.",
+      "ar": ""
+    }
+  ]
+}

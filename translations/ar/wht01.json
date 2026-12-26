@@ -1,0 +1,80 @@
+{
+  "scene": "wht01",
+  "order": 21,
+  "title": "White Space",
+  "background": "/story/bg15.png",
+  "lines": [
+    {
+      "id": "wht01-001",
+      "speaker": 210,
+      "en": "Looks like we lost.\nI suppose the completion of\nthe circuit is impossible now.",
+      "ar": ""
+    },
+    {
+      "id": "wht01-002",
+      "speaker": 210,
+      "en": "New Domino City has been saved by\nyour hands.",
+      "ar": ""
+    },
+    {
+      "id": "wht01-003",
+      "speaker": 209,
+      "en": "But what are we going to do about\nthe Ener-D? It's unstable without\nthe circuit.",
+      "ar": ""
+    },
+    {
+      "id": "wht01-004",
+      "speaker": 210,
+      "en": "That's true.",
+      "ar": ""
+    },
+    {
+      "id": "wht01-005",
+      "speaker": 210,
+      "en": "However, the god of fate has put\nthe future in their hands. It shows\nin the way they duel.",
+      "ar": ""
+    },
+    {
+      "id": "wht01-006",
+      "speaker": 208,
+      "en": "...Fate has nothing to do with this!",
+      "ar": ""
+    },
+    {
+      "id": "wht01-007",
+      "speaker": 208,
+      "en": "Are you saying I lost because of\nthe will of the gods? I won't\naccept it!",
+      "ar": ""
+    },
+    {
+      "id": "wht01-008",
+      "speaker": 209,
+      "en": "Why do you always have to make\nthings so complicated?",
+      "ar": ""
+    },
+    {
+      "id": "wht01-009",
+      "speaker": 208,
+      "en": "These young duelists forged\nthe future with their own hands!",
+      "ar": ""
+    },
+    {
+      "id": "wht01-010",
+      "speaker": 208,
+      "en": "It had nothing to do with the will\nof the gods!",
+      "ar": ""
+    },
+    {
+      "id": "wht01-011",
+      "speaker": 210,
+      "en": "...You're right, Primo.",
+      "ar": ""
+    },
+    {
+      "id": "wht01-012",
+      "speaker": 210,
+      "en": "They did take the future into their\nown hands.",
+      "ar": ""
+    }
+  ]
+}

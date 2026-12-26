@@ -1,0 +1,80 @@
+{
+  "scene": "pop01",
+  "order": 34,
+  "title": "Fountain Square",
+  "background": "/story/bg74.png",
+  "lines": [
+    {
+      "id": "pop01-001",
+      "speaker": 206,
+      "en": "By the way, Bruno was working on\nsomething in your garage and said \nit was about ready.",
+      "ar": ""
+    },
+    {
+      "id": "pop01-002",
+      "speaker": 206,
+      "en": "Maybe you should go check it out.",
+      "ar": ""
+    },
+    {
+      "id": "pop01-003",
+      "speaker": 128,
+      "en": "I'm researching cards for\nmy school assignment.",
+      "ar": ""
+    },
+    {
+      "id": "pop01-004",
+      "speaker": 128,
+      "en": "I'm looking for a certain card.\nI wonder if anyone has\n\"Dark Grepher\"...",
+      "ar": ""
+    },
+    {
+      "id": "pop01-005",
+      "speaker": 128,
+      "en": "I'm looking for a certain card.\nI wonder if anyone has\n\"Revived King Ha Des\"...",
+      "ar": ""
+    },
+    {
+      "id": "pop01-006",
+      "speaker": 128,
+      "en": "I'm looking for a certain card.\nI wonder if anyone has\n\"Speed Spell - Enemy Controller\"...",
+      "ar": ""
+    },
+    {
+      "id": "pop01-007",
+      "speaker": 128,
+      "en": "I'm looking for a certain card.\nI wonder if anyone has\n\"Dimensional Prison\"...",
+      "ar": ""
+    },
+    {
+      "id": "pop01-008",
+      "speaker": 128,
+      "en": "I'm looking for a certain card.\nI wonder if anyone has\n\"Speed Spell - Deceased Synchron\"...",
+      "ar": ""
+    },
+    {
+      "id": "pop01-009",
+      "speaker": 128,
+      "en": "What?! You have\n\"Dark Grepher\"?!\nCan I take a look at it?",
+      "ar": ""
+    },
+    {
+      "id": "pop01-010",
+      "speaker": 128,
+      "en": "What?! You have\n\"Revived King Ha Des\"?!\nCan I take a look at it?",
+      "ar": ""
+    },
+    {
+      "id": "pop01-011",
+      "speaker": 128,
+      "en": "What?! You have\n\"Speed Spell - Enemy Controller\"?!\nCan I take a look at it?",
+      "ar": ""
+    },
+    {
+      "id": "pop01-012",
+      "speaker": 128,
+      "en": "What?! You have\n\"Dimensional Prison\"?!\nCan I take a look at it?",
+      "ar": ""
+    }
+  ]
+}

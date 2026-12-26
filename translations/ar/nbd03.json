@@ -1,0 +1,38 @@
+{
+  "scene": "nbd03",
+  "order": 61,
+  "title": "New Daidalos Bridge (South)",
+  "background": "/story/bg68.png",
+  "lines": [
+    {
+      "id": "nbd03-001",
+      "speaker": 249,
+      "en": "I must protect this town.\nRather, I want to protect this town.",
+      "ar": ""
+    },
+    {
+      "id": "nbd03-002",
+      "speaker": 249,
+      "en": "You may be my benefactor,\nbut I won't go easy on you!",
+      "ar": ""
+    },
+    {
+      "id": "nbd03-003",
+      "speaker": 249,
+      "en": "Just as I thought...\nI must train harder.",
+      "ar": ""
+    },
+    {
+      "id": "nbd03-004",
+      "speaker": 249,
+      "en": "Is this...happiness I feel?",
+      "ar": ""
+    },
+    {
+      "id": "nbd03-005",
+      "speaker": 249,
+      "en": "Hahaha...\nWhen will the next duel be?",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "pop02",
+  "order": 19,
+  "title": "The Clock Shop",
+  "background": "/story/bg75.png",
+  "lines": [
+    {
+      "id": "pop02-001",
+      "speaker": 205,
+      "en": "I left this in the garage, huh?\nThanks for your trouble.",
+      "ar": ""
+    },
+    {
+      "id": "pop02-002",
+      "speaker": 205,
+      "en": "Yeah, here's where I live with\nJack and Crow and the gang...\nTraining for the WRGP, of course.",
+      "ar": ""
+    },
+    {
+      "id": "pop02-003",
+      "speaker": 8,
+      "en": "Oh, I see Yusei's here.",
+      "ar": ""
+    },
+    {
+      "id": "pop02-004",
+      "speaker": 8,
+      "en": "And I think I met you once back in\nCrash Town. I owe you one for what \nhappened back then.",
+      "ar": ""
+    },
+    {
+      "id": "pop02-005",
+      "speaker": 248,
+      "en": "I'm his superior, Mina Simington,\nthe Sector Chief of Special\nInvestigations. It's a pleasure.",
+      "ar": ""
+    },
+    {
+      "id": "pop02-006",
+      "speaker": 205,
+      "en": "So...what's the matter?",
+      "ar": ""
+    },
+    {
+      "id": "pop02-007",
+      "speaker": 8,
+      "en": "There have been several attacks on\nturbo duelists recently.",
+      "ar": ""
+    },
+    {
+      "id": "pop02-008",
+      "speaker": 8,
+      "en": "Apparently, the victims were\nchallenged to a duel, but then\nknocked off the road.",
+      "ar": ""
+    },
+    {
+      "id": "pop02-009",
+      "speaker": 248,
+      "en": "The mystery rider responsible goes\nby the name \"Ghost\", but we haven't \nbeen able to ID him yet...",
+      "ar": ""
+    },
+    {
+      "id": "pop02-010",
+      "speaker": 8,
+      "en": "I suggest you don't accept any\nchallenges from someone\nyou don't know.",
+      "ar": ""
+    },
+    {
+      "id": "pop02-011",
+      "speaker": 248,
+      "en": "Just make sure you watch your\nbacks. We must get back to work\nnow...",
+      "ar": ""
+    },
+    {
+      "id": "pop02-012",
+      "speaker": 205,
+      "en": "\"Ghost\", huh...",
+      "ar": ""
+    }
+  ]
+}

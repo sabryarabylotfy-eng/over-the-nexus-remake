@@ -1,0 +1,80 @@
+{
+  "scene": "crs03",
+  "order": 22,
+  "title": "Crash Town, North Gate",
+  "background": "/story/bg62.png",
+  "lines": [
+    {
+      "id": "crs03-001",
+      "speaker": 221,
+      "en": "Well, if it isn't Toru.",
+      "ar": ""
+    },
+    {
+      "id": "crs03-002",
+      "speaker": 202,
+      "en": "Oh, hey Sergio!\nIt sure has been a while!",
+      "ar": ""
+    },
+    {
+      "id": "crs03-003",
+      "speaker": 221,
+      "en": "I see you haven't changed much.\nGood to see you're doing well.",
+      "ar": ""
+    },
+    {
+      "id": "crs03-004",
+      "speaker": 202,
+      "en": "Thanks. So I heard about you\nlosing your memory and all that.\nThat must've been pretty rough.",
+      "ar": ""
+    },
+    {
+      "id": "crs03-005",
+      "speaker": 202,
+      "en": "Well, don't stress out West and\nNico too much. You know they're\nstill just kids.",
+      "ar": ""
+    },
+    {
+      "id": "crs03-006",
+      "speaker": 221,
+      "en": "You know I don't want to hear that!\nBut I understand... I'm okay now.",
+      "ar": ""
+    },
+    {
+      "id": "crs03-007",
+      "speaker": 221,
+      "en": "Those two are in their hideout as\nusual. Why don't you stop by and\nvisit them?",
+      "ar": ""
+    },
+    {
+      "id": "crs03-008",
+      "speaker": 202,
+      "en": "Sure thing! I'll go and teach 'em\na thing or two about dueling!",
+      "ar": ""
+    },
+    {
+      "id": "crs03-009",
+      "speaker": 221,
+      "en": "Both you and Toru have become\nsuch magnificent duelists.",
+      "ar": ""
+    },
+    {
+      "id": "crs03-010",
+      "speaker": 221,
+      "en": "You know, I used to be quite\nthe duelist back in the day.",
+      "ar": ""
+    },
+    {
+      "id": "crs03-011",
+      "speaker": 221,
+      "en": "I cannot believe you have gotten so\nstrong... I lost, but at the same\ntime, I am rather happy for you.",
+      "ar": ""
+    },
+    {
+      "id": "crs03-012",
+      "speaker": 221,
+      "en": "I suppose I'm still pretty good\nafter all, eh?",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "min03",
+  "order": 36,
+  "title": "Mine Trolley Yard",
+  "background": "/story/bg79.png",
+  "lines": [
+    {
+      "id": "min03-001",
+      "speaker": 205,
+      "en": "Be careful not to slip.\nIf you fall...",
+      "ar": ""
+    },
+    {
+      "id": "min03-002",
+      "speaker": 221,
+      "en": "Watch out!",
+      "ar": ""
+    },
+    {
+      "id": "min03-003",
+      "speaker": 211,
+      "en": "Old man!",
+      "ar": ""
+    },
+    {
+      "id": "min03-004",
+      "speaker": 221,
+      "en": "Gah...",
+      "ar": ""
+    },
+    {
+      "id": "min03-005",
+      "speaker": 205,
+      "en": "I can't reach from here...!\nI need something long!",
+      "ar": ""
+    },
+    {
+      "id": "min03-006",
+      "speaker": 221,
+      "en": "Kalin...\nAre you okay?",
+      "ar": ""
+    },
+    {
+      "id": "min03-007",
+      "speaker": 211,
+      "en": "Old man!\nWhy did you help me?!",
+      "ar": ""
+    },
+    {
+      "id": "min03-008",
+      "speaker": 211,
+      "en": "You need to see your kids!\nIt's more important that\nyou get out alive than me!",
+      "ar": ""
+    },
+    {
+      "id": "min03-009",
+      "speaker": 221,
+      "en": "That's not true. You provide hope\nto people. You also led your group\nand have done great things.",
+      "ar": ""
+    },
+    {
+      "id": "min03-010",
+      "speaker": 211,
+      "en": "You knew about that...?",
+      "ar": ""
+    },
+    {
+      "id": "min03-011",
+      "speaker": 221,
+      "en": "Yes, my kids talked about you\na lot.",
+      "ar": ""
+    },
+    {
+      "id": "min03-012",
+      "speaker": 211,
+      "en": "But I betrayed my friends,\nand the team disbanded\nin the worst possible way.",
+      "ar": ""
+    }
+  ]
+}

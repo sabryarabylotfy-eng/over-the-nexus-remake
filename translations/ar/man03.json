@@ -1,0 +1,80 @@
+{
+  "scene": "man03",
+  "order": 24,
+  "title": "Blister's Room",
+  "background": "/story/bg41.png",
+  "lines": [
+    {
+      "id": "man03-001",
+      "speaker": 21,
+      "en": "Hey, you're the one who recently \nmoved into the 2nd floor here.",
+      "ar": ""
+    },
+    {
+      "id": "man03-002",
+      "speaker": 21,
+      "en": "Huh? You have something for me?",
+      "ar": ""
+    },
+    {
+      "id": "man03-003",
+      "speaker": 21,
+      "en": "Oh, it's from the owner.\nLet me see, let me see...",
+      "ar": ""
+    },
+    {
+      "id": "man03-004",
+      "speaker": 21,
+      "en": "I see. Duel Runner parts.\nHold on a second.",
+      "ar": ""
+    },
+    {
+      "id": "man03-005",
+      "speaker": 21,
+      "en": "Here you go. It's a CPU.",
+      "ar": ""
+    },
+    {
+      "id": "man03-006",
+      "speaker": 21,
+      "en": "That's all I have at the moment.",
+      "ar": ""
+    },
+    {
+      "id": "man03-007",
+      "speaker": 21,
+      "en": "You know what? The underground\nduel arena near Bootleg opened up\nrecently.",
+      "ar": ""
+    },
+    {
+      "id": "man03-008",
+      "speaker": 21,
+      "en": "A lot of people gather there,\nso you might be able to find\nsome new information.",
+      "ar": ""
+    },
+    {
+      "id": "man03-009",
+      "speaker": 21,
+      "en": "We're not trying to get you to do\nanything tough. We just want you \nto play a little game with us.",
+      "ar": ""
+    },
+    {
+      "id": "man03-010",
+      "speaker": 21,
+      "en": "You solve some ciphers that we \ncome up with, and tell us whose \nwas harder.",
+      "ar": ""
+    },
+    {
+      "id": "man03-011",
+      "speaker": 9,
+      "en": "Also, there are some cards at\nthe locations indicated by the \nciphers, and you can keep those.",
+      "ar": ""
+    },
+    {
+      "id": "man03-012",
+      "speaker": 21,
+      "en": "Come back and report to us\nonce you've cracked both ciphers.",
+      "ar": ""
+    }
+  ]
+}

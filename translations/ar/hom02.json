@@ -1,0 +1,80 @@
+{
+  "scene": "hom02",
+  "order": 37,
+  "title": "Crash Town, Friend's House",
+  "background": "/story/bg64.png",
+  "lines": [
+    {
+      "id": "hom02-001",
+      "speaker": 202,
+      "en": "Oh, thanks for going shopping for\nme yesterday.",
+      "ar": ""
+    },
+    {
+      "id": "hom02-002",
+      "speaker": 202,
+      "en": "I was gonna stop by at your place\nlater on, but yeah, you dropping by\nworks, too.",
+      "ar": ""
+    },
+    {
+      "id": "hom02-003",
+      "speaker": 202,
+      "en": "Um, isn't this a little different\nfrom the one I asked for?",
+      "ar": ""
+    },
+    {
+      "id": "hom02-004",
+      "speaker": 202,
+      "en": "...Hm?\n...Hmmm?",
+      "ar": ""
+    },
+    {
+      "id": "hom02-005",
+      "speaker": 202,
+      "en": "Whoa, this thing is awesome!\nThis one is way better than\nthe one I asked for!",
+      "ar": ""
+    },
+    {
+      "id": "hom02-006",
+      "speaker": 300,
+      "en": "You tell Toru all about what\nhappened the other day and\nreturns his money.",
+      "ar": ""
+    },
+    {
+      "id": "hom02-007",
+      "speaker": 202,
+      "en": "I see... I had no idea.\nNow that you mention it, it does\nlook handmade.",
+      "ar": ""
+    },
+    {
+      "id": "hom02-008",
+      "speaker": 202,
+      "en": "Still, look! It looks really good \nfor being handmade! But that's to be\nexpected from Yusei Fudo, huh?",
+      "ar": ""
+    },
+    {
+      "id": "hom02-009",
+      "speaker": 202,
+      "en": "I can't believe Team Satisfaction\nhelped you out, and you got to duel\nwith them! West'll be jealous!",
+      "ar": ""
+    },
+    {
+      "id": "hom02-010",
+      "speaker": 202,
+      "en": "You should go tell him all\nabout it! I'm sure he'll be\nat the hideout soon.",
+      "ar": ""
+    },
+    {
+      "id": "hom02-011",
+      "speaker": 202,
+      "en": "Go tell West and Nico about your\nrun-in with Team Satisfaction. They\nshould be at the hideout soon.",
+      "ar": ""
+    },
+    {
+      "id": "hom02-012",
+      "speaker": 202,
+      "en": "Hm? The Rental Deck Duel Tournament?\nI'm kind of busy working on my\nDuel Runner right now. Sorry!",
+      "ar": ""
+    }
+  ]
+}

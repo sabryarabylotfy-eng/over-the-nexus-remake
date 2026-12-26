@@ -1,0 +1,80 @@
+{
+  "scene": "gor01",
+  "order": 69,
+  "title": "Before the Facility",
+  "background": "/story/bg09.png",
+  "lines": [
+    {
+      "id": "gor01-001",
+      "speaker": 240,
+      "en": "This facility has been completely\nsecured. Nobody may pass unless\nthey defeat me in a duel.",
+      "ar": ""
+    },
+    {
+      "id": "gor01-002",
+      "speaker": 10,
+      "en": "Is anybody there?!\nPlease help!",
+      "ar": ""
+    },
+    {
+      "id": "gor01-003",
+      "speaker": 10,
+      "en": "Sector Security sent us this\nGuard Robot to strengthen\nsecurity, but it's malfunctioned!",
+      "ar": ""
+    },
+    {
+      "id": "gor01-004",
+      "speaker": 10,
+      "en": "It won't let anyone pass unless\nthey duel with it, and all the\njailers have been locked up.",
+      "ar": ""
+    },
+    {
+      "id": "gor01-005",
+      "speaker": 10,
+      "en": "Please fight it and set us free.\nPlease!",
+      "ar": ""
+    },
+    {
+      "id": "gor01-006",
+      "speaker": 240,
+      "en": "Chance of own defeat.\n... ... ...0%.",
+      "ar": ""
+    },
+    {
+      "id": "gor01-007",
+      "speaker": 240,
+      "en": "Lockdown cleared.\nLockdown cleared.",
+      "ar": ""
+    },
+    {
+      "id": "gor01-008",
+      "speaker": 10,
+      "en": "Oh, great job stranger!\nWe can finally get out!",
+      "ar": ""
+    },
+    {
+      "id": "gor01-009",
+      "speaker": 10,
+      "en": "On behalf of the facility, I thank\nyou. Please accept this small token\nof our favor.",
+      "ar": ""
+    },
+    {
+      "id": "gor01-010",
+      "speaker": 10,
+      "en": "I don't wanna get locked up\nagain, so we're keeping the\nGuard Robot safely inside.",
+      "ar": ""
+    },
+    {
+      "id": "gor01-011",
+      "speaker": 10,
+      "en": "You came here for a visit? All\nright. Go ahead and wander around\nfreely. You have my permission.",
+      "ar": ""
+    },
+    {
+      "id": "gor01-012",
+      "speaker": 240,
+      "en": "No discrepancy in data.\nYou may not pass.",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "lan02",
+  "order": 12,
+  "title": "The Monument",
+  "background": "/story/bg71.png",
+  "lines": [
+    {
+      "id": "lan02-001",
+      "speaker": 170,
+      "en": "...What a worthless bunch.",
+      "ar": ""
+    },
+    {
+      "id": "lan02-002",
+      "speaker": 170,
+      "en": "I suppose I have no choice\nbut to handle things myself...",
+      "ar": ""
+    },
+    {
+      "id": "lan02-003",
+      "speaker": 205,
+      "en": "So together we drove the Ghosts\naway, but...",
+      "ar": ""
+    },
+    {
+      "id": "lan02-004",
+      "speaker": 171,
+      "en": "Bwahahahahaha!\nLike I would unleash such a pathetic\nbunch of robots like that!",
+      "ar": ""
+    },
+    {
+      "id": "lan02-005",
+      "speaker": 206,
+      "en": "Who's there?!",
+      "ar": ""
+    },
+    {
+      "id": "lan02-006",
+      "speaker": 210,
+      "en": "My name is Jakob.",
+      "ar": ""
+    },
+    {
+      "id": "lan02-007",
+      "speaker": 209,
+      "en": "And I am Lester.",
+      "ar": ""
+    },
+    {
+      "id": "lan02-008",
+      "speaker": 209,
+      "en": "And finally the biker you saw\nearlier is Primo, though he's not\nin the best of shape right now.",
+      "ar": ""
+    },
+    {
+      "id": "lan02-009",
+      "speaker": 210,
+      "en": "We are the Three Emperors of\nYliaster.",
+      "ar": ""
+    },
+    {
+      "id": "lan02-010",
+      "speaker": 205,
+      "en": "The Three Emperors of Yliaster...?",
+      "ar": ""
+    },
+    {
+      "id": "lan02-011",
+      "speaker": 205,
+      "en": "Why have you done this?!",
+      "ar": ""
+    },
+    {
+      "id": "lan02-012",
+      "speaker": 209,
+      "en": "I don't know. Ask that one to Primo.\nEither way, it will make New Domino\nCity disappear eventually.",
+      "ar": ""
+    }
+  ]
+}

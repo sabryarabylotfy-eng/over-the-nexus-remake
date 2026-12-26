@@ -1,0 +1,80 @@
+{
+  "scene": "scg01",
+  "order": 32,
+  "title": "Outside the Security Vault",
+  "background": "/story/bg10.png",
+  "lines": [
+    {
+      "id": "scg01-001",
+      "speaker": 203,
+      "en": "...If you think I'm good enough.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-002",
+      "speaker": 248,
+      "en": "Thank you so much!\nCome in here with me.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-003",
+      "speaker": 203,
+      "en": "...Wait here.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-004",
+      "speaker": 248,
+      "en": "And not telling you anything\nafter you've helped me...",
+      "ar": ""
+    },
+    {
+      "id": "scg01-005",
+      "speaker": 203,
+      "en": "...Plus, it'll be clear in the end.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-006",
+      "speaker": 248,
+      "en": "Yeah...that's true.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-007",
+      "speaker": 203,
+      "en": "...I have a favor.\nI'd like you to bring me parts\nJ-ACK-A.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-008",
+      "speaker": 203,
+      "en": "They should be at any junk shop.\nWhen you get them, bring them to\nthe garage.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-009",
+      "speaker": 203,
+      "en": "...The parts are ready.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-010",
+      "speaker": 248,
+      "en": "Thank you!\nNow, let's go in.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-011",
+      "speaker": 203,
+      "en": "...It's over.",
+      "ar": ""
+    },
+    {
+      "id": "scg01-012",
+      "speaker": 203,
+      "en": "If you just wait a minute,\nyou'll understand.",
+      "ar": ""
+    }
+  ]
+}

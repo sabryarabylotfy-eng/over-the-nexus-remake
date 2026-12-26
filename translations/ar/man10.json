@@ -1,0 +1,80 @@
+{
+  "scene": "man10",
+  "order": 25,
+  "title": "Your Room",
+  "background": "/story/bg41.png",
+  "lines": [
+    {
+      "id": "man10-001",
+      "speaker": 201,
+      "en": "Oh boy...\nFinally finished moving.",
+      "ar": ""
+    },
+    {
+      "id": "man10-002",
+      "speaker": 201,
+      "en": "It's new land.\nWhy don't you take a look around?",
+      "ar": ""
+    },
+    {
+      "id": "man10-003",
+      "speaker": 201,
+      "en": "Why do you look so happy?\nDid you find a princess or\nsomething?",
+      "ar": ""
+    },
+    {
+      "id": "man10-004",
+      "speaker": 201,
+      "en": "Huh? Toru?!\nNeighbors with him again. You two\nmust have some weird connection.",
+      "ar": ""
+    },
+    {
+      "id": "man10-005",
+      "speaker": 201,
+      "en": "And your Duel Runner got fixed?\nThat's great news!",
+      "ar": ""
+    },
+    {
+      "id": "man10-006",
+      "speaker": 201,
+      "en": "Don't get too happy. It's important\nto remember Duel Runners can be\ndangerous.",
+      "ar": ""
+    },
+    {
+      "id": "man10-007",
+      "speaker": 201,
+      "en": "I really sound old and preachy.\nYou're tired, right? You should\nrest now.",
+      "ar": ""
+    },
+    {
+      "id": "man10-008",
+      "speaker": 201,
+      "en": "Oh, you're up early today.\nI have something to give\nto you actually.",
+      "ar": ""
+    },
+    {
+      "id": "man10-009",
+      "speaker": 201,
+      "en": "A riding suit. You'll need these\nif you'll be riding on Duel Runners,\nright?",
+      "ar": ""
+    },
+    {
+      "id": "man10-010",
+      "speaker": 201,
+      "en": "I lectured you a bit yesterday, but\nremember, I'm always on your side.\nYou do what you think is best.",
+      "ar": ""
+    },
+    {
+      "id": "man10-011",
+      "speaker": 201,
+      "en": "But no matter what, always\nremember your friends.",
+      "ar": ""
+    },
+    {
+      "id": "man10-012",
+      "speaker": 201,
+      "en": "Oh, you're awake.\nIt was really loud last night.",
+      "ar": ""
+    }
+  ]
+}

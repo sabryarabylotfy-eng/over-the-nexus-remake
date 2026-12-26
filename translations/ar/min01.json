@@ -1,0 +1,80 @@
+{
+  "scene": "min01",
+  "order": 35,
+  "title": "Mine Entrance",
+  "background": "/story/bg66.png",
+  "lines": [
+    {
+      "id": "min01-001",
+      "speaker": 211,
+      "en": "We're outside.",
+      "ar": ""
+    },
+    {
+      "id": "min01-002",
+      "speaker": 202,
+      "en": "Huh? They already escaped?",
+      "ar": ""
+    },
+    {
+      "id": "min01-003",
+      "speaker": 203,
+      "en": "...I guess they didn't need help \nafter all?",
+      "ar": ""
+    },
+    {
+      "id": "min01-004",
+      "speaker": 205,
+      "en": "Toru! Misaki!",
+      "ar": ""
+    },
+    {
+      "id": "min01-005",
+      "speaker": 202,
+      "en": "You guys are okay!",
+      "ar": ""
+    },
+    {
+      "id": "min01-006",
+      "speaker": 202,
+      "en": "We can't relax yet, though.\nThere's a war brewing in town!",
+      "ar": ""
+    },
+    {
+      "id": "min01-007",
+      "speaker": 205,
+      "en": "I knew it...",
+      "ar": ""
+    },
+    {
+      "id": "min01-008",
+      "speaker": 202,
+      "en": "You hurry up to town!\nWe'll go and rescue\nthe people from the mine!",
+      "ar": ""
+    },
+    {
+      "id": "min01-009",
+      "speaker": 205,
+      "en": "Thanks both of you!",
+      "ar": ""
+    },
+    {
+      "id": "min01-010",
+      "speaker": 211,
+      "en": "So, they're on our side?",
+      "ar": ""
+    },
+    {
+      "id": "min01-011",
+      "speaker": 205,
+      "en": "Yeah. Don't worry, and\nlet's leave this up to them.\nWe need to hurry to town.",
+      "ar": ""
+    },
+    {
+      "id": "min01-012",
+      "speaker": 211,
+      "en": "We're counting on you two!",
+      "ar": ""
+    }
+  ]
+}

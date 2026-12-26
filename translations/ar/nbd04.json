@@ -1,0 +1,80 @@
+{
+  "scene": "nbd04",
+  "order": 62,
+  "title": "Bowling Alley Ruins (Rebuilt)",
+  "background": "/story/bg69.png",
+  "lines": [
+    {
+      "id": "nbd04-001",
+      "speaker": 24,
+      "en": "A beautiful town is a good thing,\nindeed.",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-002",
+      "speaker": 24,
+      "en": "I have decided. From tomorrow,\nI'm going to stop procrastinating!",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-003",
+      "speaker": 24,
+      "en": "Come on, let's duel.",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-004",
+      "speaker": 24,
+      "en": "Awww, I lost.\nHow embarrassing...",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-005",
+      "speaker": 24,
+      "en": "Oh, I won!\nI'm so happy I could dance!",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-006",
+      "speaker": 24,
+      "en": "Well, an undramatic conclusion.\nThink of it as a good thing, right?",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-007",
+      "speaker": 33,
+      "en": "Even buying one pack of cards is\nsuch a difficult decision.",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-008",
+      "speaker": 33,
+      "en": "Hmmm...I should really fix my deck,\nbut I've got used to this one now.",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-009",
+      "speaker": 33,
+      "en": "Oh, I've no idea which deck to\nuse. This one, perhaps...\nNo, this one!",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-010",
+      "speaker": 33,
+      "en": "Ah, I might have won if I'd used\nthe other deck...",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-011",
+      "speaker": 33,
+      "en": "Hehe! What a good choice of\ndeck! I may have lost if I'd\nused the other one!",
+      "ar": ""
+    },
+    {
+      "id": "nbd04-012",
+      "speaker": 33,
+      "en": "One more time?\nAlthough I may lose...\nOr I might win...",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "scene": "crs04",
+  "order": 40,
+  "title": "Crash Town, West Gate",
+  "background": "/story/bg62.png",
+  "lines": [
+    {
+      "id": "crs04-001",
+      "speaker": 160,
+      "en": "Th-that mine isn't a vo-volcano,\nis it? I hope it doesn't e-erupt...",
+      "ar": ""
+    },
+    {
+      "id": "crs04-002",
+      "speaker": 160,
+      "en": "Th-there won't be any s-sandstorms\nor a-anything, will there? I don't\nwant to be b-buried alive...",
+      "ar": ""
+    },
+    {
+      "id": "crs04-003",
+      "speaker": 160,
+      "en": "Y-you want to duel?\nUhhh, sure... Okay then.",
+      "ar": ""
+    },
+    {
+      "id": "crs04-004",
+      "speaker": 160,
+      "en": "S-see? You won.\nAre you happy now?",
+      "ar": ""
+    },
+    {
+      "id": "crs04-005",
+      "speaker": 160,
+      "en": "S-see? I won.\nAre you happy now?",
+      "ar": ""
+    },
+    {
+      "id": "crs04-006",
+      "speaker": 160,
+      "en": "S-see? A draw.\nAre you happy now?",
+      "ar": ""
+    }
+  ]
+}

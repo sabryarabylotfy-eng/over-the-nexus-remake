@@ -1,0 +1,14 @@
+{
+  "scene": "crt01",
+  "order": 50,
+  "title": "The Crater",
+  "background": "/story/bg78.png",
+  "lines": [
+    {
+      "id": "crt01-001",
+      "speaker": 169,
+      "en": "The ability to forge your own\ndestiny...",
+      "ar": ""
+    }
+  ]
+}

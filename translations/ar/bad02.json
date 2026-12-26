@@ -1,0 +1,80 @@
+{
+  "scene": "bad02",
+  "order": 5,
+  "title": "The B.A.D. Area",
+  "background": "/story/bg23.png",
+  "lines": [
+    {
+      "id": "bad02-001",
+      "speaker": 124,
+      "en": "Well, I haven't had so much fun in\na long time. How about letting Kalin\nhave more fun next?",
+      "ar": ""
+    },
+    {
+      "id": "bad02-002",
+      "speaker": 124,
+      "en": "Are those parts made by Yusei?\nYou've gotta admire such a skilled\nworker.",
+      "ar": ""
+    },
+    {
+      "id": "bad02-003",
+      "speaker": 124,
+      "en": "I reckon it'd be fun to tag duel\nwith you sometime.",
+      "ar": ""
+    },
+    {
+      "id": "bad02-004",
+      "speaker": 201,
+      "en": "I'm glad we got here\nin one piece.",
+      "ar": ""
+    },
+    {
+      "id": "bad02-005",
+      "speaker": 201,
+      "en": "You've come to buy the Duel Runner\nparts that Toru requested, right?",
+      "ar": ""
+    },
+    {
+      "id": "bad02-006",
+      "speaker": 201,
+      "en": "This isn't a very safe part of town.\nWatch yourself.",
+      "ar": ""
+    },
+    {
+      "id": "bad02-007",
+      "speaker": 201,
+      "en": "We'll meet up here when you're\nfinished shopping, okay?",
+      "ar": ""
+    },
+    {
+      "id": "bad02-008",
+      "speaker": 138,
+      "en": "Hey, you over there.\nCome over here.",
+      "ar": ""
+    },
+    {
+      "id": "bad02-009",
+      "speaker": 138,
+      "en": "Have you seen Crow around?",
+      "ar": ""
+    },
+    {
+      "id": "bad02-010",
+      "speaker": 138,
+      "en": "Huh? You don't know Crow?\nHe's got orange pointy hair.",
+      "ar": ""
+    },
+    {
+      "id": "bad02-011",
+      "speaker": 138,
+      "en": "Actually, Crow's gone missing.\nHe's such a bother.\nCan you help me find him?",
+      "ar": ""
+    },
+    {
+      "id": "bad02-012",
+      "speaker": 138,
+      "en": "Thanks a lot! I didn't get all\nthat far... I mean...he couldn't\nhave gone that far!",
+      "ar": ""
+    }
+  ]
+}

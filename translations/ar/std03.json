@@ -1,0 +1,80 @@
+{
+  "scene": "std03",
+  "order": 13,
+  "title": "The Opening Ceremony",
+  "background": "/story/bg16.png",
+  "lines": [
+    {
+      "id": "std03-001",
+      "speaker": 34,
+      "en": "The moment you have all been\nwaiting for has arrived!",
+      "ar": ""
+    },
+    {
+      "id": "std03-002",
+      "speaker": 34,
+      "en": "Who could have predicted things\nwould turn out the way they have?!",
+      "ar": ""
+    },
+    {
+      "id": "std03-003",
+      "speaker": 34,
+      "en": "Was this fate? Was this destiny?\nWas it nothing more than pure\nchance?!",
+      "ar": ""
+    },
+    {
+      "id": "std03-004",
+      "speaker": 34,
+      "en": "No! This is the product of hard\nwork and never giving up!",
+      "ar": ""
+    },
+    {
+      "id": "std03-005",
+      "speaker": 300,
+      "en": "Time passes, and the day of\nthe WRGP finally arrives...",
+      "ar": ""
+    },
+    {
+      "id": "std03-006",
+      "speaker": 34,
+      "en": "Duel fans all across the globe,\nthis is the moment you have been\nwaiting for!",
+      "ar": ""
+    },
+    {
+      "id": "std03-007",
+      "speaker": 34,
+      "en": "You marked your calendars...\nand the day is finally here!",
+      "ar": ""
+    },
+    {
+      "id": "std03-008",
+      "speaker": 34,
+      "en": "Today is not the end,\nbut the beginning!\nThe WRGP starts NOW!",
+      "ar": ""
+    },
+    {
+      "id": "std03-009",
+      "speaker": 34,
+      "en": "First, the rules. The WRGP is a\n3-person team knockout tournament.\nDefeat the other team to win!",
+      "ar": ""
+    },
+    {
+      "id": "std03-010",
+      "speaker": 34,
+      "en": "When a duelist changes, cards\non the field will stay, but the\nGraveyard and your hand will not!",
+      "ar": ""
+    },
+    {
+      "id": "std03-011",
+      "speaker": 34,
+      "en": "Today begins the qualifying round!\nTwo victories are required to make\nit into the tournament rounds.",
+      "ar": ""
+    },
+    {
+      "id": "std03-012",
+      "speaker": 34,
+      "en": "The first match-up is...!",
+      "ar": ""
+    }
+  ]
+}

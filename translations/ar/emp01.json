@@ -1,0 +1,80 @@
+{
+  "scene": "emp01",
+  "order": 52,
+  "title": "The Emperor's Room",
+  "background": "/story/bg77.png",
+  "lines": [
+    {
+      "id": "emp01-001",
+      "speaker": 168,
+      "en": "Perhaps that fate cannot be avoided.\nIn the history that man creates,\ncan we not escape destruction?",
+      "ar": ""
+    },
+    {
+      "id": "emp01-002",
+      "speaker": 170,
+      "en": "That's why the three of us came\nback here, is it not?",
+      "ar": ""
+    },
+    {
+      "id": "emp01-003",
+      "speaker": 171,
+      "en": "We still have time. Let's just\nstay relaxed and focus.\nBwahahahahaha!",
+      "ar": ""
+    },
+    {
+      "id": "emp01-004",
+      "speaker": 170,
+      "en": "Wait... Did the circuit just\nrespond?",
+      "ar": ""
+    },
+    {
+      "id": "emp01-005",
+      "speaker": 171,
+      "en": "It's all in your head. Maybe you've\nfinally gone mad. Bwahahaha!",
+      "ar": ""
+    },
+    {
+      "id": "emp01-006",
+      "speaker": 168,
+      "en": "The circuit will not appear for\na while yet.",
+      "ar": ""
+    },
+    {
+      "id": "emp01-007",
+      "speaker": 168,
+      "en": "That is why we are preparing\nthe Duel Bot.",
+      "ar": ""
+    },
+    {
+      "id": "emp01-008",
+      "speaker": 170,
+      "en": "... ... ...",
+      "ar": ""
+    },
+    {
+      "id": "emp01-009",
+      "speaker": 171,
+      "en": "What's with that Duel Bot?\nWhat a useless piece of junk!",
+      "ar": ""
+    },
+    {
+      "id": "emp01-010",
+      "speaker": 170,
+      "en": "We were better off with the Ghosts.\nAt least we could make a ton of\nthose.",
+      "ar": ""
+    },
+    {
+      "id": "emp01-011",
+      "speaker": 171,
+      "en": "Huh?",
+      "ar": ""
+    },
+    {
+      "id": "emp01-012",
+      "speaker": 170,
+      "en": "The circuit has appeared?!",
+      "ar": ""
+    }
+  ]
+}

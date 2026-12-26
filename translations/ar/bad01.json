@@ -1,0 +1,80 @@
+{
+  "scene": "bad01",
+  "order": 2,
+  "title": "Crash Town",
+  "background": "/story/bg22.png",
+  "lines": [
+    {
+      "id": "bad01-001",
+      "speaker": 138,
+      "en": "Wahhh!\nCrow!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-002",
+      "speaker": 125,
+      "en": "Lilie! I was worried about you!\nYou weren't at home and all...",
+      "ar": ""
+    },
+    {
+      "id": "bad01-003",
+      "speaker": 125,
+      "en": "...What?!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-004",
+      "speaker": 125,
+      "en": "Why you...!\nHow could you kidnap\nsuch a small child?!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-005",
+      "speaker": 125,
+      "en": "I can't forgive you!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-006",
+      "speaker": 138,
+      "en": "N-no...!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-007",
+      "speaker": 125,
+      "en": "Come on!\nGet your guard up, kidnapper!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-008",
+      "speaker": 125,
+      "en": "You're not bad...but I won't\nforgive you for what you did!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-009",
+      "speaker": 125,
+      "en": "Take that, you kidnapper!\nBut that's not enough to\npunish you for what you did!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-010",
+      "speaker": 138,
+      "en": "Crow, why are you so stupid!\nWhat are you talking about?!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-011",
+      "speaker": 138,
+      "en": "This person helped me get here!",
+      "ar": ""
+    },
+    {
+      "id": "bad01-012",
+      "speaker": 125,
+      "en": "What?!",
+      "ar": ""
+    }
+  ]
+}

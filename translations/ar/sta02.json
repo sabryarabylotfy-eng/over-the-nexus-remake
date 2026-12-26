@@ -1,0 +1,80 @@
+{
+  "scene": "sta02",
+  "order": 10,
+  "title": "The Waiting Room",
+  "background": "/story/bg38.png",
+  "lines": [
+    {
+      "id": "sta02-001",
+      "speaker": 300,
+      "en": "There's a card in front of\nthe computer that wasn't there\nbefore the duel.",
+      "ar": ""
+    },
+    {
+      "id": "sta02-002",
+      "speaker": 300,
+      "en": "It's probably okay to take it.",
+      "ar": ""
+    },
+    {
+      "id": "sta02-003",
+      "speaker": 103,
+      "en": "Hey, aren't you...",
+      "ar": ""
+    },
+    {
+      "id": "sta02-004",
+      "speaker": 103,
+      "en": "I know you are an elite duelist.\nThat's why I need you to help me\nwith something.",
+      "ar": ""
+    },
+    {
+      "id": "sta02-005",
+      "speaker": 103,
+      "en": "Whenever the WRGP is over...\nI'm having some trouble with\nmy computer over there.",
+      "ar": ""
+    },
+    {
+      "id": "sta02-006",
+      "speaker": 103,
+      "en": "It won't turn on or do anything at\nall, but if I move it or throw it\naway, it keeps coming back!",
+      "ar": ""
+    },
+    {
+      "id": "sta02-007",
+      "speaker": 103,
+      "en": "It's really weird... Would you\nmind taking a look at it for me\nsometime?",
+      "ar": ""
+    },
+    {
+      "id": "sta02-008",
+      "speaker": 103,
+      "en": "You dueled against Team New World?",
+      "ar": ""
+    },
+    {
+      "id": "sta02-009",
+      "speaker": 103,
+      "en": "What are you talking about? Nobody\nhas seen them since the WRGP.",
+      "ar": ""
+    },
+    {
+      "id": "sta02-010",
+      "speaker": 103,
+      "en": "...What? You dueled them on\nthe computer? It can do that?!",
+      "ar": ""
+    },
+    {
+      "id": "sta02-011",
+      "speaker": 103,
+      "en": "That computer is really weird. How\ndoes it keep coming back even when\nI throw it in the garbage?",
+      "ar": ""
+    },
+    {
+      "id": "sta02-012",
+      "speaker": 103,
+      "en": "Eheeheehee!\nThe WRGP is really popping!",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "hom01",
+  "order": 4,
+  "title": "Home",
+  "background": "/story/bg64.png",
+  "lines": [
+    {
+      "id": "hom01-001",
+      "speaker": 201,
+      "en": "FINALLY! I thought you were actually\ndead there for a minute!",
+      "ar": ""
+    },
+    {
+      "id": "hom01-002",
+      "speaker": 201,
+      "en": "What's wrong with you today?\nIt's me, Klaus!",
+      "ar": ""
+    },
+    {
+      "id": "hom01-003",
+      "speaker": 201,
+      "en": "I bet you were probably dreaming\nabout being a hotshot turbo duelist\nagain, weren't ya?",
+      "ar": ""
+    },
+    {
+      "id": "hom01-004",
+      "speaker": 201,
+      "en": "I know you've been saying you want\nto be a turbo duelist in the City,\nbut that's nothing but a fantasy.",
+      "ar": ""
+    },
+    {
+      "id": "hom01-005",
+      "speaker": 201,
+      "en": "Anyway, I'm going to work. I've\ngotta go dig up Dyne from the mine.",
+      "ar": ""
+    },
+    {
+      "id": "hom01-006",
+      "speaker": 201,
+      "en": "Dyne is necessary to make Duel\nRunners run, and excavating it is\nhow we make our living here.",
+      "ar": ""
+    },
+    {
+      "id": "hom01-007",
+      "speaker": 201,
+      "en": "Anyway, I'll be back later.",
+      "ar": ""
+    },
+    {
+      "id": "hom01-008",
+      "speaker": 201,
+      "en": "Oh yeah, I almost forgot.\nYour deck is on top of the table.",
+      "ar": ""
+    },
+    {
+      "id": "hom01-009",
+      "speaker": 201,
+      "en": "A real duelist will always keep his\ndeck by his side, no matter what.",
+      "ar": ""
+    },
+    {
+      "id": "hom01-010",
+      "speaker": 201,
+      "en": "Oh, you're back!\nI was waiting for you.",
+      "ar": ""
+    },
+    {
+      "id": "hom01-011",
+      "speaker": 201,
+      "en": "Do you have any free time tomorrow?\nWell, I don't really have to ask...\nI know you're not doing anything!",
+      "ar": ""
+    },
+    {
+      "id": "hom01-012",
+      "speaker": 201,
+      "en": "So, I'm going to Satellite for\nshopping, and you're coming with me.",
+      "ar": ""
+    }
+  ]
+}

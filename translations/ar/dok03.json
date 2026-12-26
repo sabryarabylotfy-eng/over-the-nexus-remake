@@ -1,0 +1,38 @@
+{
+  "scene": "dok03",
+  "order": 72,
+  "title": "Detention Block 3",
+  "background": "/story/bg84.png",
+  "lines": [
+    {
+      "id": "dok03-001",
+      "speaker": 217,
+      "en": "I'll get my own city someday!",
+      "ar": ""
+    },
+    {
+      "id": "dok03-002",
+      "speaker": 217,
+      "en": "I have high standards.\nI'll make this quick.",
+      "ar": ""
+    },
+    {
+      "id": "dok03-003",
+      "speaker": 217,
+      "en": "I lost like a real duelist.\nYou should thank me.",
+      "ar": ""
+    },
+    {
+      "id": "dok03-004",
+      "speaker": 217,
+      "en": "This duel was like your\ntragic ending.",
+      "ar": ""
+    },
+    {
+      "id": "dok03-005",
+      "speaker": 217,
+      "en": "Well, a real twist in the ending.\nWhat a great scenario.",
+      "ar": ""
+    }
+  ]
+}

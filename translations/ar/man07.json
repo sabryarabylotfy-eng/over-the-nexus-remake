@@ -1,0 +1,80 @@
+{
+  "scene": "man07",
+  "order": 57,
+  "title": "Apartment, Shizaki-Dojima's Room",
+  "background": "/story/bg41.png",
+  "lines": [
+    {
+      "id": "man07-001",
+      "speaker": 19,
+      "en": "Ahhh, I lost again!\nThat's 3 losses in a row...",
+      "ar": ""
+    },
+    {
+      "id": "man07-002",
+      "speaker": 20,
+      "en": "I'm stronger! \nSss ss ss ss ss ss ss!",
+      "ar": ""
+    },
+    {
+      "id": "man07-003",
+      "speaker": 19,
+      "en": "A visitor.\nDo you want something?",
+      "ar": ""
+    },
+    {
+      "id": "man07-004",
+      "speaker": 20,
+      "en": "...Sss?\nDoes my voice bother you?",
+      "ar": ""
+    },
+    {
+      "id": "man07-005",
+      "speaker": 19,
+      "en": "We have to get along with our\nneighbors.",
+      "ar": ""
+    },
+    {
+      "id": "man07-006",
+      "speaker": 19,
+      "en": "I'll try and keep his voice down\na little from now on.",
+      "ar": ""
+    },
+    {
+      "id": "man07-007",
+      "speaker": 20,
+      "en": "Sss...\nFine, I'll be quiet.",
+      "ar": ""
+    },
+    {
+      "id": "man07-008",
+      "speaker": 20,
+      "en": "Sss...\nI'll be quiet.",
+      "ar": ""
+    },
+    {
+      "id": "man07-009",
+      "speaker": 20,
+      "en": "Sss ss ss!\nLet's start the duel!",
+      "ar": ""
+    },
+    {
+      "id": "man07-010",
+      "speaker": 20,
+      "en": "Sss ss ss? \nWhy am I not tagging with Lenny?",
+      "ar": ""
+    },
+    {
+      "id": "man07-011",
+      "speaker": 19,
+      "en": "That's what I should be saying!\nWhy am I teamed with him...",
+      "ar": ""
+    },
+    {
+      "id": "man07-012",
+      "speaker": 20,
+      "en": "Sss...\nI lost...",
+      "ar": ""
+    }
+  ]
+}

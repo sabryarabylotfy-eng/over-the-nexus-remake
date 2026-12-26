@@ -1,0 +1,68 @@
+{
+  "scene": "pit01",
+  "order": 7,
+  "title": "The Pit",
+  "background": "/story/bg72.png",
+  "lines": [
+    {
+      "id": "pit01-001",
+      "speaker": 202,
+      "en": "So this is the pit, eh? Now that\nI'm actually here, I'm starting to\nget a little nervous...",
+      "ar": ""
+    },
+    {
+      "id": "pit01-002",
+      "speaker": 203,
+      "en": "...Toru, just breathe.",
+      "ar": ""
+    },
+    {
+      "id": "pit01-003",
+      "speaker": 202,
+      "en": "...Ahhh!\n0...All right, I feel better now!",
+      "ar": ""
+    },
+    {
+      "id": "pit01-004",
+      "speaker": 203,
+      "en": "... ... ... ...Phew...",
+      "ar": ""
+    },
+    {
+      "id": "pit01-005",
+      "speaker": 202,
+      "en": "Hey, are you nervous too, Misaki?",
+      "ar": ""
+    },
+    {
+      "id": "pit01-006",
+      "speaker": 203,
+      "en": "...A little.",
+      "ar": ""
+    },
+    {
+      "id": "pit01-007",
+      "speaker": 202,
+      "en": "I can't blame you... The first\nmatch is coming up soon.",
+      "ar": ""
+    },
+    {
+      "id": "pit01-008",
+      "speaker": 202,
+      "en": "...Okay, our riding order is ready.\nI'll be going out there first!",
+      "ar": ""
+    },
+    {
+      "id": "pit01-009",
+      "speaker": 203,
+      "en": "...Any reasoning behind that?",
+      "ar": ""
+    },
+    {
+      "id": "pit01-010",
+      "speaker": 202,
+      "en": "And, well...I just can't wait for\nthat long to get out there and do\nmy thing!",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "car01",
+  "order": 33,
+  "title": "Crash Town Card Shop",
+  "background": "/story/bg04.png",
+  "lines": [
+    {
+      "id": "car01-001",
+      "speaker": 155,
+      "en": "...Hey, you there!\nAre you interested in a Rental\nDeck Duel? I know you are!",
+      "ar": ""
+    },
+    {
+      "id": "car01-002",
+      "speaker": 155,
+      "en": "You know about the Rental Deck Duel\nTournament we're about to start,\nright? Of course you do!",
+      "ar": ""
+    },
+    {
+      "id": "car01-003",
+      "speaker": 155,
+      "en": "Actually, one of our participants\nhasn't showed up yet, so we were\nwondering if you'd join instead!",
+      "ar": ""
+    },
+    {
+      "id": "car01-004",
+      "speaker": 155,
+      "en": "...You will? Thank you so much!\nNow we can start the tournament!\nJust tell us your name, please.",
+      "ar": ""
+    },
+    {
+      "id": "car01-005",
+      "speaker": 155,
+      "en": "All right, the tournament is about\nto begin. Everyone meet up at the\ncrossroads.",
+      "ar": ""
+    },
+    {
+      "id": "car01-006",
+      "speaker": 31,
+      "en": "Welcome!\nPlease have a look around.",
+      "ar": ""
+    },
+    {
+      "id": "car01-007",
+      "speaker": 31,
+      "en": "Thank you very much!",
+      "ar": ""
+    },
+    {
+      "id": "car01-008",
+      "speaker": 152,
+      "en": "I indulge my hobby of fortunetelling\nas a side job. Only 50 DP for\na reading. Interested?",
+      "ar": ""
+    },
+    {
+      "id": "car01-009",
+      "speaker": 152,
+      "en": "Very well.\nAllow me to read your fortune...\n... ... ...",
+      "ar": ""
+    },
+    {
+      "id": "car01-010",
+      "speaker": 152,
+      "en": "I see...",
+      "ar": ""
+    },
+    {
+      "id": "car01-011",
+      "speaker": 152,
+      "en": "This is the path you must walk...",
+      "ar": ""
+    },
+    {
+      "id": "car01-012",
+      "speaker": 152,
+      "en": "If you get stuck again, you can\nalways come back for a piece of\nadvice.",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "bad03",
+  "order": 44,
+  "title": "Daidalos Bridge (South)",
+  "background": "/story/bg22.png",
+  "lines": [
+    {
+      "id": "bad03-001",
+      "speaker": 163,
+      "en": "Hey, what do you think you're doing,\nwandering into someone's house\nwithout permission!",
+      "ar": ""
+    },
+    {
+      "id": "bad03-002",
+      "speaker": 163,
+      "en": "Huh? A dude with a bowl cut,\na toothbrush moustache, and a pink\nshirt? I haven't seen him!",
+      "ar": ""
+    },
+    {
+      "id": "bad03-003",
+      "speaker": 163,
+      "en": "Stop accusing me of such stupid\nstuff! Now, get outta here!",
+      "ar": ""
+    },
+    {
+      "id": "bad03-004",
+      "speaker": 163,
+      "en": "If you're not leaving, I guess I'll\nhave to teach you a thing or two\nabout my strength...",
+      "ar": ""
+    },
+    {
+      "id": "bad03-005",
+      "speaker": 204,
+      "en": "Come on now...\nCan you be any more stereotypical?",
+      "ar": ""
+    },
+    {
+      "id": "bad03-006",
+      "speaker": 107,
+      "en": "Anyway, surely, this area's been\ncontrolled by our Team Satisfaction,\neh?",
+      "ar": ""
+    },
+    {
+      "id": "bad03-007",
+      "speaker": 123,
+      "en": "More importantly, we can't let\na villain like him run wild.",
+      "ar": ""
+    },
+    {
+      "id": "bad03-008",
+      "speaker": 164,
+      "en": "Huh?!\nWho are you guys?!",
+      "ar": ""
+    },
+    {
+      "id": "bad03-009",
+      "speaker": 204,
+      "en": "We just introduced ourselves, Team\nSatisfaction. You're not just bad,\nbut stupid too, apparently.",
+      "ar": ""
+    },
+    {
+      "id": "bad03-010",
+      "speaker": 165,
+      "en": "What?!\nWhat the heck is a team\nWhatchamacallit?!",
+      "ar": ""
+    },
+    {
+      "id": "bad03-011",
+      "speaker": 124,
+      "en": "You've never heard of us?\nWell, we're going to have to\nteach you, aren't we?",
+      "ar": ""
+    },
+    {
+      "id": "bad03-012",
+      "speaker": 107,
+      "en": "Hey you! You're chasing the guy\nthat came inside, right? Go on,\nwe got it here!",
+      "ar": ""
+    }
+  ]
+}

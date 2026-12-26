@@ -1,0 +1,80 @@
+{
+  "scene": "min02",
+  "order": 18,
+  "title": "The Mine",
+  "background": "/story/bg79.png",
+  "lines": [
+    {
+      "id": "min02-001",
+      "speaker": 221,
+      "en": "Why are you in Crash Town?",
+      "ar": ""
+    },
+    {
+      "id": "min02-002",
+      "speaker": 221,
+      "en": "I see... Nico and West did...\nI thought maybe they'd already\nleft town...",
+      "ar": ""
+    },
+    {
+      "id": "min02-003",
+      "speaker": 221,
+      "en": "Sorry to cause so much trouble,\nbut now that I'm here, there's\nnothing to do but work.",
+      "ar": ""
+    },
+    {
+      "id": "min02-004",
+      "speaker": 205,
+      "en": "I've found a hole that looks\nlike it will lead outside.\nLet's use it to escape.",
+      "ar": ""
+    },
+    {
+      "id": "min02-005",
+      "speaker": 205,
+      "en": "You come with us, too.",
+      "ar": ""
+    },
+    {
+      "id": "min02-006",
+      "speaker": 221,
+      "en": "You probably can't get out there.\nI've tried many times, but never\nsucceeded.",
+      "ar": ""
+    },
+    {
+      "id": "min02-007",
+      "speaker": 205,
+      "en": "Oh, you came to rescue him?\nWell then, I guess we really\ncan't leave him behind.",
+      "ar": ""
+    },
+    {
+      "id": "min02-008",
+      "speaker": 221,
+      "en": "I decided this is where\nI would die.",
+      "ar": ""
+    },
+    {
+      "id": "min02-009",
+      "speaker": 221,
+      "en": "If you get out safely, tell\nmy kids to leave the town.\nAnd...tell them I'm sorry.",
+      "ar": ""
+    },
+    {
+      "id": "min02-010",
+      "speaker": 211,
+      "en": "(Children...?)",
+      "ar": ""
+    },
+    {
+      "id": "min02-011",
+      "speaker": 205,
+      "en": "Don't you want to see your kids?",
+      "ar": ""
+    },
+    {
+      "id": "min02-012",
+      "speaker": 221,
+      "en": "I want to see them if I could,\nbut I'm so tired.",
+      "ar": ""
+    }
+  ]
+}

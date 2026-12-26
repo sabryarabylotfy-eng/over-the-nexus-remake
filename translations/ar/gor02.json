@@ -1,0 +1,68 @@
+{
+  "scene": "gor02",
+  "order": 53,
+  "title": "The Recreation Room",
+  "background": "/story/bg82.png",
+  "lines": [
+    {
+      "id": "gor02-001",
+      "speaker": 26,
+      "en": "That Guard Robot...\nIt's not gonna go mad again, is it?",
+      "ar": ""
+    },
+    {
+      "id": "gor02-002",
+      "speaker": 26,
+      "en": "A duel challenge must be fought to\nthe very end!",
+      "ar": ""
+    },
+    {
+      "id": "gor02-003",
+      "speaker": 26,
+      "en": "Argh! I wasn't ready for that!",
+      "ar": ""
+    },
+    {
+      "id": "gor02-004",
+      "speaker": 26,
+      "en": "Brave of you to fight me,\nbut this is the result.",
+      "ar": ""
+    },
+    {
+      "id": "gor02-005",
+      "speaker": 26,
+      "en": "Well, the duel's over,\nbut there's no winner.",
+      "ar": ""
+    },
+    {
+      "id": "gor02-006",
+      "speaker": 240,
+      "en": "Chance of escape from this facility.\n... ... ...0%.",
+      "ar": ""
+    },
+    {
+      "id": "gor02-007",
+      "speaker": 240,
+      "en": "Chance of own defeat.\n... ... ...1–99%.",
+      "ar": ""
+    },
+    {
+      "id": "gor02-008",
+      "speaker": 240,
+      "en": "Duels don't often go according to\nstatistics.",
+      "ar": ""
+    },
+    {
+      "id": "gor02-009",
+      "speaker": 240,
+      "en": "This victory was confirmed\n5 minutes ago.",
+      "ar": ""
+    },
+    {
+      "id": "gor02-010",
+      "speaker": 240,
+      "en": "Chance of draw...\nLess than 0.1%.",
+      "ar": ""
+    }
+  ]
+}

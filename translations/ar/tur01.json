@@ -1,0 +1,44 @@
+{
+  "scene": "tur01",
+  "order": 68,
+  "title": "The Detention Centre Corridor",
+  "background": "/story/bg84.png",
+  "lines": [
+    {
+      "id": "tur01-001",
+      "speaker": 151,
+      "en": "I hate it when solitary confinement\ncells are full. It means the\nsentries have to work harder.",
+      "ar": ""
+    },
+    {
+      "id": "tur01-002",
+      "speaker": 151,
+      "en": "Even though you can tag duel here,\nI can't be your partner.\nBear that in mind.",
+      "ar": ""
+    },
+    {
+      "id": "tur01-003",
+      "speaker": 151,
+      "en": "You want to challenge me to\na duel? What's up? Don't have\nenough losses yet?",
+      "ar": ""
+    },
+    {
+      "id": "tur01-004",
+      "speaker": 151,
+      "en": "What's that? Oh, you wanted to lose?\nSorry, my mistake.",
+      "ar": ""
+    },
+    {
+      "id": "tur01-005",
+      "speaker": 151,
+      "en": "Just as you wanted. A gift for you,\none more loss to your total.",
+      "ar": ""
+    },
+    {
+      "id": "tur01-006",
+      "speaker": 151,
+      "en": "What happened? Suddenly decided\nyou didn't want to lose after all?",
+      "ar": ""
+    }
+  ]
+}

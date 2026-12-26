@@ -1,0 +1,74 @@
+{
+  "scene": "krm01",
+  "order": 54,
+  "title": "The Siege Building, 1F East",
+  "background": "/story/bg34.png",
+  "lines": [
+    {
+      "id": "krm01-001",
+      "speaker": 132,
+      "en": "Ugh! What were they doing?!",
+      "ar": ""
+    },
+    {
+      "id": "krm01-002",
+      "speaker": 132,
+      "en": "I suppose you've come to get back\nthose parts, right?",
+      "ar": ""
+    },
+    {
+      "id": "krm01-003",
+      "speaker": 132,
+      "en": "You know, in this town, it's the\nvictims who are to blame. Think of\nit as a lesson and move on.",
+      "ar": ""
+    },
+    {
+      "id": "krm01-004",
+      "speaker": 132,
+      "en": "...Or do you wanna duel with me\nand WIN those parts back?",
+      "ar": ""
+    },
+    {
+      "id": "krm01-005",
+      "speaker": 132,
+      "en": "Okay, are you ready?",
+      "ar": ""
+    },
+    {
+      "id": "krm01-006",
+      "speaker": 132,
+      "en": "A man never goes back on his word.\nI'll return these to you.",
+      "ar": ""
+    },
+    {
+      "id": "krm01-007",
+      "speaker": 132,
+      "en": "What? It's your fault for being\ntricked. It was a good lesson,\nright?",
+      "ar": ""
+    },
+    {
+      "id": "krm01-008",
+      "speaker": 132,
+      "en": "My cards are all messed up,\nso I don't really wanna duel...",
+      "ar": ""
+    },
+    {
+      "id": "krm01-009",
+      "speaker": 132,
+      "en": "Well, are you satisfied?\nNow get outta here.",
+      "ar": ""
+    },
+    {
+      "id": "krm01-010",
+      "speaker": 132,
+      "en": "This is dueling.\nDid you have a good lesson?",
+      "ar": ""
+    },
+    {
+      "id": "krm01-011",
+      "speaker": 132,
+      "en": "What, a draw?\nWhat a boring result.",
+      "ar": ""
+    }
+  ]
+}

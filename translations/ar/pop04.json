@@ -1,0 +1,26 @@
+{
+  "scene": "pop04",
+  "order": 65,
+  "title": "The Secret Entrance",
+  "background": "/story/bg76.png",
+  "lines": [
+    {
+      "id": "pop04-001",
+      "speaker": 300,
+      "en": "The people managed the unstoppable\nflow by dividing it into \"12\".",
+      "ar": ""
+    },
+    {
+      "id": "pop04-002",
+      "speaker": 300,
+      "en": "The path to take is the path at\nhand. Any mistakes shall return\nto the beginning.",
+      "ar": ""
+    },
+    {
+      "id": "pop04-003",
+      "speaker": 300,
+      "en": "9, 0, 3, 0, and finally 12.\nThere you will find a world\nthat defies all reason.",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "bik01",
+  "order": 48,
+  "title": "D-Wheel Shop (Mountain Pass)",
+  "background": "/story/bg05.png",
+  "lines": [
+    {
+      "id": "bik01-001",
+      "speaker": 32,
+      "en": "Welcome.\nTake your time and look around.",
+      "ar": ""
+    },
+    {
+      "id": "bik01-002",
+      "speaker": 32,
+      "en": "Come again.",
+      "ar": ""
+    },
+    {
+      "id": "bik01-003",
+      "speaker": 156,
+      "en": "I'm real big into fortunetelling.\nWanna give it a try? Only 50 DP.",
+      "ar": ""
+    },
+    {
+      "id": "bik01-004",
+      "speaker": 156,
+      "en": "Okay then, let's begin!\nHmmm...",
+      "ar": ""
+    },
+    {
+      "id": "bik01-005",
+      "speaker": 156,
+      "en": "I can see something...",
+      "ar": ""
+    },
+    {
+      "id": "bik01-006",
+      "speaker": 156,
+      "en": "Are you ready to hear your future?",
+      "ar": ""
+    },
+    {
+      "id": "bik01-007",
+      "speaker": 156,
+      "en": "If you're stuck, you should come\nsee me again.",
+      "ar": ""
+    },
+    {
+      "id": "bik01-008",
+      "speaker": 156,
+      "en": "You need more DP than that!\nCome back when you have enough!",
+      "ar": ""
+    },
+    {
+      "id": "bik01-009",
+      "speaker": 156,
+      "en": "Aw, too bad!\nI hope you'll come again sometime.",
+      "ar": ""
+    },
+    {
+      "id": "bik01-010",
+      "speaker": 108,
+      "en": "I'm confident with a Bolger &\nCompany Duel Runner!",
+      "ar": ""
+    },
+    {
+      "id": "bik01-011",
+      "speaker": 108,
+      "en": "The Duel Runner shop that was \nat the mountain pass moved here!",
+      "ar": ""
+    },
+    {
+      "id": "bik01-012",
+      "speaker": 108,
+      "en": "Do you use a race simulator?\nThey're great and let you do a lot!",
+      "ar": ""
+    }
+  ]
+}

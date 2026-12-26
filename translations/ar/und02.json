@@ -1,0 +1,80 @@
+{
+  "scene": "und02",
+  "order": 29,
+  "title": "Underground Duel Arena",
+  "background": "/story/bg14.png",
+  "lines": [
+    {
+      "id": "und02-001",
+      "speaker": 29,
+      "en": "Duel Runner parts?\nHow would I know?!",
+      "ar": ""
+    },
+    {
+      "id": "und02-002",
+      "speaker": 29,
+      "en": "Everything around here was\nthrown out by someone.",
+      "ar": ""
+    },
+    {
+      "id": "und02-003",
+      "speaker": 29,
+      "en": "If you find something you can use,\nI'm sure you can take it.",
+      "ar": ""
+    },
+    {
+      "id": "und02-004",
+      "speaker": 29,
+      "en": "Oh, don't waste time thanking me.\nI'm not interested! Now, go away!",
+      "ar": ""
+    },
+    {
+      "id": "und02-005",
+      "speaker": 300,
+      "en": "There's a dull light emitting from\nthe shadow of the box.",
+      "ar": ""
+    },
+    {
+      "id": "und02-006",
+      "speaker": 68,
+      "en": "Oh wow, what cool clothes.\nI think they'd suit me, too...",
+      "ar": ""
+    },
+    {
+      "id": "und02-007",
+      "speaker": 29,
+      "en": "What are you talking about?!\nYou're a century too early to\nbe thinking about your looks!",
+      "ar": ""
+    },
+    {
+      "id": "und02-008",
+      "speaker": 68,
+      "en": "Ahhh...I'll...just carry on in\nthese clothes...",
+      "ar": ""
+    },
+    {
+      "id": "und02-009",
+      "speaker": 68,
+      "en": "I really don't think I suit\nthe whole underground dueling\nscene...",
+      "ar": ""
+    },
+    {
+      "id": "und02-010",
+      "speaker": 68,
+      "en": "I don't mind losing duels.\nI find meaning in the duel itself.",
+      "ar": ""
+    },
+    {
+      "id": "und02-011",
+      "speaker": 68,
+      "en": "It's a duel!\nI-I won't lose!",
+      "ar": ""
+    },
+    {
+      "id": "und02-012",
+      "speaker": 29,
+      "en": "Great, it's a duel.\nCome on, Corse, let's get ready.",
+      "ar": ""
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "scene": "nbd01",
+  "order": 59,
+  "title": "New Daidalos Bridge (North)",
+  "background": "/story/bg68.png",
+  "lines": [
+    {
+      "id": "nbd01-001",
+      "speaker": 138,
+      "en": "Oh, Crow!",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-002",
+      "speaker": 207,
+      "en": "Hey, how are you doing?",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-003",
+      "speaker": 138,
+      "en": "Just fine as always!\nI'm even stronger than you now,\nCrow.",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-004",
+      "speaker": 207,
+      "en": "Oh, well, that's amazing.\nI'll have to put that to the test.",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-005",
+      "speaker": 138,
+      "en": "Just what I wanted!",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-006",
+      "speaker": 138,
+      "en": "Yeah!\nI won!",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-007",
+      "speaker": 207,
+      "en": "Ugh.\nWhat was that...?",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-008",
+      "speaker": 138,
+      "en": "Teehee! I told you so!",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-009",
+      "speaker": 138,
+      "en": "Come back here from time to time,\nand I'll give you special training!",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-010",
+      "speaker": 207,
+      "en": "Hehe.\nYes, ma'am!",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-011",
+      "speaker": 138,
+      "en": "I want to see how Crow is,\nso I want you to bring him here.",
+      "ar": ""
+    },
+    {
+      "id": "nbd01-012",
+      "speaker": 138,
+      "en": "Thank you very much.",
+      "ar": ""
+    }
+  ]
+}

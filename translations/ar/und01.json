@@ -1,0 +1,80 @@
+{
+  "scene": "und01",
+  "order": 28,
+  "title": "Underground Duel Arena, Entrance",
+  "background": "/story/bg34.png",
+  "lines": [
+    {
+      "id": "und01-001",
+      "speaker": 67,
+      "en": "Darling!",
+      "ar": ""
+    },
+    {
+      "id": "und01-002",
+      "speaker": 104,
+      "en": "What is it, Angie?",
+      "ar": ""
+    },
+    {
+      "id": "und01-003",
+      "speaker": 67,
+      "en": "Oh?\nDidn't a pair come through here?",
+      "ar": ""
+    },
+    {
+      "id": "und01-004",
+      "speaker": 104,
+      "en": "Oh, yeah, they came. They made\nsome kind of clumsy duel challenge.\nIt's no big deal.",
+      "ar": ""
+    },
+    {
+      "id": "und01-005",
+      "speaker": 67,
+      "en": "Oh, darling, you're amazing!\nI could fall in love with you\nall over again!",
+      "ar": ""
+    },
+    {
+      "id": "und01-006",
+      "speaker": 104,
+      "en": "It was nothing.",
+      "ar": ""
+    },
+    {
+      "id": "und01-007",
+      "speaker": 104,
+      "en": "From what I heard, you protected\nAngie, right? Here's a token of\nmy appreciation. Please take it.",
+      "ar": ""
+    },
+    {
+      "id": "und01-008",
+      "speaker": 104,
+      "en": "I made them promise never to\nstalk you again, so you can\nwalk around without fear.",
+      "ar": ""
+    },
+    {
+      "id": "und01-009",
+      "speaker": 67,
+      "en": "Oh, darling, thank you!\nNow then, I'll be back soon!",
+      "ar": ""
+    },
+    {
+      "id": "und01-010",
+      "speaker": 104,
+      "en": "A coffee discount ticket...?\nI could take Angie.",
+      "ar": ""
+    },
+    {
+      "id": "und01-011",
+      "speaker": 67,
+      "en": "Yay!\nA coffee date with my darling!",
+      "ar": ""
+    },
+    {
+      "id": "und01-012",
+      "speaker": 104,
+      "en": "Angie is just like a goddess.\nI'll look out for her my whole life.",
+      "ar": ""
+    }
+  ]
+}

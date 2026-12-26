@@ -1,0 +1,80 @@
+{
+  "scene": "crs01",
+  "order": 3,
+  "title": "Crash Town, South Gate",
+  "background": "/story/bg62.png",
+  "lines": [
+    {
+      "id": "crs01-001",
+      "speaker": 205,
+      "en": "Leave this one to me!\nHurry up and get to the kids!",
+      "ar": ""
+    },
+    {
+      "id": "crs01-002",
+      "speaker": 166,
+      "en": "Hehe, don't worry... You'll all\nbe taken care of sooner or later!",
+      "ar": ""
+    },
+    {
+      "id": "crs01-003",
+      "speaker": 219,
+      "en": "Come on, Nico, quit being so slow\nand lazy!",
+      "ar": ""
+    },
+    {
+      "id": "crs01-004",
+      "speaker": 220,
+      "en": "I can't help it. You're too fast!\nYou're gonna fall down and hurt\nyourself someday, you know.",
+      "ar": ""
+    },
+    {
+      "id": "crs01-005",
+      "speaker": 219,
+      "en": "Heh, I'm not a little kid,\nso I think I'll be okay.",
+      "ar": ""
+    },
+    {
+      "id": "crs01-006",
+      "speaker": 219,
+      "en": "...Oh yeah!\nToday's the day that the card shop\nis finally going to open!",
+      "ar": ""
+    },
+    {
+      "id": "crs01-007",
+      "speaker": 219,
+      "en": "I can't just stand around here and\nwait like this... I'm gonna go ahead\nand go back to our hideout!",
+      "ar": ""
+    },
+    {
+      "id": "crs01-008",
+      "speaker": 220,
+      "en": "Sigh... After I just told him\nit's dangerous to be running around\nlike that...",
+      "ar": ""
+    },
+    {
+      "id": "crs01-009",
+      "speaker": 220,
+      "en": "You should come with us! We'll be\nat our hideout in the mountain north\nof the crossroads.",
+      "ar": ""
+    },
+    {
+      "id": "crs01-010",
+      "speaker": 110,
+      "en": "Hey, you from around here?\nWhere's the card shop?",
+      "ar": ""
+    },
+    {
+      "id": "crs01-011",
+      "speaker": 110,
+      "en": "I'm entered in the Rental Deck\nDuel Tournament, so I'm in town\nto compete.",
+      "ar": ""
+    },
+    {
+      "id": "crs01-012",
+      "speaker": 110,
+      "en": "...What?! It's over already?!\nAnd YOU filled in for me?!",
+      "ar": ""
+    }
+  ]
+}

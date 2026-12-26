@@ -1,0 +1,526 @@
+{
+  "source": "app/public/story.json",
+  "language": "ar",
+  "scene_count": 74,
+  "line_count": 798,
+  "scenes": [
+    {
+      "id": "dae05",
+      "order": 1,
+      "file": "ar/dae05.json",
+      "title": "The Boost Output Program",
+      "lines": 11
+    },
+    {
+      "id": "bad01",
+      "order": 2,
+      "file": "ar/bad01.json",
+      "title": "Crash Town",
+      "lines": 12
+    },
+    {
+      "id": "crs01",
+      "order": 3,
+      "file": "ar/crs01.json",
+      "title": "Crash Town, South Gate",
+      "lines": 12
+    },
+    {
+      "id": "hom01",
+      "order": 4,
+      "file": "ar/hom01.json",
+      "title": "Home",
+      "lines": 12
+    },
+    {
+      "id": "bad02",
+      "order": 5,
+      "file": "ar/bad02.json",
+      "title": "The B.A.D. Area",
+      "lines": 12
+    },
+    {
+      "id": "std01",
+      "order": 6,
+      "file": "ar/std01.json",
+      "title": "The WRGP Begins",
+      "lines": 12
+    },
+    {
+      "id": "pit01",
+      "order": 7,
+      "file": "ar/pit01.json",
+      "title": "The Pit",
+      "lines": 10
+    },
+    {
+      "id": "std04",
+      "order": 8,
+      "file": "ar/std04.json",
+      "title": "The First Corner",
+      "lines": 12
+    },
+    {
+      "id": "sta01",
+      "order": 9,
+      "file": "ar/sta01.json",
+      "title": "After the Race",
+      "lines": 12
+    },
+    {
+      "id": "sta02",
+      "order": 10,
+      "file": "ar/sta02.json",
+      "title": "The Waiting Room",
+      "lines": 12
+    },
+    {
+      "id": "lan01",
+      "order": 11,
+      "file": "ar/lan01.json",
+      "title": "The Duel Lane",
+      "lines": 12
+    },
+    {
+      "id": "lan02",
+      "order": 12,
+      "file": "ar/lan02.json",
+      "title": "The Monument",
+      "lines": 12
+    },
+    {
+      "id": "std03",
+      "order": 13,
+      "file": "ar/std03.json",
+      "title": "The Opening Ceremony",
+      "lines": 12
+    },
+    {
+      "id": "sta05",
+      "order": 14,
+      "file": "ar/sta05.json",
+      "title": "Questions",
+      "lines": 12
+    },
+    {
+      "id": "pit03",
+      "order": 15,
+      "file": "ar/pit03.json",
+      "title": "The East Pit",
+      "lines": 12
+    },
+    {
+      "id": "kch01",
+      "order": 16,
+      "file": "ar/kch01.json",
+      "title": "Crash Town, Secret Base",
+      "lines": 12
+    },
+    {
+      "id": "crs02",
+      "order": 17,
+      "file": "ar/crs02.json",
+      "title": "The Crossroads",
+      "lines": 12
+    },
+    {
+      "id": "min02",
+      "order": 18,
+      "file": "ar/min02.json",
+      "title": "The Mine",
+      "lines": 12
+    },
+    {
+      "id": "pop02",
+      "order": 19,
+      "file": "ar/pop02.json",
+      "title": "The Clock Shop",
+      "lines": 12
+    },
+    {
+      "id": "hom03",
+      "order": 20,
+      "file": "ar/hom03.json",
+      "title": "The Hidden Room",
+      "lines": 12
+    },
+    {
+      "id": "wht01",
+      "order": 21,
+      "file": "ar/wht01.json",
+      "title": "White Space",
+      "lines": 12
+    },
+    {
+      "id": "crs03",
+      "order": 22,
+      "file": "ar/crs03.json",
+      "title": "Crash Town, North Gate",
+      "lines": 12
+    },
+    {
+      "id": "bar01",
+      "order": 23,
+      "file": "ar/bar01.json",
+      "title": "Bootleg",
+      "lines": 12
+    },
+    {
+      "id": "man03",
+      "order": 24,
+      "file": "ar/man03.json",
+      "title": "Blister's Room",
+      "lines": 12
+    },
+    {
+      "id": "man10",
+      "order": 25,
+      "file": "ar/man10.json",
+      "title": "Your Room",
+      "lines": 12
+    },
+    {
+      "id": "dae03",
+      "order": 26,
+      "file": "ar/dae03.json",
+      "title": "Daimon Area, Centre",
+      "lines": 12
+    },
+    {
+      "id": "dae04",
+      "order": 27,
+      "file": "ar/dae04.json",
+      "title": "Daimon Area, Underground Entrance",
+      "lines": 12
+    },
+    {
+      "id": "und01",
+      "order": 28,
+      "file": "ar/und01.json",
+      "title": "Underground Duel Arena, Entrance",
+      "lines": 12
+    },
+    {
+      "id": "und02",
+      "order": 29,
+      "file": "ar/und02.json",
+      "title": "Underground Duel Arena",
+      "lines": 12
+    },
+    {
+      "id": "tow04",
+      "order": 30,
+      "file": "ar/tow04.json",
+      "title": "New Highway Entrance",
+      "lines": 12
+    },
+    {
+      "id": "pss01",
+      "order": 31,
+      "file": "ar/pss01.json",
+      "title": "The Drive-In",
+      "lines": 12
+    },
+    {
+      "id": "scg01",
+      "order": 32,
+      "file": "ar/scg01.json",
+      "title": "Outside the Security Vault",
+      "lines": 12
+    },
+    {
+      "id": "car01",
+      "order": 33,
+      "file": "ar/car01.json",
+      "title": "Crash Town Card Shop",
+      "lines": 12
+    },
+    {
+      "id": "pop01",
+      "order": 34,
+      "file": "ar/pop01.json",
+      "title": "Fountain Square",
+      "lines": 12
+    },
+    {
+      "id": "min01",
+      "order": 35,
+      "file": "ar/min01.json",
+      "title": "Mine Entrance",
+      "lines": 12
+    },
+    {
+      "id": "min03",
+      "order": 36,
+      "file": "ar/min03.json",
+      "title": "Mine Trolley Yard",
+      "lines": 12
+    },
+    {
+      "id": "hom02",
+      "order": 37,
+      "file": "ar/hom02.json",
+      "title": "Crash Town, Friend's House",
+      "lines": 12
+    },
+    {
+      "id": "skb01",
+      "order": 38,
+      "file": "ar/skb01.json",
+      "title": "Crash Town, Saloon (West)",
+      "lines": 12
+    },
+    {
+      "id": "skb02",
+      "order": 39,
+      "file": "ar/skb02.json",
+      "title": "Crash Town, Saloon (East)",
+      "lines": 6
+    },
+    {
+      "id": "crs04",
+      "order": 40,
+      "file": "ar/crs04.json",
+      "title": "Crash Town, West Gate",
+      "lines": 6
+    },
+    {
+      "id": "crs05",
+      "order": 41,
+      "file": "ar/crs05.json",
+      "title": "Crash Town, East Gate",
+      "lines": 11
+    },
+    {
+      "id": "flw01",
+      "order": 42,
+      "file": "ar/flw01.json",
+      "title": "Crash Town, Flower Shop",
+      "lines": 6
+    },
+    {
+      "id": "car02",
+      "order": 43,
+      "file": "ar/car02.json",
+      "title": "Card Shop (Daimon)",
+      "lines": 12
+    },
+    {
+      "id": "bad03",
+      "order": 44,
+      "file": "ar/bad03.json",
+      "title": "Daidalos Bridge (South)",
+      "lines": 12
+    },
+    {
+      "id": "bad04",
+      "order": 45,
+      "file": "ar/bad04.json",
+      "title": "Bowling Alley Ruins",
+      "lines": 12
+    },
+    {
+      "id": "bad09",
+      "order": 46,
+      "file": "ar/bad09.json",
+      "title": "The Dead End",
+      "lines": 12
+    },
+    {
+      "id": "bad10",
+      "order": 47,
+      "file": "ar/bad10.json",
+      "title": "The Fake D-Wheel Shop",
+      "lines": 12
+    },
+    {
+      "id": "bik01",
+      "order": 48,
+      "file": "ar/bik01.json",
+      "title": "D-Wheel Shop (Mountain Pass)",
+      "lines": 12
+    },
+    {
+      "id": "bik02",
+      "order": 49,
+      "file": "ar/bik02.json",
+      "title": "D-Wheel Shop (Daimon)",
+      "lines": 12
+    },
+    {
+      "id": "crt01",
+      "order": 50,
+      "file": "ar/crt01.json",
+      "title": "The Crater",
+      "lines": 1
+    },
+    {
+      "id": "dae02",
+      "order": 51,
+      "file": "ar/dae02.json",
+      "title": "Daimon Area, West Street",
+      "lines": 12
+    },
+    {
+      "id": "emp01",
+      "order": 52,
+      "file": "ar/emp01.json",
+      "title": "The Emperor's Room",
+      "lines": 12
+    },
+    {
+      "id": "gor02",
+      "order": 53,
+      "file": "ar/gor02.json",
+      "title": "The Recreation Room",
+      "lines": 10
+    },
+    {
+      "id": "krm01",
+      "order": 54,
+      "file": "ar/krm01.json",
+      "title": "The Siege Building, 1F East",
+      "lines": 11
+    },
+    {
+      "id": "lan03",
+      "order": 55,
+      "file": "ar/lan03.json",
+      "title": "Neo Domino, Duel Lane",
+      "lines": 12
+    },
+    {
+      "id": "man05",
+      "order": 56,
+      "file": "ar/man05.json",
+      "title": "Apartment, 3F Corridor",
+      "lines": 12
+    },
+    {
+      "id": "man07",
+      "order": 57,
+      "file": "ar/man07.json",
+      "title": "Apartment, Shizaki-Dojima's Room",
+      "lines": 12
+    },
+    {
+      "id": "man09",
+      "order": 58,
+      "file": "ar/man09.json",
+      "title": "Apartment, The Heartbreak Room",
+      "lines": 12
+    },
+    {
+      "id": "nbd01",
+      "order": 59,
+      "file": "ar/nbd01.json",
+      "title": "New Daidalos Bridge (North)",
+      "lines": 12
+    },
+    {
+      "id": "nbd02",
+      "order": 60,
+      "file": "ar/nbd02.json",
+      "title": "B.A.D. Area Entrance (Rebuilt)",
+      "lines": 9
+    },
+    {
+      "id": "nbd03",
+      "order": 61,
+      "file": "ar/nbd03.json",
+      "title": "New Daidalos Bridge (South)",
+      "lines": 5
+    },
+    {
+      "id": "nbd04",
+      "order": 62,
+      "file": "ar/nbd04.json",
+      "title": "Bowling Alley Ruins (Rebuilt)",
+      "lines": 12
+    },
+    {
+      "id": "pit02",
+      "order": 63,
+      "file": "ar/pit02.json",
+      "title": "The West Pit",
+      "lines": 12
+    },
+    {
+      "id": "pop03",
+      "order": 64,
+      "file": "ar/pop03.json",
+      "title": "The Clock Shop, Back Door",
+      "lines": 12
+    },
+    {
+      "id": "pop04",
+      "order": 65,
+      "file": "ar/pop04.json",
+      "title": "The Secret Entrance",
+      "lines": 3
+    },
+    {
+      "id": "por01",
+      "order": 66,
+      "file": "ar/por01.json",
+      "title": "Satellite Transport Port",
+      "lines": 12
+    },
+    {
+      "id": "spi07",
+      "order": 67,
+      "file": "ar/spi07.json",
+      "title": "Deep in the Poyal Forest",
+      "lines": 12
+    },
+    {
+      "id": "tur01",
+      "order": 68,
+      "file": "ar/tur01.json",
+      "title": "The Detention Centre Corridor",
+      "lines": 6
+    },
+    {
+      "id": "gor01",
+      "order": 69,
+      "file": "ar/gor01.json",
+      "title": "Before the Facility",
+      "lines": 12
+    },
+    {
+      "id": "dok01",
+      "order": 70,
+      "file": "ar/dok01.json",
+      "title": "The Detention Block",
+      "lines": 12
+    },
+    {
+      "id": "dok02",
+      "order": 71,
+      "file": "ar/dok02.json",
+      "title": "Detention Block 2",
+      "lines": 5
+    },
+    {
+      "id": "dok03",
+      "order": 72,
+      "file": "ar/dok03.json",
+      "title": "Detention Block 3",
+      "lines": 5
+    },
+    {
+      "id": "dok04",
+      "order": 73,
+      "file": "ar/dok04.json",
+      "title": "Detention Block 4",
+      "lines": 4
+    },
+    {
+      "id": "dok05",
+      "order": 74,
+      "file": "ar/dok05.json",
+      "title": "Detention Block 5",
+      "lines": 5
+    }
+  ]
+}

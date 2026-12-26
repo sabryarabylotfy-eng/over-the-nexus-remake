@@ -1,0 +1,32 @@
+{
+  "scene": "dok04",
+  "order": 73,
+  "title": "Detention Block 4",
+  "background": "/story/bg84.png",
+  "lines": [
+    {
+      "id": "dok04-001",
+      "speaker": 216,
+      "en": "What? You want to help me\nescape from here?",
+      "ar": ""
+    },
+    {
+      "id": "dok04-002",
+      "speaker": 216,
+      "en": "All right then. Why don't you show\nme what you're made of?",
+      "ar": ""
+    },
+    {
+      "id": "dok04-003",
+      "speaker": 216,
+      "en": "How could I lose?!",
+      "ar": ""
+    },
+    {
+      "id": "dok04-004",
+      "speaker": 216,
+      "en": "You don't deserve to be called\n\"Master\". Go brush up on your\nskills and come back later.",
+      "ar": ""
+    }
+  ]
+}

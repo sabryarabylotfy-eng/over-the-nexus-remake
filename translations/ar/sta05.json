@@ -1,0 +1,80 @@
+{
+  "scene": "sta05",
+  "order": 14,
+  "title": "Questions",
+  "background": "/story/bg38.png",
+  "lines": [
+    {
+      "id": "sta05-001",
+      "speaker": 23,
+      "en": "Let me ask you a few questions.\nDo you know of a woman by the name\nof Sherry LeBlanc?",
+      "ar": ""
+    },
+    {
+      "id": "sta05-002",
+      "speaker": 23,
+      "en": "...You do? I have heard that she\nis going around acting as if she\nwere a knight.",
+      "ar": ""
+    },
+    {
+      "id": "sta05-003",
+      "speaker": 23,
+      "en": "So I felt like I needed to go and\nteach her a thing or two about what\nit means to be a real knight.",
+      "ar": ""
+    },
+    {
+      "id": "sta05-004",
+      "speaker": 23,
+      "en": "Could you take me to her?",
+      "ar": ""
+    },
+    {
+      "id": "sta05-005",
+      "speaker": 23,
+      "en": "Ah, has my time for revenge finally\ncome?",
+      "ar": ""
+    },
+    {
+      "id": "sta05-006",
+      "speaker": 23,
+      "en": "Hm? So you will take me to see this\nSherry LeBlanc?",
+      "ar": ""
+    },
+    {
+      "id": "sta05-007",
+      "speaker": 23,
+      "en": "To Sherry!",
+      "ar": ""
+    },
+    {
+      "id": "sta05-008",
+      "speaker": 23,
+      "en": "Great! Let's head out.",
+      "ar": ""
+    },
+    {
+      "id": "sta05-009",
+      "speaker": 23,
+      "en": "Very well, then. I will wait.",
+      "ar": ""
+    },
+    {
+      "id": "sta05-010",
+      "speaker": 23,
+      "en": "Ah, I understand.\nSorry to bother you.",
+      "ar": ""
+    },
+    {
+      "id": "sta05-011",
+      "speaker": 23,
+      "en": "I may have lost, but I still won't\naccept your knighthood!",
+      "ar": ""
+    },
+    {
+      "id": "sta05-012",
+      "speaker": 23,
+      "en": "I have to get my revenge.",
+      "ar": ""
+    }
+  ]
+}

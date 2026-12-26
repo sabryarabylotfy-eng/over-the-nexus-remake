@@ -1,0 +1,80 @@
+{
+  "scene": "skb01",
+  "order": 38,
+  "title": "Crash Town, Saloon (West)",
+  "background": "/story/bg63.png",
+  "lines": [
+    {
+      "id": "skb01-001",
+      "speaker": 238,
+      "en": "What do you want?",
+      "ar": ""
+    },
+    {
+      "id": "skb01-002",
+      "speaker": 238,
+      "en": "...Huh? You want to see Malcolm?\nSorry, but nobody can just waltz in\nand see our boss that easily.",
+      "ar": ""
+    },
+    {
+      "id": "skb01-003",
+      "speaker": 238,
+      "en": "The boss is busy getting ready for\nour daily duels against the Ramon\nGroup.",
+      "ar": ""
+    },
+    {
+      "id": "skb01-004",
+      "speaker": 238,
+      "en": "But hey...if you can beat me in\na duel, then I guess I could let\nyou meet with him.",
+      "ar": ""
+    },
+    {
+      "id": "skb01-005",
+      "speaker": 238,
+      "en": "All right, if you wanna meet with\nthe boss, then you better beat me.",
+      "ar": ""
+    },
+    {
+      "id": "skb01-006",
+      "speaker": 238,
+      "en": "I can't believe you actually beat\nme... All right, a promise is a\npromise. You can see Malcolm.",
+      "ar": ""
+    },
+    {
+      "id": "skb01-007",
+      "speaker": 238,
+      "en": "...But it looks like we don't even\nhave to worry about that anymore.",
+      "ar": ""
+    },
+    {
+      "id": "skb01-008",
+      "speaker": 216,
+      "en": "You're pretty good.",
+      "ar": ""
+    },
+    {
+      "id": "skb01-009",
+      "speaker": 216,
+      "en": "So, you wanted to see me?",
+      "ar": ""
+    },
+    {
+      "id": "skb01-010",
+      "speaker": 216,
+      "en": "Wait. Before you say anything and\nbefore I'll listen...you'll have\nto beat me in a duel.",
+      "ar": ""
+    },
+    {
+      "id": "skb01-011",
+      "speaker": 238,
+      "en": "Sorry pal, if that's all you've\ngot, then I can't let you meet\nwith Malcolm.",
+      "ar": ""
+    },
+    {
+      "id": "skb01-012",
+      "speaker": 238,
+      "en": "Why don't you come back and try\nagain after you've trained a little\nharder?",
+      "ar": ""
+    }
+  ]
+}

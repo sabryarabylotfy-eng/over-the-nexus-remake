@@ -1,0 +1,80 @@
+{
+  "scene": "man05",
+  "order": 56,
+  "title": "Apartment, 3F Corridor",
+  "background": "/story/bg40.png",
+  "lines": [
+    {
+      "id": "man05-001",
+      "speaker": 7,
+      "en": "Who are you? This is mine and\nmy friends' floor. You can't\njust come in.",
+      "ar": ""
+    },
+    {
+      "id": "man05-002",
+      "speaker": 7,
+      "en": "...What? You want to investigate\nsome strange noises?",
+      "ar": ""
+    },
+    {
+      "id": "man05-003",
+      "speaker": 7,
+      "en": "We're still not gonna just let\nyou on our floor for that.",
+      "ar": ""
+    },
+    {
+      "id": "man05-004",
+      "speaker": 7,
+      "en": "If you want to go past here,\nyou have to get past us!",
+      "ar": ""
+    },
+    {
+      "id": "man05-005",
+      "speaker": 7,
+      "en": "Don't think you can beat me!\nI'm from the City!",
+      "ar": ""
+    },
+    {
+      "id": "man05-006",
+      "speaker": 7,
+      "en": "Doesn't matter how many times\nyou try. You'll never beat me.\nI'm from the City.",
+      "ar": ""
+    },
+    {
+      "id": "man05-007",
+      "speaker": 7,
+      "en": "I haven't heard any strange noises.",
+      "ar": ""
+    },
+    {
+      "id": "man05-008",
+      "speaker": 7,
+      "en": "What? I lost?\nBut I'm from the City!",
+      "ar": ""
+    },
+    {
+      "id": "man05-009",
+      "speaker": 7,
+      "en": "All right, you can go.\nI gave my word.",
+      "ar": ""
+    },
+    {
+      "id": "man05-010",
+      "speaker": 7,
+      "en": "But I've never heard any strange \nnoises.",
+      "ar": ""
+    },
+    {
+      "id": "man05-011",
+      "speaker": 7,
+      "en": "Is that all you got? You'll have to\ntry better than that.",
+      "ar": ""
+    },
+    {
+      "id": "man05-012",
+      "speaker": 7,
+      "en": "A draw!\nOh well, you still didn't beat me,\nso you still can't go in.",
+      "ar": ""
+    }
+  ]
+}
