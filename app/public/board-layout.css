@@ -219,3 +219,27 @@ html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 1
   left: 4px; right: auto; bottom: 4px; top: auto;
   transform: rotate(-90deg);
 }
+
+/* ── board background ──────────────────────────────────────────────────────
+   A piece of art or a short clip behind the board, chosen by character key from
+   themes/bg/. The layer sits behind everything and stays transparent when no art
+   exists for the key, so a build with no backgrounds looks exactly as it does
+   now. --bg-dim is the wash that keeps the board readable over any picture; set
+   it to 0 if an artist asks for the art untouched. */
+#board-bg {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity .4s ease;
+  background: #02030a;
+}
+#board-bg[data-on="1"] { opacity: 1; }
+#board-bg video, #board-bg img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+#board-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(2, 3, 10, var(--bg-dim, 0.42));
+}
+/* everything the board draws sits above the background */
+#stage { z-index: 1; }

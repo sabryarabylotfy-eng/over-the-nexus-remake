@@ -26,6 +26,11 @@ function startTheme() {
 ['pointerdown', 'keydown'].forEach(ev =>
   window.addEventListener(ev, startTheme, { once: true, passive: true }));
 
+// The board's background follows the same key as the music: the opponent's own
+// art if themes/bg has it, default.<ext> if it does not, and nothing at all if
+// neither exists - in which case the board keeps the look it already has.
+if (window.OVNBg) window.OVNBg.start(OPPONENT_KEY);
+
 let cards = {};
 let view = null;
 let picked = [];       // indices picked for a multi-card prompt
