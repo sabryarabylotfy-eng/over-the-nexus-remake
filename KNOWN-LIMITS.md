@@ -270,10 +270,31 @@ What is measured, over all 992 `.lznsbca` in the tree:
   candidate object table in `cha_m01` sits at an odd byte offset. A fixed struct
   cannot do either.
 
-That points at the body being packed rather than a plain struct - the NNS G3D
-chunk form with a flags byte, a dictionary and a token stream - and that is where
-the next attempt goes, not another hunt for a struct offset. Until it is read,
-nothing is sampled and no character animates.
+That points at the body being packed rather than a plain struct, and that is
+where the next attempt goes, not another hunt for a struct offset.
+
+### Attempts made against the JNT0 body, and what the bytes did
+
+1. Struct at every byte offset 0..68 of the body, 109 files, accepting a reading
+   only when the object-offset array that follows is increasing, inside the chunk
+   and the right length. Nothing qualified once.
+2. The body read as an LZ10 or LZ11 stream starting at every offset 0..64
+   (`cha_m01`, `cam_loop_ani`, `arrow`, `cha_dami`): no offset decompresses to
+   anything that starts with a chunk magic, so the body is not LZ.
+3. The one plausible object table - increasing u16 offsets in `cha_m01` at chunk
+   offset 0x51 (an odd offset, which a fixed struct cannot produce) - parsed with
+   apicula's per-object curve layout: every record overran or undershot the next
+   entry (object 0 at 0x5c parsed to 0x98 against a next entry of 0x6c), so that
+   table is either not the object table or the per-object layout differs too.
+4. What the bytes contain: fragments of the strings that belong in an animation -
+   `cha_m01` and `arrow` appear at odd offsets in their own bodies, and the byte
+   pairs of `J\0AC` and `JNT0` recur inside the data. That is what a packed body
+   holding literals looks like, and it is why reading it as a struct cannot work.
+
+So the next attempt is a packed reader - dictionary plus token stream, the NNS G3D
+chunk form - and the test for success is simple: the body decompresses to
+something that starts with a chunk magic. Until then nothing is sampled and no
+character animates.
 
 ## Character models - what is built
 
