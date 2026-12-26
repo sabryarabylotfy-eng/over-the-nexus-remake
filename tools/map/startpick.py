@@ -1,0 +1,120 @@
+"""Pick a map's opening spot by measuring the map, not by guessing.
+
+For every walkable cell this measures how much open walkable ground runs from it
+in each of the four directions, and how much room the camera's own view needs
+behind and around it before it would see past the edge of the map. The best cell
+is the one with the most open ground whose whole view footprint still lands
+inside the map.
+
+    python3 startpick.py app/public/map/crs01-walk.json [--top 5] [--cam 78,50]
+
+The numbers printed are what the choice is made on: open ground in cells to the
+north, south, east and west, the shortest of the four, and how far the view's
+ground footprint reaches past each side of the map (negative means inside).
+"""
+import sys, json, argparse, math
+import numpy as np
+
+
+def look_at(eye, target, up=(0, 1, 0)):
+    eye = np.asarray(eye, float)
+    target = np.asarray(target, float)
+    z = target - eye
+    z /= np.linalg.norm(z)
+    x = np.cross(up, z)
+    x /= np.linalg.norm(x)
+    y = np.cross(z, x)
+    m = np.eye(4)
+    m[0, :3], m[1, :3], m[2, :3] = x, y, z
+    m[0, 3], m[1, 3], m[2, 3] = -x @ eye, -y @ eye, -z @ eye
+    return m
+
+
+def perspective(fovy_deg, aspect, near, far):
+    f = 1.0 / math.tan(math.radians(fovy_deg) / 2)
+    m = np.zeros((4, 4))
+    m[0, 0] = f / aspect
+    m[1, 1] = f
+    m[2, 2] = (far + near) / (near - far)
+    m[2, 3] = (2 * far * near) / (near - far)
+    m[3, 2] = -1
+    return m
+
+
+def footprint(px, pz, dist, height, aim, fov=44.0, aspect=1.6):
+    """Where the camera's four corner rays meet the ground plane, in world xz."""
+    eye = np.array([px, height, pz + dist], float)
+    target = np.array([px, aim, pz], float)
+    vp = perspective(fov, aspect, 1, 1400) @ look_at(eye, target)
+    inv = np.linalg.inv(vp)
+    out = []
+    for u in (-1, 1):
+        for v in (-1, 1):
+            p = inv @ np.array([u, v, 1.0, 1.0])
+            p /= p[3]
+            d = p[:3] - eye
+            if abs(d[1]) < 1e-9:
+                continue
+            t = -eye[1] / d[1]
+            out.append((eye[0] + d[0] * t, eye[2] + d[2] * t))
+    a = np.array(out)
+    return a[:, 0].min(), a[:, 0].max(), a[:, 1].min(), a[:, 1].max()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('walk_json')
+    ap.add_argument('--top', type=int, default=5)
+    ap.add_argument('--cam', default='78,50', help='dist,height the map uses')
+    ap.add_argument('--cells', type=int, default=3, help='clearance needed around the spot')
+    a = ap.parse_args()
+    dist, height = [float(x) for x in a.cam.split(',')]
+
+    w = json.load(open(a.walk_json))
+    n = w['n']
+    x0, z0 = w['min']
+    x1, z1 = w['max']
+    walk = np.array(w['walk'], bool)
+    sx = (x1 - x0) / n
+    sz = (z1 - z0) / n
+
+    def cell_xz(c, r):
+        return x0 + (c + 0.5) * sx, z0 + (r + 0.5) * sz
+
+    rows = []
+    for r in range(a.cells, n - a.cells):
+        for c in range(a.cells, n - a.cells):
+            if not walk[r, c]:
+                continue
+            if not walk[r - a.cells:r + a.cells + 1, c - a.cells:c + a.cells + 1].all():
+                continue
+            open_n = open_s = open_e = open_w = 0
+            while r - open_n - 1 >= 0 and walk[r - open_n - 1, c]:
+                open_n += 1
+            while r + open_s + 1 < n and walk[r + open_s + 1, c]:
+                open_s += 1
+            while c + open_e + 1 < n and walk[r, c + open_e + 1]:
+                open_e += 1
+            while c - open_w - 1 >= 0 and walk[r, c - open_w - 1]:
+                open_w += 1
+            tight = min(open_n, open_s, open_e, open_w)
+            px, pz = cell_xz(c, r)
+            fx0, fx1, fz0, fz1 = footprint(px, pz, dist, height, 6)
+            over_w = x0 - fx0      # positive means the view reaches past the map
+            over_e = fx1 - x1
+            over_n = z0 - fz0
+            over_s = fz1 - z1
+            spill = max(over_w, over_e, over_n, over_s)
+            rows.append((tight, -spill, c, r, px, pz, open_n, open_s, open_e, open_w, spill))
+
+    rows.sort(reverse=True)
+    print('cells with clearance %d: %d' % (a.cells, len(rows)))
+    print('cam dist %.0f height %.0f' % (dist, height))
+    print('%3s %8s %8s %5s %5s %5s %5s %8s' % ('#', 'x', 'z', 'openN', 'openS', 'openE', 'openW', 'spill'))
+    for i, row in enumerate(rows[:a.top]):
+        tight, negspill, c, r, px, pz, on, os_, oe, ow, spill = row
+        print('%3d %8.1f %8.1f %5d %5d %5d %5d %8.1f' % (i + 1, px, pz, on, os_, oe, ow, spill))
+
+
+if __name__ == '__main__':
+    main()

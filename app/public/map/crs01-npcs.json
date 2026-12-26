@@ -4,8 +4,8 @@
  "npcs": [
   {
    "model": "npc07",
-   "x": -124.23,
-   "z": -47.22,
+   "x": -173.01,
+   "z": 70.03,
    "lines": [
     "Something terrible has happened!",
     "The war between the Malcolm Family\nand the Ramon Group is starting to\nget really serious!",
@@ -14,8 +14,8 @@
   },
   {
    "model": "npc17",
-   "x": 134.3,
-   "z": -63.97,
+   "x": -124.23,
+   "z": 70.03,
    "lines": [
     "I want victory over lots of\ndifferent guys!",
     "It's lots of fun when you're not\njust fighting for yourself.",
@@ -24,8 +24,8 @@
   },
   {
    "model": "npc22",
-   "x": 124.54,
-   "z": 49.09,
+   "x": -192.52,
+   "z": 70.03,
    "lines": [
     "Oh, Toru left? I'm not sure how to\nact without his obnoxiously loud\nvoice around here.",
     "...Don't tell me you want to go\ninto the City and be a turbo\nduelist too now.",
@@ -34,8 +34,8 @@
   },
   {
    "model": "npc24",
-   "x": -16.92,
-   "z": -147.72,
+   "x": -104.72,
+   "z": 70.03,
    "lines": [
     "If you get stuck again, you can\nalways come back for a piece of\nadvice.",
     "You shouldn't go out wandering\naround on your own until things\nsettle down.",
@@ -43,5 +43,9 @@
    ]
   }
  ],
- "title": "Satisfaction Town"
+ "title": "Satisfaction Town",
+ "start": {
+  "x": -148.62,
+  "z": 111.91
+ }
 }

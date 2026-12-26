@@ -182,3 +182,18 @@ game itself uses, without either fault.
 Every capture in the notes was re-taken after this and checked for the two faults
 by eye: an edge of the map visible in frame, and near geometry hanging into the
 frame. Putting a map back to the default is one deleted key in its npcs json.
+
+## How a map's opening spot is chosen
+
+Not by walking out from the middle of the grid: that put crs01's start near the
+map's own boundary, so its edge sat in frame with black beyond it at every
+framing that also showed the street. It is measured. `tools/map/startpick.py`
+reports, for every walkable cell with clearance, how much open walkable ground
+runs north, south, east and west of it, how far it sits from the map's boundary,
+and how far the camera's own view footprint reaches past each side of the map.
+The start is the cell with the most room that is not against the boundary, and it
+is checked on a capture for the two faults before it is kept.
+
+crs01's chosen spot is (-148.6, 111.9): 15 cells open north, 16 south, 44 east,
+16 west, 69 units from the nearest boundary. Its four townsfolk are placed around
+it the same way as on bad01 and bad02.
