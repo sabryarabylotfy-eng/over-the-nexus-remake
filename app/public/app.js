@@ -34,6 +34,8 @@ if (window.OVNBg) window.OVNBg.start(OPPONENT_KEY);
 let cards = {};
 let view = null;
 let picked = [];       // indices picked for a multi-card prompt
+let counterPut = {};    // counters being placed, by candidate index
+let orderPick = [];     // indices chosen so far for a sort prompt
 let ws = null;
 const zoneMap = new Map();   // "side:loc:seq" -> zone element
 const pileMap = new Map();   // "side:kind" -> pile element
@@ -216,6 +218,12 @@ function pendingView(p) {
       return { kind: 'yesNo', msg: p.msg, hint: p.hint ?? 0, text: describe(p.description) || 'Yes or no?' };
     case 'counter':
       return { kind: 'counter', msg: p.msg, hint: p.hint ?? 0, count: p.count ?? 0, candidates: (p.candidates ?? []).map(ref) };
+    // Two prompts the engine can send that had no way to answer them: the duel
+    // stopped on a screen with no button. Both are "put these in an order".
+    case 'sortCard':
+    case 'sortChain':
+      return { kind: p.kind, msg: p.msg, hint: p.hint ?? 0,
+               cards: (p.cards ?? p.candidates ?? p.chain ?? []).map(ref) };
     default:
       return { kind: p.kind ?? 'other', msg: p.msg, hint: p.hint ?? 0 };
   }
@@ -897,6 +905,48 @@ function renderPrompt(p) {
     addBtn('NO', 'ghost', () => send({ yes: false }));
   } else if (p.kind === 'unselectCard') {
     if (p.finishable !== false) addBtn('CONFIRM', '', () => send({ index: -1 }));
+  } else if (p.kind === 'counter') {
+    // The engine names the cards that can take counters and how many are left.
+    // One click adds one counter; CONFIRM sends the placement.
+    const total = p.count || 1;
+    const placed = () => Object.values(counterPut).reduce((a, b) => a + b, 0);
+    const list = p.candidates ?? [];
+    list.forEach((c) => {
+      const b = el('button', 'btn ghost', `${c.name || 'CARD'} (${counterPut[c.index] ?? 0})`);
+      b.addEventListener('click', () => {
+        if (placed() >= total) return;
+        counterPut[c.index] = (counterPut[c.index] ?? 0) + 1;
+        renderPrompt(p);
+      });
+      actions.appendChild(b);
+    });
+    const ok = el('button', 'btn', `CONFIRM (${placed()}/${total})`);
+    ok.disabled = placed() !== total;
+    ok.addEventListener('click', () => {
+      // one candidate: the engine takes a bare number; several: a count per card
+      const answer = list.length === 1 ? { counter: counterPut[list[0].index] ?? 0 } : { counter: { ...counterPut } };
+      counterPut = {};
+      send(answer);
+    });
+    actions.appendChild(ok);
+    if (list.length) addBtn('CLEAR', 'ghost', () => { counterPut = {}; renderPrompt(p); });
+  } else if (p.kind === 'sortCard' || p.kind === 'sortChain') {
+    // Click the cards in the order the engine should use them, then confirm.
+    const list = p.cards ?? [];
+    list.forEach((c) => {
+      const at = orderPick.indexOf(c.index);
+      const b = el('button', 'btn ghost', `${at < 0 ? '' : `${at + 1}. `}${c.name || 'CARD'}`);
+      b.addEventListener('click', () => {
+        if (at < 0) orderPick.push(c.index); else orderPick.splice(at, 1);
+        renderPrompt(p);
+      });
+      actions.appendChild(b);
+    });
+    const ok = el('button', 'btn', `CONFIRM (${orderPick.length}/${list.length})`);
+    ok.disabled = orderPick.length !== list.length;
+    ok.addEventListener('click', () => { const o = [...orderPick]; orderPick = []; send({ order: o }); });
+    actions.appendChild(ok);
+    if (list.length) addBtn('CLEAR', 'ghost', () => { orderPick = []; renderPrompt(p); });
   } else if (['card', 'tribute', 'sum'].includes(p.kind)) {
     if (p.max > 1) {
       const b = el('button', 'btn', `CONFIRM (${picked.length}/${p.max})`);
@@ -942,6 +992,8 @@ async function boot() {
     try {
       view = buildView(JSON.parse(ev.data));
       picked = [];
+      counterPut = {};
+      orderPick = [];
       streamDrops = 0;
       render();
     } catch (err) {
@@ -993,7 +1045,9 @@ async function boot() {
     if (box) box.innerHTML = '<div class="insp-empty">Point at a card, then press i.</div>';
   });
   // The deck editor is reached from here, not by typing its address.
-  const settingsBtn = document.getElementById('btn-settings');
+  // Its own button: the gear belongs to the resolution panel (res.js), and
+  // sharing it meant one click opened two panels at once.
+  const settingsBtn = document.getElementById('btn-deck');
   if (settingsBtn) settingsBtn.addEventListener('click', (ev) => {
     ev.stopPropagation();
     openMenu([{ label: 'Edit deck', hint: 'build a deck and save it for the next duel', href: '/deckeditor/index.html' }], ev.clientX, ev.clientY);

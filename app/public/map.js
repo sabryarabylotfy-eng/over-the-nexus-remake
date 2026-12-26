@@ -17,7 +17,31 @@ const CAM = { fov: 44, dist: 78, height: 50, aim: 6, follow: 0.18 };
 // name, and every file below is named after it.
 const MAP = (new URLSearchParams(location.search).get('map') || 'crs01').replace(/[^a-z0-9_]/gi, '');
 const FOG = [0.02, 0.027, 0.047];
+// What a map is lit by. The game bakes its own shading into the vertex colours and
+// textures, so this is not a lighting model of our invention: it decides which way
+// the sun points, how dark a shadowed surface goes, and how the whole place is
+// graded. A map may carry its own in its npcs json; anything it does not name
+// stays as the outdoor maps have always looked.
+const LIGHT = {
+  sun: [-0.45, 0.8, 0.4],       // the still render's own sun
+  tint: [1, 1, 1],              // colour grade over the whole map
+  ambient: 0.72,                // how bright a surface in shadow stays
+  fog: FOG,
+  shadow: true,                 // does the sun cast into this map at all
+  cull: true,                   // back faces dropped: a room seen from inside needs them
+  exposure: 1.0,                // display gain on the map's own colours; not light
+};
+// Time of day is a setting per map, not a cycle: a place sits at the hour the
+// story puts it at. Each entry is a grade, not a re-render - the geometry and the
+// textures are the game's own either way.
+const TIMES = {
+  day:   { tint: [1, 1, 1],            ambient: 0.72, fog: [0.02, 0.027, 0.047] },
+  dusk:  { tint: [1.06, 0.93, 0.82],   ambient: 0.60, fog: [0.10, 0.07, 0.07] },
+  night: { tint: [0.62, 0.70, 0.95],   ambient: 0.45, fog: [0.01, 0.015, 0.035] },
+  indoor:{ tint: [1.0, 0.97, 0.92],    ambient: 1.0,  fog: [0.05, 0.045, 0.04], shadow: false },
+};
 const FLAT = /[?&]flat=1/.test(location.search);   // comparison shot only
+const ONLY = new URLSearchParams(location.search).get('prim');   // one prim, for a shot
 
 let walk = null, npcs = [], npcDoc = null, mesh = null, ready = false;
 let player = { x: 0, z: 0, speed: 9.0 };
@@ -53,10 +77,10 @@ function ortho(l, r, b, t, n, f) {
 }
 // The still render's own light, unchanged: a sun at (-0.45, 0.8, 0.4), with the
 // shadow map covering the whole map at 0.75 of its largest side.
-function lightMatrix(min, max) {
+function lightMatrix(min, max, sunDir) {
   const c = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2];
   const size = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
-  const L = norm([-0.45, 0.8, 0.4]);
+  const L = norm(sunDir || LIGHT.sun);
   const eye = [c[0] - L[0] * size * 2, c[1] - L[1] * size * 2, c[2] - L[2] * size * 2];
   const half = size * 0.75;
   return mul(ortho(-half, half, -half, half, 1, size * 5), lookAt(eye, c, [0, 1, 0]));
@@ -65,19 +89,24 @@ function lightMatrix(min, max) {
 /* ── shaders ──────────────────────────────────────────────── */
 const VS = `#version 300 es
 in vec3 aPos; in vec2 aUV; in vec4 aCol;
-uniform mat4 uVP; uniform mat4 uLightVP; uniform vec3 uEye;
+uniform mat4 uVP; uniform mat4 uLightVP; uniform mat4 uModel; uniform vec3 uEye;
 out vec2 vUV; out vec4 vCol; out float vDist; out vec4 vShadow; out vec3 vWorld;
 void main() {
-  vUV = aUV; vCol = aCol; vDist = distance(aPos, uEye); vWorld = aPos;
-  vShadow = uLightVP * vec4(aPos, 1.0);
-  gl_Position = uVP * vec4(aPos, 1.0);
+  // the map is drawn where it stands, with no model matrix at all; a person is
+  // placed and turned by uModel, so the same program draws both
+  vec4 p = uModel * vec4(aPos, 1.0);
+  vUV = aUV; vCol = aCol; vDist = distance(p.xyz, uEye); vWorld = p.xyz;
+  vShadow = uLightVP * p;
+  gl_Position = uVP * p;
 }`;
 const FS = `#version 300 es
 precision mediump float;
 in vec2 vUV; in vec4 vCol; in float vDist; in vec4 vShadow; in vec3 vWorld;
 uniform sampler2D uTex; uniform sampler2D uNormalMap; uniform sampler2D uShadowMap;
+uniform sampler2D uCharShadow; uniform mat4 uCharVP; uniform float uCharOn;
 uniform float uHasNormal;
 uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar; uniform float uShadowOn;
+uniform vec3 uTint; uniform float uAmbient; uniform float uExposure;
 out vec4 outColor;
 float shade(vec4 sp) {
   vec3 p = sp.xyz / sp.w * 0.5 + 0.5;
@@ -86,12 +115,27 @@ float shade(vec4 sp) {
   vec2 t = vec2(1.0 / 2048.0, 1.0 / 2048.0) * 1.5;
   float d = 0.25 * (texture(uShadowMap, p.xy + vec2(-t.x, -t.y)).r + texture(uShadowMap, p.xy + vec2(t.x, -t.y)).r
                   + texture(uShadowMap, p.xy + vec2(-t.x, t.y)).r + texture(uShadowMap, p.xy + vec2(t.x, t.y)).r);
-  return (p.z - 0.0022 > d) ? 0.72 : 1.0;   // the still render's own shadow strength
+  return (p.z - 0.0022 > d) ? 0.0 : 1.0;    // 0 = in shadow; uAmbient decides how dark
+}
+// The map's own shadow map covers the whole map, so its depth bias has to be
+// generous and a person standing on the ground is swallowed by it. The one 3D
+// person therefore casts into a second, tight map of his own - a dozen units
+// around where he stands - which is what puts a real contact shadow under his
+// feet instead of a painted blob.
+float charShade() {
+  vec4 sp = uCharVP * vec4(vWorld, 1.0);
+  vec3 p = sp.xyz / sp.w * 0.5 + 0.5;
+  if (p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0) return 1.0;
+  float d = texture(uCharShadow, p.xy).r;
+  return (p.z - 0.002 > d) ? 0.55 : 1.0;
 }
 void main() {
   vec4 t = texture(uTex, vUV);
   if (t.a < 0.5) discard;
-  vec3 c = t.rgb * vCol.rgb * mix(1.0, shade(vShadow), uShadowOn);
+  // in shadow a surface falls to uAmbient of its own colour, not to black: an
+  // interior with no sun keeps its form instead of going dark
+  vec3 c = t.rgb * vCol.rgb * uTint * mix(1.0, mix(uAmbient, 1.0, shade(vShadow)), uShadowOn) * uExposure;
+  if (uCharOn > 0.5) c *= charShade();
   if (uHasNormal > 0.5) {
     // the relief the upscaled texture carries, bent by the same sun the shadows use
     vec3 n = normalize(texture(uNormalMap, vUV).xyz * 2.0 - 1.0);
@@ -124,6 +168,7 @@ precision mediump float;
 in vec2 vUV; in float vDist; in vec4 vShadow;
 uniform sampler2D uTex; uniform sampler2D uShadowMap;
 uniform vec3 uFog; uniform float uFogNear; uniform float uFogFar; uniform float uShadowOn;
+uniform vec3 uTint; uniform float uAmbient;
 out vec4 outColor;
 float shade(vec4 sp) {
   vec3 p = sp.xyz / sp.w * 0.5 + 0.5;
@@ -131,20 +176,20 @@ float shade(vec4 sp) {
   vec2 t = vec2(1.0 / 2048.0, 1.0 / 2048.0) * 1.5;
   float d = 0.25 * (texture(uShadowMap, p.xy + vec2(-t.x, -t.y)).r + texture(uShadowMap, p.xy + vec2(t.x, -t.y)).r
                   + texture(uShadowMap, p.xy + vec2(-t.x, t.y)).r + texture(uShadowMap, p.xy + vec2(t.x, t.y)).r);
-  return (p.z - 0.004 > d) ? 0.72 : 1.0;
+  return (p.z - 0.004 > d) ? 0.0 : 1.0;
 }
 void main() {
   vec4 t = texture(uTex, vUV);
   if (t.a < 0.45) discard;
-  vec3 c = t.rgb * mix(1.0, shade(vShadow), uShadowOn);
+  vec3 c = t.rgb * uTint * mix(1.0, mix(uAmbient, 1.0, shade(vShadow)), uShadowOn);
   float f = clamp((vDist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
   outColor = vec4(mix(c, uFog, f), t.a);
 }`;
 
 const DVS = `#version 300 es
 in vec3 aPos;
-uniform mat4 uLightVP;
-void main() { gl_Position = uLightVP * vec4(aPos, 1.0); }`;
+uniform mat4 uLightVP; uniform mat4 uModel;
+void main() { gl_Position = uLightVP * uModel * vec4(aPos, 1.0); }`;
 const DFS = `#version 300 es
 precision mediump float;
 void main() {}`;
@@ -161,7 +206,8 @@ function program(vs, fs, attribs) {
   if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
   const loc = {};
   for (const a of attribs) loc[a] = gl.getAttribLocation(p, a);
-  for (const u of ['uVP', 'uLightVP', 'uEye', 'uTex', 'uNormalMap', 'uHasNormal', 'uShadowMap', 'uFog', 'uFogNear', 'uFogFar', 'uShadowOn', 'uCentre', 'uSize', 'uRight', 'uUp']) {
+  for (const u of ['uVP', 'uLightVP', 'uEye', 'uTex', 'uNormalMap', 'uHasNormal', 'uShadowMap', 'uFog', 'uFogNear', 'uFogFar', 'uShadowOn', 'uCentre', 'uSize', 'uRight', 'uUp', 'uModel', 'uTint', 'uAmbient', 'uExposure',
+    'uCharShadow', 'uCharVP', 'uCharOn']) {
     const l = gl.getUniformLocation(p, u);
     if (l) loc[u] = l;
   }
@@ -204,6 +250,30 @@ Promise.all([
     if (typeof n.cam.height === 'number') CAM.height = n.cam.height;
     if (typeof n.cam.aim === 'number') CAM.aim = n.cam.aim;
   }
+  // a shot can move the camera without editing the map's own numbers
+  for (const k of ['dist', 'height', 'aim']) {
+    const q = new URLSearchParams(location.search).get(k);
+    if (q !== null && !isNaN(+q)) CAM[k] = +q;
+  }
+  // the map's own light: a time of day preset, then whatever it names itself
+  const timeName = (n.time || 'day').toLowerCase();
+  const preset = TIMES[timeName] || TIMES.day;
+  if (preset.tint) LIGHT.tint = preset.tint.slice();
+  if (typeof preset.ambient === 'number') LIGHT.ambient = preset.ambient;
+  if (preset.fog) LIGHT.fog = preset.fog.slice();
+  if (preset.shadow === false) LIGHT.shadow = false;
+  if (typeof preset.exposure === 'number') LIGHT.exposure = preset.exposure;
+  if (n.light) {
+    if (Array.isArray(n.light.sun)) LIGHT.sun = n.light.sun.slice();
+    if (Array.isArray(n.light.tint)) LIGHT.tint = n.light.tint.slice();
+    if (typeof n.light.ambient === 'number') LIGHT.ambient = n.light.ambient;
+    if (Array.isArray(n.light.fog)) LIGHT.fog = n.light.fog.slice();
+    if (n.light.shadow === false) LIGHT.shadow = false;
+    if (n.light.cull === false) LIGHT.cull = false;
+    if (typeof n.light.exposure === 'number') LIGHT.exposure = n.light.exposure;
+  }
+  window.__light = () => ({ time: timeName, sun: LIGHT.sun, tint: LIGHT.tint, ambient: LIGHT.ambient, fog: LIGHT.fog, shadow: LIGHT.shadow, cull: LIGHT.cull, exposure: LIGHT.exposure, bbox: [header.bboxMin, header.bboxMax], verts: header.vertexCount, prims: header.prims.length });
+
   const title = document.querySelector('.mh-title');
   // the place name comes from the map's own data; a map with none shows none
   if (title) {
@@ -230,7 +300,7 @@ Promise.all([
   mapProg = program(VS, FS, ['aPos', 'aUV', 'aCol']);
   spriteProg = program(SVS, SFS, ['aCorner']);
   shadowProg = program(DVS, DFS, ['aPos']);
-  lightVP = lightMatrix(header.bboxMin, header.bboxMax);
+  lightVP = lightMatrix(header.bboxMin, header.bboxMax, LIGHT.sun);
 
   // the shadow map: the same sun the still render used, drawn once per frame from
   // the light's point of view, then read back in both drawing passes
@@ -292,6 +362,58 @@ Promise.all([
   for (const npc of npcs) npc.img = await loadImage(`/map/${npc.model}.png`);
   playerImg = await loadImage('/map/player.png');
 
+  // One person stands in the map as the game's own 3D model instead of the
+  // sprite every other person uses: npc07, the model at this map's first
+  // townsman spot. Its mesh is the game's, skinned to the game's own skeleton by
+  // tools/map/pose_char.py; it is drawn with the map's program, the map's sun and
+  // the map's shadow map, so it stands in the same light as the ground it is on.
+  try {
+    const cj = await (await fetch('/map/player01-mesh.json')).json();
+    const cb = await (await fetch('/map/player01-mesh.bin')).arrayBuffer();
+    const cdv = new DataView(cb);
+    const chl = cdv.getUint32(0, true), cstride = cdv.getUint32(4, true);
+    const cvstart = 8 + chl;
+    const cvbo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, cvbo);
+    gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(cb, cvstart, cj.vertexCount * cstride), gl.STATIC_DRAW);
+    const cibo = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, cibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(cb, cvstart + cj.vertexCount * cstride, cj.indexCount), gl.STATIC_DRAW);
+    charMesh = { vbo: cvbo, ibo: cibo, stride: cstride, icount: cj.indexCount, prims: cj.prims,
+                 base: cj.bboxMin[1], height: cj.bboxMax[1] - cj.bboxMin[1] };
+    // His textures are the game's own, upscaled 4x by the same model the map's
+    // textures went through, with a normal map made from the upscaled pixels so
+    // the relief is the texture's own detail and nothing else. The originals stay
+    // in /map/tex for anything that wants them.
+    charTex = {};
+    for (const nm of cj.textures) {
+      let img = null;
+      try { img = await loadImage('/map/tex-hd/' + nm); } catch (e) { img = null; }
+      if (!img) img = await loadImage('/map/tex/' + nm);
+      charTex[nm] = makeTexture(img);
+      let nrm = null;
+      try { nrm = await loadImage('/map/texn/' + nm.replace('.png', '-n.png')); } catch (e) { nrm = null; }
+      if (nrm) charTex[nm + ':n'] = makeTexture(nrm);
+    }
+
+    // his own shadow map: the same sun, aimed at the dozen units around him
+    charShadowTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, charShadowTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, CHAR_SHADOW, CHAR_SHADOW, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    charShadowFB = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, charShadowFB);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, charShadowTex, 0);
+    gl.drawBuffers([gl.NONE]);
+    gl.readBuffer(gl.NONE);
+    const cs = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+    if (cs !== gl.FRAMEBUFFER_COMPLETE) console.error('character shadow framebuffer incomplete: 0x' + cs.toString(16));
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  } catch (e) { console.warn('no 3D character:', e.message); }
+
   ready = true;
   requestAnimationFrame(loop);
 }).catch((e) => {
@@ -301,6 +423,8 @@ Promise.all([
 });
 
 let playerImg = null;
+let charMesh = null, charTex = {}, charLightVP = null, charShadowFB = null, charShadowTex = null;
+const CHAR_SHADOW = 1024, CHAR_HALF = 13;   // how much ground the person's own map covers
 
 /* ── the walk grid, from the map's own floor ──────────────── */
 // Where he stands when the map opens: the walkable cell nearest the middle of the
@@ -391,9 +515,14 @@ function camera() {
   return { eye, vp: mul(proj, view), right, up: upv };
 }
 
+const IDENT = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+
 function draw() {
   if (!ready) return;
   const cam = camera();
+  const charAt = { x: player.x, z: player.z };
+  const charM = charMesh ? charMatrix(cam, charAt) : null;
+  if (charM) charLightVP = charLight(charAt);
 
   // pass one: the map's depth from the sun
   gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFB);
@@ -406,12 +535,46 @@ function draw() {
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
   gl.enableVertexAttribArray(shadowProg.loc.aPos);
   gl.vertexAttribPointer(shadowProg.loc.aPos, 3, gl.FLOAT, false, mesh.stride, 0);
+  gl.uniformMatrix4fv(shadowProg.loc.uModel, false, IDENT);
   for (const prim of mesh.prims) gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
+  // the one 3D person casts into the same shadow map the map reads, so his
+  // contact shadow on the ground is the sun's, not a painted blob
+  if (charM) {
+    gl.disable(gl.CULL_FACE);
+    gl.uniformMatrix4fv(shadowProg.loc.uModel, false, charM);
+    gl.bindBuffer(gl.ARRAY_BUFFER, charMesh.vbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, charMesh.ibo);
+    gl.vertexAttribPointer(shadowProg.loc.aPos, 3, gl.FLOAT, false, charMesh.stride, 0);
+    for (const prim of charMesh.prims) {
+      if (prim.icount < 3) continue;
+      gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
+    }
+    gl.uniformMatrix4fv(shadowProg.loc.uModel, false, IDENT);
+  }
+
+  // his own shadow map, from the same sun
+  if (charM) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, charShadowFB);
+    gl.viewport(0, 0, CHAR_SHADOW, CHAR_SHADOW);
+    gl.disable(gl.CULL_FACE);      // the light can see him from either side
+    gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(shadowProg.p);
+    gl.uniformMatrix4fv(shadowProg.loc.uLightVP, false, charLightVP);
+    gl.uniformMatrix4fv(shadowProg.loc.uModel, false, charM);
+    gl.bindBuffer(gl.ARRAY_BUFFER, charMesh.vbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, charMesh.ibo);
+    gl.enableVertexAttribArray(shadowProg.loc.aPos);
+    gl.vertexAttribPointer(shadowProg.loc.aPos, 3, gl.FLOAT, false, charMesh.stride, 0);
+    for (const prim of charMesh.prims) {
+      if (prim.icount < 3) continue;
+      gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
+    }
+  }
 
   // pass two: the map and the people, lit by the sun's shadow, at 2x
   gl.bindFramebuffer(gl.FRAMEBUFFER, sceneFB);
   gl.viewport(0, 0, W * SS, H * SS);
-  gl.clearColor(FOG[0], FOG[1], FOG[2], 1);
+  gl.clearColor(LIGHT.fog[0], LIGHT.fog[1], LIGHT.fog[2], 1);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST);
   gl.disable(gl.BLEND);
@@ -419,19 +582,28 @@ function draw() {
   // the map, one draw per texture the model uses. Back faces are dropped here
   // only: the game never draws the inside of a wall, and the people are
   // camera-facing quads whose winding the cull would remove.
-  gl.enable(gl.CULL_FACE);
-  gl.cullFace(gl.BACK);
+  if (LIGHT.cull) { gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); } else { gl.disable(gl.CULL_FACE); }
   gl.useProgram(mapProg.p);
   gl.uniformMatrix4fv(mapProg.loc.uVP, false, cam.vp);
   gl.uniform3fv(mapProg.loc.uEye, cam.eye);
-  gl.uniform3fv(mapProg.loc.uFog, FOG);
+  gl.uniform3fv(mapProg.loc.uFog, LIGHT.fog);
   gl.uniform1f(mapProg.loc.uFogNear, 220);
   gl.uniform1f(mapProg.loc.uFogFar, 620);
-  gl.uniform1f(mapProg.loc.uShadowOn, FLAT ? 0 : 1);
+  gl.uniform1f(mapProg.loc.uShadowOn, FLAT || !LIGHT.shadow ? 0 : 1);
+  gl.uniform3fv(mapProg.loc.uTint, LIGHT.tint);
+  gl.uniform1f(mapProg.loc.uAmbient, LIGHT.ambient);
+  gl.uniform1f(mapProg.loc.uExposure, LIGHT.exposure);
   gl.uniformMatrix4fv(mapProg.loc.uLightVP, false, lightVP);
+  gl.uniformMatrix4fv(mapProg.loc.uModel, false, IDENT);
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, shadowTex);
   gl.uniform1i(mapProg.loc.uShadowMap, 1);
+  gl.activeTexture(gl.TEXTURE3);
+  gl.bindTexture(gl.TEXTURE_2D, charShadowTex || shadowTex);
+  gl.uniform1i(mapProg.loc.uCharShadow, 3);
+  gl.uniformMatrix4fv(mapProg.loc.uCharVP, false, charLightVP || IDENT);
+  gl.uniform1f(mapProg.loc.uCharOn, charM && !FLAT ? 1 : 0);
+  gl.activeTexture(gl.TEXTURE0);
   gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
   gl.enableVertexAttribArray(mapProg.loc.aPos);
@@ -444,6 +616,7 @@ function draw() {
   for (const prim of mesh.prims) {
     const tex = textures[prim.tex];
     if (!tex) continue;
+    if (ONLY && prim.tex.indexOf(ONLY) < 0) continue;   // one prim at a time, for a shot
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniform1i(mapProg.loc.uTex, 0);
     const nrm = textures[prim.tex + ':n'];
@@ -455,15 +628,44 @@ function draw() {
     gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
   }
 
+  // the one 3D person, in the map's own light and shadow
+  if (charM) {
+    gl.disable(gl.CULL_FACE);
+    gl.uniform1f(mapProg.loc.uCharOn, 0);
+    gl.uniformMatrix4fv(mapProg.loc.uModel, false, charM);
+    gl.bindBuffer(gl.ARRAY_BUFFER, charMesh.vbo);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, charMesh.ibo);
+    gl.vertexAttribPointer(mapProg.loc.aPos, 3, gl.FLOAT, false, charMesh.stride, 0);
+    gl.vertexAttribPointer(mapProg.loc.aUV, 2, gl.FLOAT, false, charMesh.stride, 12);
+    gl.vertexAttribPointer(mapProg.loc.aCol, 4, gl.UNSIGNED_BYTE, true, charMesh.stride, 20);
+    for (const prim of charMesh.prims) {
+      if (prim.icount < 3) continue;
+      const tex = charTex[prim.tex] || whiteTexture();
+      const nrm = charTex[prim.tex + ':n'];
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.uniform1i(mapProg.loc.uTex, 0);
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, nrm || tex);
+      gl.uniform1i(mapProg.loc.uNormalMap, 2);
+      gl.uniform1f(mapProg.loc.uHasNormal, nrm ? 1 : 0);
+      gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
+    }
+    gl.uniformMatrix4fv(mapProg.loc.uModel, false, IDENT);
+    gl.uniform1f(mapProg.loc.uCharOn, FLAT ? 0 : 1);
+  }
+
   // the people: camera-facing quads, depth tested, so a building hides them
   gl.disable(gl.CULL_FACE);
   gl.useProgram(spriteProg.p);
   gl.uniformMatrix4fv(spriteProg.loc.uVP, false, cam.vp);
   gl.uniform3fv(spriteProg.loc.uEye, cam.eye);
-  gl.uniform3fv(spriteProg.loc.uFog, FOG);
+  gl.uniform3fv(spriteProg.loc.uFog, LIGHT.fog);
   gl.uniform1f(spriteProg.loc.uFogNear, 220);
   gl.uniform1f(spriteProg.loc.uFogFar, 620);
-  gl.uniform1f(spriteProg.loc.uShadowOn, FLAT ? 0 : 1);
+  gl.uniform1f(spriteProg.loc.uShadowOn, FLAT || !LIGHT.shadow ? 0 : 1);
+  gl.uniform3fv(spriteProg.loc.uTint, LIGHT.tint);
+  gl.uniform1f(spriteProg.loc.uAmbient, LIGHT.ambient);
   gl.uniformMatrix4fv(spriteProg.loc.uLightVP, false, lightVP);
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, shadowTex);
@@ -475,9 +677,10 @@ function draw() {
   gl.vertexAttribPointer(spriteProg.loc.aCorner, 2, gl.FLOAT, false, 0, 0);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-  const people = npcs.map(n => ({ img: n.img, x: n.x, z: n.z })).concat([{ img: playerImg, x: player.x, z: player.z }]);
+  const people = npcs.map(n => ({ img: n.img, x: n.x, z: n.z }))
+    .concat([{ img: playerImg, x: player.x, z: player.z, skip: !!charMesh }]);
   for (const who of people) {
-    if (!who.img) continue;
+    if (!who.img || who.skip) continue;
     const h = PERSON, w = h * who.img.naturalWidth / who.img.naturalHeight;
     gl.uniform3fv(spriteProg.loc.uCentre, [who.x, h / 2, who.z]);
     gl.uniform2fv(spriteProg.loc.uSize, [w, h]);
@@ -494,9 +697,46 @@ function draw() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 }
 
+// Where the one 3D person stands and which way it faces: the townsman's own spot
+// from the map's npc list, turned to look at the camera the way a sprite would.
+// The model is already in the map's own units, so it is placed at scale 1 and its
+// own lowest vertex sits on the ground.
+function charLight(npc) {
+  const L = norm(LIGHT.sun);
+  const c0 = [npc.x, charMesh.height / 2, npc.z];
+  const eye = [c0[0] + L[0] * CHAR_HALF * 4, c0[1] + L[1] * CHAR_HALF * 4, c0[2] + L[2] * CHAR_HALF * 4];
+  return mul(ortho(-CHAR_HALF, CHAR_HALF, -CHAR_HALF, CHAR_HALF, 1, CHAR_HALF * 9),
+             lookAt(eye, c0, [0, 1, 0]));
+}
+
+function charMatrix(cam, npc) {
+  const yaw = Math.atan2(cam.eye[0] - npc.x, cam.eye[2] - npc.z);
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  return new Float32Array([
+    c, 0, -s, 0,
+    0, 1, 0, 0,
+    s, 0, c, 0,
+    npc.x, -charMesh.base, npc.z, 1,
+  ]);
+}
+
 // A person's height in the map's own units. The models are built on one skeleton
 // and stand about this tall next to the map's own doors and walls.
 const PERSON = 13;
+
+// A part with no texture of its own - the Duel Disk is one - is drawn with its
+// own vertex colours, so it gets a plain white pixel rather than being skipped.
+let whiteTex = null;
+function whiteTexture() {
+  if (!whiteTex) {
+    whiteTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, whiteTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  }
+  return whiteTex;
+}
 
 const spriteTex = new Map();
 function spriteTexture(img) {
@@ -574,6 +814,8 @@ window.__npcs = () => npcs.map(n => ({ model: n.model, x: n.x, z: n.z, lines: n.
 window.__talk = () => (talk ? { model: talk.npc.model, line: talk.line, text: talk.npc.lines[talk.line] } : null);
 window.__near = () => { const n = nearest(); return n ? n.model : null; };
 window.__ready = () => ready;
+window.__place = (x, z) => { player.x = x; player.z = z; camAt.x = x; camAt.z = z; };
+window.__charAt = (x, z) => { if (npcs[0]) { npcs[0].x = x; npcs[0].z = z; } };
 window.__camera = () => ({ eye: camera().eye, player: window.__pos(), fov: CAM.fov });
 
 function gridOf(x, z) {
@@ -638,4 +880,4 @@ window.__step = (dx, dz, seconds) => {
 window.__dbg = () => ({ keys: [...keys], here: walkableAt(player.x, player.z), grid: walk ? walk.n : 0, pos: window.__pos() });
 window.__keyCount = 0;
 
-document.getElementById('map-duel').addEventListener('click', () => { window.location.href = '/index.html'; });
+document.getElementById('map-duel').addEventListener('click', () => { window.location.href = '/index.html?duel=1'; });

@@ -1,6 +1,6 @@
 {
  "map": "bad03",
- "title": "CRASH TOWN",
+ "title": "Crash Town",
  "npcs": [
   {
    "model": "npc07",
@@ -43,9 +43,20 @@
    ]
   }
  ],
- "note": "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own.",
+ "note": "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own. bad03 is an interior, so it is lit as one: no sun, its own uniform light, which is why it is readable now.",
  "start": {
   "x": -102.16,
   "z": -93.67
+ },
+ "time": "indoor",
+ "cam": {
+  "dist": 34,
+  "height": 26,
+  "aim": 5
+ },
+ "light": {
+  "shadow": false,
+  "cull": false,
+  "exposure": 1.9
  }
 }

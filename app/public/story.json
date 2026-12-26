@@ -378,7 +378,7 @@
         },
         {
           "speaker": 202,
-          "text": "...Ahhh!\n0...All right, I feel better now!"
+          "text": "...Ahhh!\n...All right, I feel better now!"
         },
         {
           "speaker": 203,
@@ -504,7 +504,7 @@
         },
         {
           "speaker": 202,
-          "text": "I'm glad you guys won, though.\nmade it through the qualifiers!"
+          "text": "I'm glad you guys won, though.\n\nmade it through the qualifiers!"
         },
         {
           "speaker": 202,
@@ -1959,7 +1959,7 @@
     },
     {
       "scene": "pop01",
-      "title": "Fountain Square",
+      "title": "Fountain Plaza",
       "background": "/story/bg74.png",
       "portraits": {
         "128": "/story/bu128.png",
@@ -2469,7 +2469,7 @@
     },
     {
       "scene": "bad03",
-      "title": "Daidalos Bridge (South)",
+      "title": "Daedalus Bridge (South)",
       "background": "/story/bg22.png",
       "portraits": {
         "107": "/story/bu107.png",
@@ -3297,7 +3297,7 @@
     },
     {
       "scene": "nbd01",
-      "title": "New Daidalos Bridge (North)",
+      "title": "New Daedalus Bridge (North)",
       "background": "/story/bg68.png",
       "portraits": {
         "138": "/story/bu138.png",
@@ -3402,7 +3402,7 @@
     },
     {
       "scene": "nbd03",
-      "title": "New Daidalos Bridge (South)",
+      "title": "New Daedalus Bridge (South)",
       "background": "/story/bg68.png",
       "portraits": {
         "249": "/story/bu249.png"

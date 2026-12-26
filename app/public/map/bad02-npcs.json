@@ -1,6 +1,6 @@
 {
  "map": "bad02",
- "title": "CRASH TOWN",
+ "title": "Crash Town",
  "npcs": [
   {
    "model": "npc07",
@@ -52,5 +52,6 @@
   "dist": 72,
   "height": 34,
   "aim": 6
- }
+ },
+ "time": "night"
 }
