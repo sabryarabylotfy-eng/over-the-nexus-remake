@@ -182,3 +182,22 @@ html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 1
   border-radius: 3px;
 }
 .c-back::after { content: none; }
+
+/* A card face on the board is the game's own card image and nothing else.
+   The theme printed a strip of ours under every card - the type word and the
+   ATK/DEF - plus the name and the level pips above it, inside a 3px padded,
+   1px-bordered frame. The image already carries all of that, printed as part of
+   the card, so the whole stack came off and the image sits flush in the card
+   box. Only the state badges (SET, overlay count) stay, because they are state,
+   not part of the card. */
+.card .card-frame {
+  padding: 0;
+  border: 0;
+  gap: 0;
+  background: none;
+}
+.card .c-name,
+.card .c-level,
+.card .c-type,
+.card .c-stats { display: none; }
+.card .c-art { border-radius: 5px; }

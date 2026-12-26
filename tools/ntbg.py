@@ -180,10 +180,12 @@ def main():
     img = render(d, palette, graphics, head, map_size, tiles, cols, rows)
     print(f"{src}: header {head}B, map {map_size}B, tiles {tiles}B, "
           f"{len(palette)} colours, {img.width}x{img.height} decoded")
-    img, (l, t, r, b) = trim(img)
+    if "--trim" in sys.argv:
+        img, (l, t, r, b) = trim(img)
+        print(f"{out}: cropped {l} left, {t} top, {r} right, {b} bottom -> "
+              f"{img.width}x{img.height} (aspect {img.width / img.height:.4f})")
     img.save(out)
-    print(f"{out}: cropped {l} left, {t} top, {r} right, {b} bottom -> "
-          f"{img.width}x{img.height} (aspect {img.width / img.height:.4f})")
+    print(f"{out}: {img.width}x{img.height}")
 
 
 if __name__ == "__main__":
