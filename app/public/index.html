@@ -69,11 +69,13 @@
 
 
   <div id="title-screen">
-    <div class="ts-art"></div>
-    <!-- the clean frame carries the game's own logo, so nothing is drawn over it -->
-    <button class="ts-item" data-go="story" style="--x:50.0%;--y:58.3%;--w:22.0%;--h:6.4%">NEW GAME</button>
-    <div class="ts-credit"><span>©1996 KAZUKI TAKAHASHI</span><span>©2008 NAS·TV TOKYO</span></div>
-    <button class="ts-item" data-go="board" style="--x:50.0%;--y:70.2%;--w:20.0%;--h:6.4%">CONTINUE</button>
+    <div class="ts-stage">
+      <div class="ts-art"></div>
+      <!-- the game's own logo, decoded from title_logo01_en; it plays once and leaves -->
+      <img class="ts-logo" src="/title/title-logo.png" alt="">
+      <button class="ts-item" data-go="story" style="--x:50.1%;--y:25.7%;--w:32.9%;--h:7.0%">NEW GAME</button>
+      <button class="ts-item" data-go="board" style="--x:47.4%;--y:41.3%;--w:41.0%;--h:10.5%">CONTINUE</button>
+    </div>
   </div>
   <div class="menu" id="menu" hidden></div>
   <div class="banner" id="banner" hidden></div>
@@ -81,5 +83,19 @@
 <script src="/res.js"></script>
 <script src="/music.js"></script>
 <script src="/app.js"></script>
+<script>
+/* Integer scale only: the frame is 1024x768 (4x the DS screen). Pick the largest
+   whole multiple that fits the window and letterbox the rest; never stretch. */
+(function () {
+  var st = document.querySelector('#title-screen .ts-stage');
+  function fit() {
+    var k = Math.max(1, Math.floor(Math.min(window.innerWidth / 1024, window.innerHeight / 768)));
+    st.style.width = (1024 * k) + 'px';
+    st.style.height = (768 * k) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
 </body>
 </html>

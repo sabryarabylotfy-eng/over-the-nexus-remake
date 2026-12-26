@@ -494,12 +494,19 @@ html[data-wide="0"] .sidebar { display: none; }
 /* Deck editor entry, beside the story entry on the same bar. */
 #deck-link:hover { filter: brightness(1.15); }
 
+/* The title is the handheld's own frame, unscaled by the browser: title-rest.png
+   is the DS 256x192 screen at 4x, so it is drawn at exactly 1024x768 and never
+   resampled. Integer scale only, nearest neighbour - no smoothing, no fractional
+   resize. Anything larger than the frame is letterboxed in black. */
+#title-screen { background: #000; }
+#title-screen .ts-stage {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 1024px; height: 768px;
+}
 #title-screen .ts-art {
   position: absolute; inset: 0;
-  /* The clean title frame is 16:9 and the stage is 4:3. Cover, not contain: the
-     menu sits in the middle third, the edges are sky and road, and a full-bleed
-     4:3 frame is what the handheld screen did. Nothing is drawn on top of it. */
-  background: #04060c url('/title/title-screen.png') center center / cover no-repeat;
+  background: #04060c url('/title/title-rest.png') center center / 100% 100% no-repeat;
+  image-rendering: pixelated;
 }
 /* The logo belongs to the intro: it comes in, holds, then leaves, and the menu
    is left exactly as the original's resting frame shows it. */
@@ -517,14 +524,6 @@ html[data-wide="0"] .sidebar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   #title-screen .ts-logo { animation: none; opacity: 0; }
 }
-.ts-credit {
-  position: absolute; left: 50%; bottom: 2.2%; transform: translateX(-50%);
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  font-size: 11px; letter-spacing: 0.6px; color: #dfe9f5;
-  text-shadow: 0 1px 0 #000, 0 0 6px rgba(0,0,0,0.9); pointer-events: none;
-}
-.ts-credit span { white-space: nowrap; }
-
 .ts-item {
   position: absolute; left: var(--x, 50%); top: var(--y);
   width: var(--w); height: var(--h, 7.2%);
