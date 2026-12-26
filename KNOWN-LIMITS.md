@@ -237,3 +237,41 @@ empty hands seen in earlier captures were the test harness, which stood in for
 the engine without serving its event stream, not a fault in the board. The
 engine itself is a Windows binary and cannot be run here, so this is checked
 against a supplied state only.
+
+## Character animation (NSBCA) - open
+
+The game's characters are animated by 761 skeletal animation files in RPG3D
+(`.lznsbca`). Nothing plays them yet.
+
+Why apicula panics on all of them: its animation parser (`src/nitro/animation.rs`)
+requires each animation chunk to begin with the bytes `J\0AC`. Every animation in
+this ROM begins with `JNT0` instead - the same family, a different chunk header,
+and a different field layout behind it. apicula therefore fails a stamp check on a
+variant it was not written for, rather than failing to understand the data.
+
+Our own reader is `tools/map/nsbca.py`, ported from apicula's parser. It reads the
+BCA0 header correctly (one animation per file, frame count, chunk size - for
+`cha_m01`, 256 frames in a 792-byte chunk) and it decodes the per-object TRS curve
+formats the same way apicula does, including both rotation encodings (pivot and
+basis). What is NOT solved is where the per-object offset table starts inside a
+`JNT0` chunk: the first 0x20 bytes are mapped, and three readings of the object
+table have been tried and none confirmed. Until that is pinned down, nothing is
+sampled and no character animates.
+
+## Character models - what is built
+
+`tools/map/batch_characters.py` runs the whole character set through one pipeline:
+decompress, apicula, the game's own skeleton applied, parts joined at the joints
+the game joins them at, textures upscaled 4x with the same model the map textures
+used, and a normal map from each upscaled texture. 324 model files plus the
+protagonist (four parts, no file of his own) account for 212 characters; 110 are
+not characters (105 effects, cameras, shadows, logos and cutscene pieces, 6 part
+files folded into their character, 2 disc models held back). The run list and any
+failure is written to `app/public/map/characters-report.json`.
+
+The disc models (`player01_disc`, `npc02_disc`) are 656 and ~600 bytes containing
+BMD0 and MDL0 only - no TEX0 chunk, so no texture exists in the file - with white
+vertex colours and 20 triangles. The only other disc art in the ROM is the
+character-maker's 2D menu icons in CharaMake/disc. What the game does with the 3D
+disc is decided in the compiled map scripts, which cannot be read here, so the
+disc is left off rather than coloured by guesswork.
