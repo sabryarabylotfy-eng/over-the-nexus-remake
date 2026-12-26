@@ -1,3 +1,18 @@
+/* ============================================================================
+   BOARD THEME - this file is the board's entire appearance, and nothing else.
+
+   Colours, sizes, spacing, fonts, borders, shadows, backgrounds, the title
+   screen's layout, the zones, the phase button, the result screen, the story
+   overlay: all of it lives here. Nothing in this file decides what the board
+   does.
+
+   This file is the other developer's to change. The logic is not: index.html
+   holds the structure, app.js holds the behaviour, res.js holds the resolution
+   setting, music.js holds the sound. See THEME.md beside it.
+
+   Replacing this file changes how the board looks and cannot change how a duel
+   plays.
+   ============================================================================ */
 @font-face {
   font-family: 'Barlow Condensed';
   src: url('/fonts/BarlowCondensed-Bold.ttf') format('truetype');
@@ -681,3 +696,8 @@ body.title-on #title-screen { visibility: visible !important; }
 .banner .result .r-reason { margin-top: 6px; color: var(--dim, #7f9ab5); font-size: 11px; letter-spacing: 0.5px; }
 .banner .result .r-btns { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
 .banner .result .r-btns .btn { min-width: 132px; }
+
+/* The title screen's two hit areas, measured on the game's own frame. They were
+   inline on the buttons; the numbers are the same numbers. */
+#title-screen .ts-item[data-go="story"]  { --x: 50.1%; --y: 25.7%; --w: 32.9%; --h: 7.0%; }
+#title-screen .ts-item[data-go="board"]  { --x: 47.4%; --y: 41.3%; --w: 41.0%; --h: 10.5%; }
