@@ -217,12 +217,11 @@ In `card_frame128_back` the graphics header is 20 bytes, the map is 408 bytes
 (17 x 12 entries), the tiles are 12288 bytes, and the map's top index is 191, so
 each tile is 64 bytes: 8bpp. Twelve tiles across by seventeen down is 96 x 136.
 
-The decoded 96x136 sprite cell pads the card art with a transparent margin: 4
-pixels on the left, 6 on the top, 4 on the right and 2 on the bottom. `tools/
-ntbg.py` measures that margin from the pixels (every row and column that is
-transparent all the way across) and crops it, leaving the art at 88x128, which
-is the real card's own proportion (0.6875 against 59:86 = 0.686). The pale rim
-that stays is the artwork's own bevel, 3 opaque pixels deep, and it is kept.
+The decoded 96x136 sprite cell keeps the texture's own transparent margin (4
+pixels left, 6 top, 4 right, 2 bottom); the art is 88x128 inside it, which is
+the real card's proportion (0.6875 against 59:86 = 0.686). `tools/ntbg.py` can
+measure and crop that margin with `--trim`, but the shipped asset is the art
+uncropped, as decoded.
 
 `card_frame48_back.lz5bg` is not decoded. Its graphics header is 24 bytes, its
 map is 128 bytes and its tiles are 2048 bytes, so it is 4bpp; but every offset
