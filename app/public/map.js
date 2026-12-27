@@ -376,10 +376,12 @@ Promise.all([
     // textures went through, with a normal map made from the upscaled pixels so
     // the relief is the texture's own detail and nothing else. The originals stay
     // in /map/tex for anything that wants them.
+    // His textures come from the same place the townsfolk's do, so there is one
+    // copy of them and the batch that builds the characters builds his too.
     charMesh = await loadCharMesh('player01', {
       mesh: '/map/player01-mesh',
-      tex: ['/map/tex-hd/', '/map/tex/'],
-      nrm: '/map/texn/' });
+      tex: ['/map/chars/player01/tex-hd/', '/map/chars/player01/tex/'],
+      nrm: '/map/chars/player01/texn/' });
     charTex = charMesh.tex;
 
     // his own shadow map: the same sun, aimed at the dozen units around him

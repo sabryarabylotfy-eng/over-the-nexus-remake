@@ -385,14 +385,20 @@ than before (6.8 against 8.6). A ceiling over the opening spot is not by itself 
 reason to change the lighting - what the camera sees from that spot is, and on
 these two the preset made it worse.
 
-`crt01` has 422 vertices, the smallest map of the 68, and its capture is an empty
-black frame with three townsfolk standing in it. Its colours are bright (mean
-vertex colour 138, 129, 121) and it has something 82 units overhead, so neither
-exposure nor an interior preset is the answer: the geometry is not in front of the
-camera. Still open.
+`crt01` and `std04` were the same problem, and it was not lighting at all: their
+opening spots sat in empty corners of sparse maps. crt01 is 422 vertices over a
+1195-unit square with nothing within 100 units of the spot it opened on; std04 is
+1454 vertices over 3057 by 6482 with nothing within 300. `startpick.py` now takes
+`--geom`, which scores a spot by how much of the map's own geometry stands near it
+before it scores openness, and `build_map_npcs.py --geom` passes it through. Both
+maps were re-placed with it and both now render their own places: crt01 from a mean
+luminance of 10.4 to 61.2, std04 from 10.7 to 92.2. The geometry was always there;
+the camera was standing in a field with nothing in it.
 
-`std04` is the same shape of problem from the other end: its vertex colours are
-almost pure white (254) and it renders at 10.7, over a map 3057 by 6482 units with
-1454 vertices. Still open.
+The same sweep found a second thing worth recording: the protagonist's textures
+were being read from `/map/tex-hd/`, which is where a one-off run had once put them
+and which no build step reproduces. They are read from
+`app/public/map/chars/player01/` now, beside the mesh that uses them, so the batch
+that builds the characters builds his textures too.
 
 `nbd03`, `nbd01`, `pit01` are still unsorted.

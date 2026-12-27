@@ -57,15 +57,19 @@ TITLES = {
 }
 
 
-def place_start(m, lines):
+def place_start(m, lines, geom=False):
     """The opening spot from startpick, and one townsfolk per line on open ground."""
     import subprocess
     here = os.path.dirname(os.path.abspath(__file__))
     walk = os.path.join(OUT, '%s-walk.json' % m)
     start = {'x': 0, 'z': 0}
     try:
-        out = subprocess.run([sys.executable, os.path.join(here, 'startpick.py'), walk, '--top', '1'],
-                             capture_output=True, text=True, timeout=120).stdout
+        cmd = [sys.executable, os.path.join(here, 'startpick.py'), walk, '--top', '1']
+        if geom:
+            mesh = os.path.join(OUT, '%s-mesh.json' % m)
+            if os.path.exists(mesh):
+                cmd += ['--geom', mesh]
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=120).stdout
         for line in out.splitlines():
             parts = line.split()
             if parts and parts[0] == '1' and len(parts) >= 3:
@@ -98,7 +102,7 @@ def place_start(m, lines):
     return start, out_npcs
 
 
-def main(maps):
+def main(maps, geom=False):
     for m in maps:
         msgs = messages(m)
         lines = []
@@ -112,7 +116,7 @@ def main(maps):
         # so a title is only taken where the map's own text states it, and left
         # empty otherwise rather than guessed.
         title = TITLES.get(m, '')
-        start, cells = place_start(m, lines)
+        start, cells = place_start(m, lines, geom)
         doc = {
             'map': m,
             'title': title,
@@ -127,4 +131,7 @@ def main(maps):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:])
+    # --geom scores the opening spot by the map's own geometry as well, for maps
+    # with so little of it that open ground alone can land on an empty corner
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    main(args, geom='--geom' in sys.argv[1:])

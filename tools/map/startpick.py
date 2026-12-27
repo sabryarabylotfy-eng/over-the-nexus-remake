@@ -67,6 +67,8 @@ def main():
     ap.add_argument('--top', type=int, default=5)
     ap.add_argument('--cam', default='78,50', help='dist,height the map uses')
     ap.add_argument('--cells', type=int, default=3, help='clearance needed around the spot')
+    ap.add_argument('--geom', default='', help='mesh json to score the spot by the map\'s own geometry')
+    ap.add_argument('--geom-radius', type=float, default=60.0)
     a = ap.parse_args()
     dist, height = [float(x) for x in a.cam.split(',')]
 
@@ -107,7 +109,29 @@ def main():
             spill = max(over_w, over_e, over_n, over_s)
             rows.append((tight, -spill, c, r, px, pz, open_n, open_s, open_e, open_w, spill))
 
-    rows.sort(reverse=True)
+    # A map with very little geometry - a sparse stage, a wide flat field - can
+    # satisfy the open-ground rule in a corner where there is nothing to see. When
+    # asked, the spot is scored by how much of the map's own geometry stands near
+    # it as well, and that comes before openness, because a spot with nothing
+    # around it is a spot with nothing on screen.
+    if a.geom:
+        import struct
+        j = json.load(open(a.geom))
+        b = open(a.geom.replace('.json', '.bin'), 'rb').read()
+        hl, stride = struct.unpack_from('<II', b, 0)
+        start_at = 8 + hl
+        n_v = j['vertexCount']
+        raw = np.frombuffer(b, dtype=np.uint8, count=n_v * stride, offset=start_at).reshape(n_v, stride)
+        vp = raw[:, 0:12].copy().view('<f4').reshape(n_v, 3).astype(float)
+        scored = []
+        for row in rows:
+            tight, negspill, c, r, px, pz, on, os_, oe, ow, spill = row
+            near = int((np.hypot(vp[:, 0] - px, vp[:, 2] - pz) < a.geom_radius).sum())
+            scored.append((near, tight, negspill, row))
+        scored.sort(key=lambda t: (t[0], t[1], t[2]), reverse=True)
+        rows = [t[3] for t in scored]
+    else:
+        rows.sort(reverse=True)
     print('cells with clearance %d: %d' % (a.cells, len(rows)))
     print('cam dist %.0f height %.0f' % (dist, height))
     print('%3s %8s %8s %5s %5s %5s %5s %8s' % ('#', 'x', 'z', 'openN', 'openS', 'openE', 'openW', 'spill'))
