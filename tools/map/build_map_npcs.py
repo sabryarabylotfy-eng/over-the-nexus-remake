@@ -57,13 +57,19 @@ TITLES = {
 }
 
 
-def place_start(m, lines, geom=False, clear=False):
+def place_start(m, lines, geom=False, clear=False, forced=None):
     """The opening spot from startpick, and one townsfolk per line on open ground."""
     import subprocess
     here = os.path.dirname(os.path.abspath(__file__))
     walk = os.path.join(OUT, '%s-walk.json' % m)
     start = {'x': 0, 'z': 0}
+    if forced:
+        # a spot chosen by looking at the capture, for maps where the rules below
+        # landed somewhere the map cannot be seen from
+        start = {'x': forced[0], 'z': forced[1]}
     try:
+        if forced:
+            raise RuntimeError('forced')
         cmd = [sys.executable, os.path.join(here, 'startpick.py'), walk, '--top', '1']
         if geom:
             mesh = os.path.join(OUT, '%s-mesh.json' % m)
@@ -104,7 +110,7 @@ def place_start(m, lines, geom=False, clear=False):
     return start, out_npcs
 
 
-def main(maps, geom=False, clear=False):
+def main(maps, geom=False, clear=False, forced=None):
     for m in maps:
         msgs = messages(m)
         lines = []
@@ -118,7 +124,7 @@ def main(maps, geom=False, clear=False):
         # so a title is only taken where the map's own text states it, and left
         # empty otherwise rather than guessed.
         title = TITLES.get(m, '')
-        start, cells = place_start(m, lines, geom, clear)
+        start, cells = place_start(m, lines, geom, clear, forced)
         doc = {
             'map': m,
             'title': title,
@@ -136,4 +142,8 @@ if __name__ == '__main__':
     # --geom scores the opening spot by the map's own geometry as well, for maps
     # with so little of it that open ground alone can land on an empty corner
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    main(args, geom='--geom' in sys.argv[1:], clear='--clear' in sys.argv[1:])
+    start_at = None
+    for a in sys.argv[1:]:
+        if a.startswith('--start='):
+            start_at = [float(v) for v in a.split('=', 1)[1].split(',')]
+    main(args, geom='--geom' in sys.argv[1:], clear='--clear' in sys.argv[1:], forced=start_at)

@@ -175,6 +175,42 @@ def main():
                         return True
                 return False
 
+            # One open space, not just a clear line: the camera has to stand on
+            # ground the player can walk to. If its cell is in another room, or in
+            # a wall, the view is through something even when nothing crosses the
+            # straight line between them.
+            comp = np.full((n, n), -1, np.int32)
+            cur = 0
+            for r0 in range(n):
+                for c0 in range(n):
+                    if not walk[r0, c0] or comp[r0, c0] >= 0:
+                        continue
+                    stack = [(r0, c0)]
+                    comp[r0, c0] = cur
+                    while stack:
+                        rr, cc = stack.pop()
+                        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                            r2, c2 = rr + dr, cc + dc
+                            if 0 <= r2 < n and 0 <= c2 < n and walk[r2, c2] and comp[r2, c2] < 0:
+                                comp[r2, c2] = cur
+                                stack.append((r2, c2))
+                    cur += 1
+
+            def same_room(px, pz):
+                cc0 = int((px - x0) / sx)
+                rr0 = int((pz - z0) / sz)
+                cc1 = int((px - x0) / sx)
+                rr1 = int((pz + dist - z0) / sz)
+                if not (0 <= rr0 < n and 0 <= cc0 < n and 0 <= rr1 < n and 0 <= cc1 < n):
+                    return False
+                if comp[rr0, cc0] < 0 or comp[rr1, cc1] < 0:
+                    return False
+                return comp[rr0, cc0] == comp[rr1, cc1]
+
+            same = [r for r in rows if same_room(r[4], r[5])]
+            if same:
+                rows = same
+
             if len(rows) > 400:
                 rows = rows[:400]
             open_spots = [r for r in rows if not wall_between(r[4], r[5]) and not wall_ahead(r[4], r[5])]

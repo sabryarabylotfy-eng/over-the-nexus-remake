@@ -444,3 +444,17 @@ nbd03 is still nearly black. Both maps were put back to the spots they had, sinc
 a brighter frame with the player behind a wall is not an improvement, and the rule
 stays in the tool for the next attempt, which has to require the player and the
 view to be in the same open space rather than only an unobstructed line.
+
+A second attempt at nbd03 and nbd01 was tried and also put back. Two more rules were
+written - the camera must stand on ground in the same walkable component as the
+player, and `build_map_npcs.py --start=x,z` can take a spot chosen from a capture -
+and six candidate spots per map were rendered and measured. Both rules still
+landed on spots that render as a wall, and the brightness measure is not a fit
+criterion: the brightest candidate on nbd03 (84.0 mean) is a flat blue wall filling
+the whole frame with no character in it. Brightness says a wall is lit, not that
+the map can be seen.
+
+What these two maps need is a criterion of coverage, not brightness - how much of
+the frame is map geometry at a range, with the player and a townsman in it - and
+then the spot is chosen against that. Both maps keep the spots they had until that
+exists; nothing else was touched.
