@@ -3,8 +3,8 @@
  "title": "",
  "note": "The game's message table for this map holds no lines (man02_txt_e.bin is 4 bytes: two offsets with nothing between them), so there are no townsfolk lines to place.",
  "start": {
-  "x": 50.9,
-  "z": -11.4
+  "x": 6.6,
+  "z": -18.62
  },
  "npcs": []
 }

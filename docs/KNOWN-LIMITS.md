@@ -356,3 +356,32 @@ on this map are placed by the remake" when there is nobody on the map.
 Scanning all 83 English message tables in `RPG_SCRIPT_MES_TXT` for the alphabet probe, 11
 tables carry it (bar01, crt01, dok02, dok03, dok04, dok05, lan02, lan04, sta05, tur01,
 wht01), one line each, 11 lines in all. `tools/map/build_map_npcs.py` rejects all of them.
+
+## The dark maps were opening on the wrong spot, not graded wrong
+
+Measured as mean luminance over the picture, the eight worst maps sat at 0.012 to 0.091
+while working maps sit at 0.40 to 0.52. nbd03 was the worst at 0.012, and it turned out to
+be drawing a black frame: 1,064 drawElements per frame, no GL error, all 21 of its textures
+present and normal (mean 0.47, brighter than bad01's 0.28), vertex colours normal, mesh
+bounds and indices valid. Raising exposure to 4, ambient to 1, culling off and shadows off
+changed nothing, and moving the camera to the map's own floor (-30.9) changed nothing. The
+map was fine; the opening spot was in a place with no map around it.
+
+The opening spot is now chosen from the map's own geometry: the walkable cell nearest the
+centre of mass of the map's vertices, at least three cells from any wall. That fixed the
+worst of them:
+
+    nbd03   0.012 -> 0.370      nbd01   0.033 -> 0.509
+    dae04   0.038 -> 0.297      spi07   0.019 -> 0.141
+    man02   0.045 -> 0.114      und02   0.054 -> 0.076
+
+Two were put back where they were, because the new spot measured no better and looked
+worse: man01 (0.064 at the new spot against 0.091 at the old one) and bad03, whose new spot
+put the camera inside a wall and, with its indoor exposure of 1.9, blew the picture out to
+0.80.
+
+Still dim and still to do, honestly: spi07 0.141, man02 0.114, bad03 0.092, man01 0.090 and
+und02 0.076. Those are interiors and shaded streets, so some of it is the map being dark;
+the next pass should look at each and decide whether it is a grade (per-map exposure in that
+map's own npcs json) or another spot with nothing around it, rather than applying one
+number to all five.

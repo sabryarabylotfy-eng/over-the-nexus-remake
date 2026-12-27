@@ -3,8 +3,8 @@
  "title": "",
  "note": "Lines are the game's own, from dae04_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
-  "x": -60.5,
-  "z": 150.2
+  "x": 1.74,
+  "z": 21.82
  },
  "npcs": [
   {
