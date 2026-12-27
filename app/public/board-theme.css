@@ -119,15 +119,11 @@ html[data-wide="0"] .sidebar { display: none; }
 }
 .field {
   display: grid;
-  grid-template-columns: minmax(80px, 104px) repeat(5, minmax(0, 136px)) minmax(80px, 104px);
+  grid-template-columns: minmax(80px, 104px) repeat(5, minmax(0, 98px)) minmax(80px, 104px);
   grid-template-rows: repeat(4, minmax(0, 1fr));
   gap: clamp(9px, 0.9vw, 13px);
   justify-content: center; min-height: 0;
-  /* Centred in the room the board actually has, not in the whole board: the
-     sidebar owns the right 231px, and a field centred across all of it walks
-     under the panel as soon as it is wide enough to hold a turned card. */
-  width: 100%; max-width: 990px; margin: 0 auto;
-  margin-left: calc((100% - 231px - 990px) / 2); padding: 7px;
+  width: 100%; max-width: 756px; margin: 0 auto; padding: 7px;
 }
 /* The board is two panels, one per player, with the seam between them. The seam
    is the row gap itself, so it costs no board height. */
