@@ -640,3 +640,24 @@ Standing at this point: 39 of 68 maps pass, 29 fail. The failures are opening sp
 pocket (lan01, man04, min01, nbd01, pit02, pit03, pop03, por01, scg01, sta02, tow04, und01),
 townsfolk that cannot be walked to (lan01, min01, pit03, pop03, por01, scg01, skb01, spi07,
 sta02, und01, und02), or both. The sweep continues map by map.
+
+## Handover: work paused here
+
+The owner paused work on this repository. Nothing below is finished; it is where the work
+stops, written down so it can be picked up without guessing.
+
+- The walk grids were stored transposed - [x][z] written out, [row=z][col=x] read by
+  everything that uses them - so collision, the camera's back-off test, every opening spot
+  and every townsperson position were all being worked out at right angles to the maps.
+  That is fixed: walkgrid.py writes [z][x] and tools/map/fixwalkorder.py turned the 68
+  existing grids over. No walkable cell on any map lacks floor now.
+- The opening spots are re-picked only as far as batch 1: 17 maps whose opening cell was
+  not walkable at all, plus lan02 rebuilt at 192 cells with a ceiling of 80. On the
+  acceptance test in tools/map/accept.py, 39 of 68 maps pass and 29 fail - opening spots in
+  a pocket, or townsfolk that cannot be walked to, or both. Those 29 are the remaining work.
+  The 17 re-spotted maps pass the mechanical test but only six of them have had their
+  frames rendered, and none has been looked at yet.
+- lan03 is the worked example: before, the player hung in empty space over nothing, mean
+  luminance 0.066; after, he stands on the road with his shadow under him, 0.422.
+- Build 36 (release v36) contains the transposed collision. It must not be given to anyone
+  as the current build. No build has been cut since.
