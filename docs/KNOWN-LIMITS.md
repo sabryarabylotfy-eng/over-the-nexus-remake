@@ -479,3 +479,30 @@ Two more things found while measuring, both recorded rather than fixed:
 - Even with the corrected picker, both maps have spots that look worse than the ones they
   had: crs04 opens as a wide shot with the player small, pop03 with him barely in frame. Both
   were put back to their committed spots rather than shipped as an unverified change.
+
+## The map's own ground, and what it did and did not fix
+
+Each walk grid now carries "ground": the height of the lowest upward-facing surface in every
+cell, in the map's own units (tools/map/groundgrid.py, 68 maps, water excluded). The camera's
+height and aim are measured from that instead of from world zero, and the player and the
+townsfolk are placed on it, so nobody floats or sinks on a map whose floor is not at zero.
+
+Measured on the player alone, shadows off, central band of the frame so a townsperson cannot
+join the measurement, in a 600-pixel frame:
+
+    crs01   camera not cut, 66.3 of 78 back, eye 52.9    105 px tall, feet at 0.547
+    pop03   cut to 22 back, eye 64 (climb 0.25)           53 px tall, feet at 0.502
+    crs04   cut to 22 back, eye 64                        63 px tall, feet at 0.498
+    nbd03   cut to 22 back, eye 64                        68 px tall, feet at 0.517
+
+    the same two at climb 0 (eye 50): crs04 87 px, feet 0.49; pop03 148 px, feet 0.595
+
+So the climb trades size for position: it centres him and halves him. Not climbing keeps his
+size and leaves him low, which is what he looked like before. The ground fix does not touch
+either case, because both maps' opening spots sit on a floor at zero (their maps reach -48.8
+and -8.8 elsewhere); it matters for maps whose floor is not zero, and there it is right.
+
+The fault left on these two is that the camera has only 22 units of room behind the player.
+The honest options are a spot with more room behind it (the corrected picker finds cells with
+78, but the two spots it chose framed worse and were put back) or a camera that does not
+depend on room behind the player at all. Neither is decided here.

@@ -243,6 +243,8 @@ Promise.all([
   fetch(`/map/${MAP}-mesh.bin`).then(r => r.arrayBuffer()),
 ]).then(async ([w, n, header, buf]) => {
   walk = w; npcs = n.npcs || []; npcDoc = n;
+  // each person stands on the floor under them, from the map's own ground grid
+  for (const p of npcs) p.y = groundAt(p.x, p.z);
   // A map with nobody standing in it says so, in that map's own words, instead of
   // claiming the remake placed characters here.
   const noteChars = document.getElementById('map-note-chars');
@@ -475,6 +477,19 @@ function cellCentre(c, r) {
   const [x0, z0] = walk.min, [x1, z1] = walk.max;
   return { x: x0 + (c + 0.5) * (x1 - x0) / walk.n, z: z0 + (r + 0.5) * (z1 - z0) / walk.n };
 }
+// How high the map's own floor is under a point. The camera and the people are placed on
+// this, not on world zero: the maps do not share a floor (crs01 sits at -2, pop03 at -48.8),
+// so an absolute camera height put the camera far higher over some maps than others.
+function groundAt(x, z) {
+  if (!walk || !walk.ground) return 0;
+  const [x0, z0] = walk.min, [x1, z1] = walk.max;
+  const c = Math.floor((x - x0) / (x1 - x0) * walk.n);
+  const r = Math.floor((z - z0) / (z1 - z0) * walk.n);
+  if (r < 0 || c < 0 || r >= walk.n || c >= walk.n) return 0;
+  const g = walk.ground[r][c];
+  return (typeof g === 'number' && g > -9000) ? g : 0;
+}
+
 function walkableAt(x, z) {
   const [x0, z0] = walk.min, [x1, z1] = walk.max;
   const c = Math.floor((x - x0) / (x1 - x0) * walk.n);
@@ -539,8 +554,9 @@ function camera() {
   const back = camBack();
   const cut = Math.max(0, CAM.dist - back);
   const climb = CAM.climb === undefined ? 0.25 : CAM.climb;
-  const eye = [camAt.x, CAM.height + cut * climb, camAt.z + back];
-  const target = [camAt.x, CAM.aim, camAt.z];
+  const gy = groundAt(camAt.x, camAt.z);
+  const eye = [camAt.x, gy + CAM.height + cut * climb, camAt.z + back];
+  const target = [camAt.x, gy + CAM.aim, camAt.z];
   const up = [0, 1, 0];
   const view = lookAt(eye, target, up);
   const proj = perspective(CAM.fov, W / H, 1, 1400);
@@ -555,7 +571,7 @@ function draw() {
   if (!ready) return;
   const cam = camera();
   faceTownsfolk(cam);
-  const charAt = { x: player.x, z: player.z };
+  const charAt = { x: player.x, z: player.z, y: groundAt(player.x, player.z) };
   const charM = charMesh ? charMatrix(cam, charAt) : null;
   if (charM) charLightVP = charLight(charAt);
 
@@ -863,7 +879,7 @@ function charMatrix(cam, npc, mesh, yaw, walk) {
   const feet = new Float32Array([1, 0, 0, 0, 0, breath, 0, 0, 0, 0, 1, 0, 0, -m0.base * breath, 0, 1]);
   const sway = new Float32Array([cr, sr, 0, 0, -sr, cr, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
   const tilt = new Float32Array([1, 0, 0, 0, 0, cl, sl, 0, 0, -sl, cl, 0, 0, 0, 0, 1]);
-  const place = new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, npc.x, bob, npc.z, 1]);
+  const place = new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, npc.x, (npc.y || 0) + bob, npc.z, 1]);
   return mul(place, mul(tilt, mul(sway, feet)));
 }
 
