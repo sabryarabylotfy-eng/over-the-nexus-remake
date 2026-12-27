@@ -555,8 +555,11 @@ function camera() {
   const cut = Math.max(0, CAM.dist - back);
   const climb = CAM.climb === undefined ? 0.25 : CAM.climb;
   const gy = groundAt(camAt.x, camAt.z);
+  // the camera looks at the player's own floor, not at the ground under the camera:
+  // where those differ, he sat off-centre in the frame
+  const py = groundAt(player.x, player.z);
   const eye = [camAt.x, gy + CAM.height + cut * climb, camAt.z + back];
-  const target = [camAt.x, gy + CAM.aim, camAt.z];
+  const target = [camAt.x, py + CAM.aim, camAt.z];
   const up = [0, 1, 0];
   const view = lookAt(eye, target, up);
   const proj = perspective(CAM.fov, W / H, 1, 1400);

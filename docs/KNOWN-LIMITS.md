@@ -506,3 +506,30 @@ The fault left on these two is that the camera has only 22 units of room behind 
 The honest options are a spot with more room behind it (the corrected picker finds cells with
 78, but the two spots it chose framed worse and were put back) or a camera that does not
 depend on room behind the player at all. Neither is decided here.
+
+## The two spots that were still wrong, and bad01's start
+
+nbd01 opened with the player cut off at the bottom edge and nbd03 with him small down a
+corridor. Both were moved by rendering three candidates per map and looking at them, not by
+trusting a score: on nbd01 two of the three candidates put the camera facing a wall with no
+player in the picture at all, and on nbd03 the first candidate was the good one. pop03 needed
+the same treatment - its first spot showed a dark wall and no player.
+
+All three now open with the whole player in frame, feet included, verified by capture. bad01
+had no start at all and fell back to the default; it has a real one now, on a walkable cell
+with room behind it for the camera, nearest its geometry.
+
+The camera's aim point is now the player's own ground rather than the ground under the
+camera. Where those two differ the player sat off-centre; on these maps both are zero, so
+nothing moved here.
+
+## Every map has a spot with room behind it, so the side-swing camera is not needed
+
+Checked all 68 walk grids for the best camera room any cell on the map offers: no map lacks
+a spot with at least 60% of the camera's distance clear behind it, and eight maps top out at
+62 to 74 units rather than the full 78 (bad10, dae05, dok01, flw01, hom01, hom03, scd01,
+scd02). That is 79% to 95% of the distance, which the quarter climb covers without any
+sideways swing.
+
+So the branch camera-side-swing is deleted rather than merged. A camera that turns a narrow
+alley into a side view is worse than a small player, and there is no map that needs it.

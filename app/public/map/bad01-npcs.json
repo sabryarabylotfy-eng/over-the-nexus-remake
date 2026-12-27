@@ -43,5 +43,9 @@
     "Hey, hey...\nThis has gotten serious..."
    ]
   }
- ]
+ ],
+ "start": {
+  "x": 28.63,
+  "z": -9.92
+ }
 }
