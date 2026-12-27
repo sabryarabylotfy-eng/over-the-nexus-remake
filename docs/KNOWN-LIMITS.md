@@ -55,3 +55,36 @@ section or in a pac entry that was not extracted here.
 The deck files do carry duelist names (`rpg003_4_uryu`, `rpg005_4_himuro`,
 `rpg009_6_kuroe` and so on, 113 story decks, the middle field an enum from 0 to 8), so
 once the actors are found there is a name to match them against.
+
+## The ROM image is here, and the script decompressor was missing from the tree
+
+Two corrections, both mine.
+
+The ROM image is on this machine after all:
+`/tmp/rom/Yu-Gi-Oh! 5D's - World Championship 2011 - Over the Nexus (USA) (En,Ja,Fr,De,Es,It).nds`,
+128 MB, md5 3443aabea824e720d6cd6f4bf39c8f9a, with two identical copies in `/tmp/romx` and
+`/tmp/romdl/x`. Everything earlier that said the original archive was not available was
+wrong, including the note that the ROM's scene-name offsets could not be checked.
+
+`tools/script/lz.py` is new and restores something the tree had lost: the .lzws files are
+not stored raw, they are Nintendo LZ77 type 0x10 streams. The module that decoded them was
+never committed, so every tool that imports `lz` had been failing since the last rebuild.
+With it back, all 97 scripts decode, 2,899,423 bytes of code in total. Two things in it are
+worth writing down because both cost time: the header is one type byte and a 24-bit size,
+and a **set** flag bit means a back reference, not a literal.
+
+`tools/rom/nds.py` is also new and reads the image directly. It reports the header, dumps
+arm9 (552,652 bytes, RAM base 0x02000000, entry 0x02000800, stored uncompressed) and lists
+the 50 arm9 overlays from the table at 0x8b000. Two format facts it settled:
+
+- FAT entries are (start, end) pairs, not (offset, size). Treating them as offset and size
+  made every file look wrong.
+- The first 50 FAT entries are the overlays; the .pac archives follow. The overlay table's
+  file id indexes the FAT, and its flags word carries the compressed size in the low 24 bits
+  (0x010035e0 for overlay 0, whose file is 13,792 bytes for 19,584 bytes of RAM).
+
+What is still unread: the overlays are compressed by a scheme that is not LZ77 0x10, not
+BLZ, not zlib, gzip or lzma, and does not decode under any of the LZSS variants tried
+(set/clear flag bit, ±1 distance, start offsets 0-7). Until that is cracked, the overlay
+code - which is where the script VM and the per-map actor records most likely live - cannot
+be read. That is an open item, not a wall.
