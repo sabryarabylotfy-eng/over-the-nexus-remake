@@ -385,3 +385,23 @@ und02 0.076. Those are interiors and shaded streets, so some of it is the map be
 the next pass should look at each and decide whether it is a grade (per-map exposure in that
 map's own npcs json) or another spot with nothing around it, rather than applying one
 number to all five.
+
+## The five that stayed dim: a grade per map, chosen by looking
+
+With the opening spots fixed, five maps were still dark. Each was rendered at four exposures
+and looked at rather than judged by one number, because brightness alone rewards a bright
+wall: mean luminance is noisy here (the camera eases into place, so the same setting measured
+0.096 and 0.126 on two runs of man01), so the picture decided.
+
+    spi07   1.4   a green pond and trees; 1.9 already loses the greens
+    man02   1.9   a lit doorway in a dark room; 2.5 blows the light into a white blob
+    und02   1.4   tables and floor tiles; 2.5 turns the tiles into white
+    man01   1.4   a lit wall in a small room; 1.9 starts to hotspot the floor
+    bad03   1.9   unchanged - the room reads at its existing 1.9
+
+These are the same kind of setting the maps already carry: a display gain in that map's own
+npcs json, not new art and not a relight. Nothing was raised past the point where the map's
+own textures start to wash out.
+
+Still open on bad03: the camera pulls in tight behind the player in that spot, so he fills
+the frame. That is the camera's wall-avoidance, not the grade, and it is not fixed here.
