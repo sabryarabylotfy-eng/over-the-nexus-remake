@@ -307,3 +307,52 @@ but that is an inference and the engine's rule is not readable yet.
 
 Consequence for our data: story.json's `speaker` field is really "the bust on screen", and
 should be treated and named that way until the engine says otherwise.
+
+## Two maps had no ground to walk on: lan02 and pss02
+
+Both opened with the player frozen at the origin, and both walk grids came out with 0
+walkable cells of 9,216. Two separate causes, both in the grid derivation.
+
+pss02 - the rule compared every cell's ceiling against the map-wide median floor height, so
+any map whose ground is not flat rejected itself. The test is local now: a cell is walkable
+when the surface over it has nothing within 0.5 units above it. pss02 went from 0 to 1,907
+walkable cells.
+
+lan02 - it draws the sea as four full-size planes of the game's water texture (`bad_wt01`)
+stacked between y=-135 and y=-100, and they covered every cell, so every cell had two
+surfaces and the ceiling test rejected it. Water is not ground; the grid now skips that
+texture. lan02 went from 0 to 576 walkable cells, all on the road at y=-57.6.
+
+Cells reachable only as decoration are dropped too: lan02's flame rings float 1,300 units
+over the road and had left four cells of floor in the air.
+
+Both maps now name an opening spot on their own ground (lan02 201.98,-127.45; pss02
+-51.85,-414.29) instead of {x:0,z:0}. Verified by loading each map and pressing all four
+directions: the player moves, and stands on the road in both captures.
+
+## lan02 is a Turbo Duel lane, not a town
+
+Its own textures are the sky, the road and the ring gates, and its 80 message entries are
+the Start Dash tutorial ("When the second to last signal lights up, just press and hold the
+A button"). Nothing in the map's data places a standing person, so it draws no townsfolk.
+Its walk grid now covers the road, so it can be walked, but it is a track and not a place.
+
+## The nine maps with no townsfolk, and why
+
+The reason is different per map, so each map's own note now says which it is instead of the
+old blanket line that implied lines were being shown:
+
+- kry01, man01, man02, man04 - the game's message table is 4 bytes: two offsets with no
+  text between them.
+- pss02, scd01, scd02 - the game ships no message table for these maps at all.
+- pop04 - 5 lines exist, none placed yet.
+- lan02 - 80 entries, none placed yet (see above).
+
+The note under the map now prints the map's own explanation instead of "Character positions
+on this map are placed by the remake" when there is nobody on the map.
+
+## The font probe string, counted across every table
+
+Scanning all 83 English message tables in `RPG_SCRIPT_MES_TXT` for the alphabet probe, 11
+tables carry it (bar01, crt01, dok02, dok03, dok04, dok05, lan02, lan04, sta05, tur01,
+wht01), one line each, 11 lines in all. `tools/map/build_map_npcs.py` rejects all of them.

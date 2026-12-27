@@ -2,6 +2,10 @@
 
 One entry per build, newest first. Each line is a change, not a task.
 
+## Build 36
+- Four townsfolk were saying the font's own width probe, "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890", and four more were saying a run of digits. Both are probe strings the game keeps at the end of its text block to measure glyph widths, and the message extractor was reading them as dialogue. The extractor now rejects them, and the eight maps that carried one no longer have a person standing there with nothing to say.
+- Pressing space or clicking while the story file was still loading threw "Cannot read properties of null (reading 'chapters')" and the story stopped. The overlay now waits for its own data before it reads it, and the same guard covers the whole story path.
+
 ## Build 35
 - The world is whole: all 68 maps are built from the game's own geometry and textures, up from one.
 - Every person in that world stands on the game's own character model, posed by the same batch that poses the protagonist, so the townsfolk and the player stand the same way.

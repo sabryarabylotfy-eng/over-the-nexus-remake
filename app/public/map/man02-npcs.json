@@ -1,7 +1,7 @@
 {
  "map": "man02",
  "title": "",
- "note": "Lines are the game's own, from man02_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "note": "The game's message table for this map holds no lines (man02_txt_e.bin is 4 bytes: two offsets with nothing between them), so there are no townsfolk lines to place.",
  "start": {
   "x": 50.9,
   "z": -11.4

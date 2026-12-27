@@ -1126,14 +1126,19 @@ let storyData = null, storyCh = 0, storyLine = 0, storyOverlay = null;
 
 function storyArt(src) {
   if (!src) return src;
-  if (storyData.art === 'hd' && src.startsWith('/story/')) {
+  if (storyData && storyData.art === 'hd' && src.startsWith('/story/')) {
     return src.replace('/story/', '/story/hd/').replace(/\.png$/, '.webp');
   }
   return src;
 }
 
 function storyRender() {
+  // The overlay is on screen before story.json has arrived, and its own hint tells the
+  // player to click or press space. Doing that during the fetch used to read
+  // storyData.chapters off null and throw; the guard is the fix, not a slower fetch.
+  if (!storyData || !storyOverlay) return;
   const ch = storyData.chapters[storyCh];
+  if (!ch || !ch.lines) return;
   const line = ch.lines[storyLine];
   if (!line) return;
   const bg = storyOverlay.querySelector('.so-bg');
@@ -1191,7 +1196,9 @@ function storyLeave(scene) {
 }
 
 function storyAdvance() {
+  if (!storyData || !storyOverlay) return;
   const ch = storyData.chapters[storyCh];
+  if (!ch || !ch.lines) return;
   if (storyLine < ch.lines.length - 1) { storyLine++; storyRender(); return; }
   storyMarkSeen(storyCh);
   const next = storyData.chapters[storyCh + 1];
@@ -1257,11 +1264,12 @@ function openStory() {
 }
 
 document.addEventListener('click', (e) => {
-  if (!storyOverlay || e.target.closest('.so-hint')) return;
+  if (!storyOverlay || !storyData || e.target.closest('.so-hint')) return;
   storyAdvance();
 });
 document.addEventListener('keydown', (e) => {
   if (!storyOverlay) return;
   if (e.key === 'Escape') { e.preventDefault(); storyClose(); return; }
+  if (!storyData) return;
   if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); storyAdvance(); }
 });

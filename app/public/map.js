@@ -243,6 +243,14 @@ Promise.all([
   fetch(`/map/${MAP}-mesh.bin`).then(r => r.arrayBuffer()),
 ]).then(async ([w, n, header, buf]) => {
   walk = w; npcs = n.npcs || []; npcDoc = n;
+  // A map with nobody standing in it says so, in that map's own words, instead of
+  // claiming the remake placed characters here.
+  const noteChars = document.getElementById('map-note-chars');
+  if (noteChars) {
+    noteChars.textContent = npcs.length
+      ? "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own."
+      : (n.note || 'No townsfolk are placed in this map.');
+  }
   // a map can set its own camera: how far back and how high suit one map's
   // streets do not suit another's, so the numbers live with the map
   if (n.cam) {

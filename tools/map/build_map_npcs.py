@@ -31,6 +31,24 @@ PLACES = ['Satisfaction Town', 'Crash Town', 'Fountain Plaza', 'Mine', 'Stadium'
 
 BAD = re.compile(r'\\[A-Za-z]{2}\d{2,4}|\\N[a-z]\d{4}|\\co\d\d|\\It\d\d')
 
+# The text block ends with the font's own probe strings - an alphabet run and a run of
+# digits, both used to measure glyph widths. They are not dialogue and one of them
+# reached four maps' townsfolk before this filter existed. A probe is a run of digits,
+# a run of 20+ letters and digits with no spaces, or anything containing the alphabet
+# in order; every real line in the game has a lowercase letter or a space, and none of
+# the 29 strings this rejects across 18 maps has one.
+PROBE = re.compile(r'^(?:[0-9]+|[A-Za-z0-9]{20,})$')
+ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+
+def is_probe(line):
+    t = line.strip()
+    if not t:
+        return False
+    if PROBE.match(t):
+        return True
+    return ALPHABET in t.upper()
+
 
 def messages(map_id):
     path = os.path.join(ROM, '%s_txt_e.bin' % map_id)
@@ -44,6 +62,8 @@ def clean(line):
     if not line.strip():
         return None
     if BAD.search(line):
+        return None
+    if is_probe(line):
         return None
     if line.count('\n') > 3:          # too long for a speech box
         return None

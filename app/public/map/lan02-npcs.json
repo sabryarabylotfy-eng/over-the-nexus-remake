@@ -1,10 +1,10 @@
 {
  "map": "lan02",
  "title": "",
- "note": "Lines are the game's own, from lan02_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "note": "This is the game's Turbo Duel lane: its own textures are the sky, the road and the ring gates, and its 80 message entries are the Start Dash tutorial spoken during the ride. Nothing in its data places a standing person, so no townsfolk are drawn.",
  "start": {
-  "x": 0,
-  "z": 0
+  "x": 201.98,
+  "z": -127.45
  },
  "npcs": []
 }

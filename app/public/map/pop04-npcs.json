@@ -1,7 +1,7 @@
 {
  "map": "pop04",
  "title": "",
- "note": "Lines are the game's own, from pop04_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "note": "The game's table for this map holds 5 lines and none is placed here yet.",
  "start": {
   "x": 9.6,
   "z": -16.6

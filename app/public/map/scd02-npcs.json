@@ -1,7 +1,7 @@
 {
  "map": "scd02",
  "title": "",
- "note": "Lines are the game's own, from scd02_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "note": "The game ships no message table for this map: there is no scd02_txt_e.bin in RPG_SCRIPT_MES_TXT, so it has no townsfolk lines to place.",
  "start": {
   "x": -2.8,
   "z": 6.8
