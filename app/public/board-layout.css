@@ -211,12 +211,21 @@ html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 1
    tall, so the turned card fits at exactly the size the upright one is. Turning
    a card therefore changes its orientation and nothing else - it does not shrink,
    and the row does not move. */
+/* The card is sized off the zone's height, because that is the dimension both
+   orientations need: a turned card is exactly as wide as the zone is tall. The
+   cap that keeps a turned card inside its own zone therefore has to be a cap on
+   the HEIGHT, taken from the zone's width. A max-width cannot do this job: on a
+   box with a fixed height and an aspect ratio it squeezes the width without
+   shortening the height, so the card comes out distorted - that is how an
+   upright card measured 80.8 x 163.5 (aspect 0.494 against the card's own
+   110/154) at a 1920 stage. With the cap on the height the card keeps its own
+   shape at every zone size, upright and turned. */
+.zone { container-type: size; }
 .zone > .card {
   inset: auto; left: 50%; top: 50%;
-  height: 100%; width: auto; aspect-ratio: 110 / 154;
-  /* the zone keeps a margin either side, so two cards in a row are never
-     touching: the gap comes out of the card's width, not out of its height */
-  max-width: calc(100% - 8px);
+  height: 100%;
+  height: min(100%, calc(100cqw - 8px));
+  width: auto; aspect-ratio: 110 / 154;
   transform: translate(-50%, -50%);
 }
 .zone > .card.def {
