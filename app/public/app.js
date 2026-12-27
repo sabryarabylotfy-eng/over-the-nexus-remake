@@ -1156,6 +1156,11 @@ function storyRender() {
    chapter ends, the story either stays in the same place or goes to the map the
    next chapter names, and the player is put back into the world there rather than
    dropped out of the game. */
+function storySeen() {
+  try { return new Set(JSON.parse(localStorage.getItem('ovn.story.seen') || '[]')); }
+  catch (e) { return new Set(); }
+}
+
 function storyMarkSeen(i) {
   try {
     const key = 'ovn.story.seen';
@@ -1221,15 +1226,27 @@ function openStory() {
     + '<div class="so-hint">click or space to continue · esc for the title</div>';
   document.getElementById('stage').appendChild(storyOverlay);
   // ?story=<index> opens one chapter, which is how the map hands the player into
-  // the story; with no index the story starts at the beginning.
-  const want = parseInt(new URLSearchParams(location.search).get('story') || '0', 10) || 0;
+  // the story. With no index it resumes at the first chapter not yet played, so a
+  // player coming back from the title picks up where the story left them.
+  const asked = new URLSearchParams(location.search).get('story');
+  const firstUnseen = () => {
+    const seen = storySeen();
+    for (let i = 0; i < storyData.chapters.length; i++) if (!seen.has(String(i))) return i;
+    return 0;
+  };
+  const want = asked === null ? -1 : (parseInt(asked, 10) || 0);
   const load = () => {
-    if (storyData) { storyCh = Math.min(want, storyData.chapters.length - 1); storyLine = 0; storyRender(); return; }
+    if (storyData) {
+      storyCh = want < 0 ? firstUnseen() : Math.min(want, storyData.chapters.length - 1);
+      storyLine = 0; storyRender(); return;
+    }
     fetch('/story.json').then((r) => {
       if (!r.ok) throw new Error(`story.json: HTTP ${r.status}`);
       return r.json();
     }).then((j) => {
-      storyData = j; storyCh = Math.min(want, j.chapters.length - 1); storyLine = 0; storyRender();
+      storyData = j;
+      storyCh = want < 0 ? firstUnseen() : Math.min(want, j.chapters.length - 1);
+      storyLine = 0; storyRender();
     }).catch((e) => {
       storyOverlay.querySelector('.so-text').textContent =
         `The story file did not load (${e.message}). The duel is behind CONTINUE on the title.`;
