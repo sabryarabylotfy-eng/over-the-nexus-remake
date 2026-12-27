@@ -4,7 +4,7 @@
  "note": "Lines are the game's own, from nbd01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
   "x": 66.01,
-  "z": -20.62
+  "z": -75.05
  },
  "npcs": [
   {
