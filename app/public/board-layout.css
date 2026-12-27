@@ -205,16 +205,24 @@ html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 1
 .card .c-stats { display: none; }
 .card .c-art { border-radius: 5px; }
 
-/* A monster in defence is laid on its side. The zone is wider than it is tall,
-   so the card is sized off the zone's width and then turned: the card's own
-   110:154 shape is kept exactly (no scale, no stretch), and because the element
-   is centred on the zone's middle point the turned card sits inside the zone
-   with the same margin an upright one gets. */
+/* A zone is measured on its widest case, not on an upright card.
+   A card keeps its own 110:154 shape and is sized off the zone's height, which
+   is the dimension a turned card needs; every zone is at least as wide as it is
+   tall, so the turned card fits at exactly the size the upright one is. Turning
+   a card therefore changes its orientation and nothing else - it does not shrink,
+   and the row does not move. */
+.zone > .card {
+  inset: auto; left: 50%; top: 50%;
+  height: 100%; width: auto; aspect-ratio: 110 / 154;
+  /* the zone keeps a margin either side, so two cards in a row are never
+     touching: the gap comes out of the card's width, not out of its height */
+  max-width: calc(100% - 8px);
+  transform: translate(-50%, -50%);
+}
 .zone > .card.def {
-  left: 50%; right: auto; top: 50%; bottom: auto;
-  width: calc(100% * 110 / 154); height: auto;
   transform: translate(-50%, -50%) rotate(90deg);
 }
+.zone > .card:hover { transform: translate(-50%, -50%) scale(1.06); }
 .zone > .card.def:hover { transform: translate(-50%, -50%) rotate(90deg) scale(1.06); }
 /* The SET badge is state, not part of the card, so it does not turn with it:
    counter-rotated it reads upright at the card's corner. */
