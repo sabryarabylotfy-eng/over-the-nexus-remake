@@ -378,8 +378,12 @@ Promise.all([
     // in /map/tex for anything that wants them.
     // His textures come from the same place the townsfolk's do, so there is one
     // copy of them and the batch that builds the characters builds his too.
+    // His mesh comes from the same batch as the townsfolk's, so his arms hang
+    // the way theirs do: the old hand-posed file held his elbows 4.9 units out
+    // where the batch's build holds them at 2.5, and he read as a model with his
+    // arms off his body next to people standing normally.
     charMesh = await loadCharMesh('player01', {
-      mesh: '/map/player01-mesh',
+      mesh: '/map/chars/player01/player01-mesh',
       tex: ['/map/chars/player01/tex-hd/', '/map/chars/player01/tex/'],
       nrm: '/map/chars/player01/texn/' });
     charTex = charMesh.tex;

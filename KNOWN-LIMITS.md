@@ -413,3 +413,21 @@ shows a pale green bridge underfoot - but `--geom` moved both into a structure
 where the camera sits inside the geometry, so both were put back. What they need
 is a spot rule that also rejects a cell enclosed by the map's own walls, which is
 not what `--geom` measures. Still open.
+
+## The protagonist's arms
+
+He read as a model holding his arms off his body next to townsfolk who stood
+normally, and it was not the pose. Measured with `tools/map/armpose.py`, the arm
+direction from shoulder to hand is 19.6 degrees from straight down on npc07 and
+20.2 on player01's own body at the same four turns - already the same within
+0.6 degrees. The width came from the file map.js drew: the old hand-posed
+`/map/player01-mesh` held 74 vertices out to 4.94 units at elbow height, width over
+height 0.66, where the batch's build of the same 680 vertices holds them at 2.52,
+0.34. He is drawn from `app/public/map/chars/player01/` now, beside the townsfolk,
+and stands at 0.34 against their 0.25 to 0.30.
+
+Solving the turn that lands his arm exactly on the townsfolk's gives armL1 -68,
+armR1 68, armL2 +8, armR2 -8, which moves the joint direction to 19.5 degrees
+against their 19.6 - and changes the rendered width not at all, because the
+silhouette at that point is his jacket, not his arm. The batch's shared pose is
+kept rather than adding a per-character override for 0.6 degrees.
