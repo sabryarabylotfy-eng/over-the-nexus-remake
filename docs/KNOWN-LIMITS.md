@@ -31,3 +31,27 @@ from script data. Which dialogue block runs is decided by flag tests, and the sc
 select in the game must seed those flags directly from the game binary, which is not
 in the scripts. This is the same limit already recorded for progression gating, and
 it is why the 74 chapters carry no names rather than borrowed ones.
+
+## Townsfolk on the maps are placed by a rule, not by the game
+
+This one is a deviation and belongs on the list of them, not in a later fix.
+
+`tools/map/build_map_npcs.py` puts up to four townsfolk on each built map by walking
+the four points of the compass from the opening spot (28, 36, 20, 44 and 52 units out,
+whichever lands on walkable ground) and giving each one a line from the map's message
+table in order. The models come from a fixed four-name list (`npc07`, `npc17`, `npc22`,
+`npc24`) cycled by position. None of that is the game's own arrangement: the positions,
+the count, the models and the line-to-person pairing are all our rule.
+
+Across the 68 built maps this produces 234 townsfolk entries. Their records carry only
+a model name, x, z and lines - no name, no id, no script binding - so nothing in our
+current map data can be matched back to the game's own NPC records or to a deck.
+
+Where the real placement lives is not yet established. The extracted tree has no actor
+table: `RPG2D` holds 898 sprite and background files, `RPG3D_MAP` the meshes, and `RPG`
+a single font file. The per-map actor data is either inside the script files' own data
+section or in a pac entry that was not extracted here.
+
+The deck files do carry duelist names (`rpg003_4_uryu`, `rpg005_4_himuro`,
+`rpg009_6_kuroe` and so on, 113 story decks, the middle field an enum from 0 to 8), so
+once the actors are found there is a name to match them against.
