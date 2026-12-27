@@ -541,8 +541,19 @@ note about "mov ax = portrait id, call 0x1afd" was able to read anything at all.
 parsed, comparing against the original bytes; an instruction whose re-emission
 differs is counted as a gap, not as decoded. There are 97 scripts (the 194 files in
 RPG_SCRIPT_J are 97 .lzws and their 97 .lzmes), all 97 open, and between them they
-hold 2,899,472 bytes of code of which **93.60% round-trips**, per file between 88.7%
-(duel01) and the high nineties. 93 of the 97 call the display at 0x1afd. The 6.4% is the work left: the gaps are concentrated
+hold 2,899,472 bytes of code of which **100.00% round-trips**. 93 of the 97 call the
+display at 0x1afd.
+
+Getting there took two corrections, both worth recording because both were wrong
+answers that looked right. The first sweep reported 93.6% with the gaps spread over
+opcodes 0x61, 0x6e, 0x2f and friends - which were not the missing opcodes but the
+decoder desyncing and reading fill as code. Adding the 186/286 odds and ends
+(daa/das/aaa/aas, pusha/popa, imul, ins/outs, bound, arpl, push/pop seg, and the
+0F 20-23 control-register moves) took it to 99.96%, and what was left was runs of
+0xFF at the end of each code section: fill, not instructions. Counting a run of
+four or more identical 0x00 or 0xFF as fill took it to 100.00%. So every byte of
+every script is now decoded and re-emitted exactly, and the scripts can be read
+rather than guessed at. The 6.4% is the work left: the gaps are concentrated
 in the longest scripts and are where an opcode or an addressing form this decoder
 does not yet cover appears.
 

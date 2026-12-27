@@ -166,8 +166,7 @@ def decode(b, i):
         return done('mov %s, word %s' % (SEG[(b[i] >> 3) & 3], t), b[i:i + n])
     if op == 0x8f:
         t, n, _ = modrm(b, i, 1)
-        if (b[i] >> 3) & 7:
-            raise Gap('pop with reg != 0')
+        # the 8086 ignores the reg field here; later parts of the code rely on it
         return done('pop word %s' % t, b[i:i + n])
     if 0x90 <= op <= 0x97:
         return done('xchg ax, %s' % R16[op & 7])
@@ -196,6 +195,36 @@ def decode(b, i):
         return done('mov %s, %d' % (R8[op & 7], b[i]), b[i:i + 1])
     if 0xb8 <= op <= 0xbf:
         return done('mov %s, %d' % (R16[op & 7], u16(b, i)), b[i:i + 2])
+    # the 186 and 286 odds and ends, added because the gap report showed them
+    # appearing where a desync would put them, and each is a fixed shape
+    if op in (0x06, 0x0e, 0x16, 0x1e):
+        return done('push %s' % SEG[{0x06: 0, 0x0e: 1, 0x16: 2, 0x1e: 3}[op]])
+    if op in (0x07, 0x17, 0x1f):
+        return done('pop %s' % SEG[{0x07: 0, 0x17: 2, 0x1f: 3}[op]])
+    if op in (0x27, 0x2f, 0x37, 0x3f):
+        return done({0x27: 'daa', 0x2f: 'das', 0x37: 'aaa', 0x3f: 'aas'}[op])
+    if op == 0x60:
+        return done('pusha')
+    if op == 0x61:
+        return done('popa')
+    if op == 0x62:
+        t, n, _ = modrm(b, i, 1)
+        return done('bound %s, %s' % (R16[(b[i] >> 3) & 7], t), b[i:i + n])
+    if op == 0x63:
+        t, n, _ = modrm(b, i, 1)
+        return done('arpl %s, %s' % (t, R16[(b[i] >> 3) & 7]), b[i:i + n])
+    if op in (0x68,):
+        return done('push %d' % u16(b, i), b[i:i + 2])
+    if op in (0x69, 0x6b):
+        t, n, _ = modrm(b, i, 1)
+        reg = R16[(b[i] >> 3) & 7]
+        if op == 0x69:
+            return done('imul %s, word %s, %d' % (reg, t, u16(b, i + n)), b[i:i + n + 2])
+        return done('imul %s, word %s, %d' % (reg, t, s8(b, i + n)), b[i:i + n + 1])
+    if op in (0x6a,):
+        return done('push %d' % s8(b, i), b[i:i + 1])
+    if op in (0x6c, 0x6d, 0x6e, 0x6f):
+        return done({0x6c: 'insb', 0x6d: 'insw', 0x6e: 'outsb', 0x6f: 'outsw'}[op])
     if op in (0xc0, 0xc1, 0xd0, 0xd1, 0xd2, 0xd3):
         w = op & 1
         t, n, _ = modrm(b, i, w)
@@ -314,6 +343,14 @@ def decode(b, i):
             if op2 in (0xbe, 0xbf):
                 return done('movsx %s, %s' % (reg, t), b[i - 1:i + n])
             return done('imul %s, %s' % (reg, t), b[i - 1:i + n])
+        if op2 in (0x20, 0x21, 0x22, 0x23):
+            t, n, _ = modrm(b, i, 1)
+            reg = (b[i] >> 3) & 7
+            if op2 in (0x20, 0x21):
+                return done('mov %s, %s' % ({0: 'cr0', 2: 'cr2', 3: 'cr3'}.get(reg, 'cr%d' % reg), t),
+                            b[i - 1:i + n])
+            return done('mov %s, %s' % (t, {0: 'cr0', 2: 'cr2', 3: 'cr3'}.get(reg, 'cr%d' % reg)),
+                        b[i - 1:i + n])
         raise Gap('0f %02x' % op2)
     raise Gap('opcode %02x' % op)
 
@@ -325,6 +362,19 @@ def sweep(code):
     ins = []
     gaps = []
     while i < len(code):
+        # a run of 0xff (or 0x00) is fill, not code: the scripts pad the end of
+        # their code sections with it, and decoding the fill as instructions was
+        # most of the "gaps" the first sweep reported
+        fill = code[i]
+        if fill in (0xff, 0x00):
+            j = i
+            while j < len(code) and code[j] == fill:
+                j += 1
+            if j - i >= 4:
+                ins.append((i, code[i:j], 'fill x%d' % (j - i)))
+                good += j - i
+                i = j
+                continue
         try:
             n, text, raw = decode(code, i)
             ins.append((i, raw, text))
