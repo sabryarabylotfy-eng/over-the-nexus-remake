@@ -117,3 +117,26 @@ the gap between file size and RAM size is uninitialized tail, not decompression.
 
 The lesson to keep: a flag that matches a documented meaning on all fifty files still is
 not evidence about the bytes. Look at the bytes.
+
+## Per-map cameras stop at the townsfolk, not at the camera
+
+The plan was to give each map the tightest camera on the ladder that keeps its own
+geometry inside the view. That was run over all 68 maps and it does not hold up once the
+people are counted: the tighter cameras crop the townsfolk standing near the opening spot,
+and a townsman half out of frame is worse than a wide view.
+
+The measurement: overlay 0's tur01 with its own camera (distance 66, height 42) and the
+two townsfolk at the compass points are cut off at the left and right edges of the frame -
+only their legs are in view. Adding one condition to the rule, that every townsman must
+also stay inside the view with a six-unit margin, leaves **0 of 68** maps with a camera
+tighter than the default. Every map keeps the default 78/50, except the three whose
+cameras were chosen by hand (bad02, bad03, man01).
+
+So the camera ladder is not the limit; the townsfolk placement is. They are placed by our
+own compass rule rather than at the game's own positions, and they sit 20 to 52 units out
+from the opening spot, which is exactly where a tighter camera cannot reach. This is the
+same deviation recorded above, showing up as a second symptom: fix the placement and the
+cameras can follow.
+
+`tools/map/pick_cam.py` now carries the people condition and reports "no tighter camera
+keeps the map and the people in view" instead of silently taking the least overrun.
