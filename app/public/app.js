@@ -1165,6 +1165,20 @@ function storyMarkSeen(i) {
   } catch (e) {}
 }
 
+/* Not every chapter happens in a 3D place. Thirteen of the game's story scenes -
+   bik02, car02, dok02 to dok05, man05, man07, man09, man10, skb02, sta05, std03 -
+   have a script and a painted background in the ROM but no map mesh at all, so
+   the player is only put into the world when the scene they are going to is a
+   place that exists. Otherwise the story simply carries on where it is. */
+let mapIndex = null;
+async function hasMap(scene) {
+  if (!mapIndex) {
+    try { mapIndex = new Set((await (await fetch('/map/index.json')).json()).maps); }
+    catch (e) { mapIndex = new Set(); }
+  }
+  return !!scene && mapIndex.has(scene);
+}
+
 function storyLeave(scene) {
   storyClose();
   if (scene) location.href = '/map.html?map=' + encodeURIComponent(scene);
@@ -1175,10 +1189,19 @@ function storyAdvance() {
   if (storyLine < ch.lines.length - 1) { storyLine++; storyRender(); return; }
   storyMarkSeen(storyCh);
   const next = storyData.chapters[storyCh + 1];
-  if (!next) { storyLeave(ch.scene); return; }
+  if (!next) {
+    // the story is over: back into the world at this chapter's own place, if it
+    // has one, otherwise back to the title
+    hasMap(ch.scene).then((ok) => storyLeave(ok ? ch.scene : null));
+    return;
+  }
   if (next.scene === ch.scene) { storyCh++; storyLine = 0; storyRender(); return; }
-  // the next beat happens somewhere else, so the player goes there
-  storyLeave(next.scene);
+  // the next beat happens somewhere else: into the world if that place exists,
+  // otherwise the story carries straight on to it
+  hasMap(next.scene).then((ok) => {
+    if (ok) storyLeave(next.scene);
+    else { storyCh++; storyLine = 0; storyRender(); }
+  });
 }
 
 function storyClose() {

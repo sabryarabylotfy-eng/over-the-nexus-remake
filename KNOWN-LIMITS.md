@@ -506,3 +506,19 @@ in the data either happens on the same map, in which case the story continues in
 place, or on another map, in which case the player is put into the world on that
 map. At the end of the last chapter the player is returned to that chapter's own
 map. Progress is kept in `ovn.story.seen` so a chapter already played is marked.
+
+Thirteen of the game's story scenes have no 3D place at all: bik02, car02, dok02,
+dok03, dok04, dok05, man05, man07, man09, man10, skb02, sta05, std03. Each has a
+script in RPG_SCRIPT_J and a painted background in the ROM, and no map mesh in
+RPG3D_MAP - they are scenes that happen on their background. So the player is only
+put into the world when the place the story is going to exists:
+`app/public/map/index.json` lists the 68 built maps, and a chapter whose scene is
+not in it simply carries on to the next chapter where it is. Tested both ways:
+lan02's chapter runs into std03's without leaving the overlay, and from there
+through sta05 to pit03, where the player is put into the world.
+
+A last look for a readable trigger, so the gap is not just an assumption: the ROM
+holds ReplaySave, SavedataMenu, Structure and RPG_SCRIPT_MES_IDX. MES_IDX is a
+table of message offsets into each map's text file - the same thing story.json
+already uses for its lines - and the others are menus and 2D art. There is no
+story-progress or flag table among them. The trigger stays in the compiled .lzws.
