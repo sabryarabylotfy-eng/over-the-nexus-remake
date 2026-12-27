@@ -366,39 +366,21 @@ Promise.all([
   for (const npc of npcs) npc.img = await loadImage(`/map/${npc.model}.png`);
   playerImg = await loadImage('/map/player.png');
 
-  // One person stands in the map as the game's own 3D model instead of the
-  // sprite every other person uses: npc07, the model at this map's first
-  // townsman spot. Its mesh is the game's, skinned to the game's own skeleton by
-  // tools/map/pose_char.py; it is drawn with the map's program, the map's sun and
-  // the map's shadow map, so it stands in the same light as the ground it is on.
+  // Every person in the map stands on the game's own model, not on a picture.
+  // The mesh is the game's, skinned to the game's own skeleton by
+  // tools/map/pose_char.py; each one is drawn with the map's program, the map's
+  // sun and the map's shadow map, so they stand in the same light as the ground
+  // they are on.
   try {
-    const cj = await (await fetch('/map/player01-mesh.json')).json();
-    const cb = await (await fetch('/map/player01-mesh.bin')).arrayBuffer();
-    const cdv = new DataView(cb);
-    const chl = cdv.getUint32(0, true), cstride = cdv.getUint32(4, true);
-    const cvstart = 8 + chl;
-    const cvbo = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, cvbo);
-    gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(cb, cvstart, cj.vertexCount * cstride), gl.STATIC_DRAW);
-    const cibo = gl.createBuffer();
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, cibo);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(cb, cvstart + cj.vertexCount * cstride, cj.indexCount), gl.STATIC_DRAW);
-    charMesh = { vbo: cvbo, ibo: cibo, stride: cstride, icount: cj.indexCount, prims: cj.prims,
-                 base: cj.bboxMin[1], height: cj.bboxMax[1] - cj.bboxMin[1] };
     // His textures are the game's own, upscaled 4x by the same model the map's
     // textures went through, with a normal map made from the upscaled pixels so
     // the relief is the texture's own detail and nothing else. The originals stay
     // in /map/tex for anything that wants them.
-    charTex = {};
-    for (const nm of cj.textures) {
-      let img = null;
-      try { img = await loadImage('/map/tex-hd/' + nm); } catch (e) { img = null; }
-      if (!img) img = await loadImage('/map/tex/' + nm);
-      charTex[nm] = makeTexture(img);
-      let nrm = null;
-      try { nrm = await loadImage('/map/texn/' + nm.replace('.png', '-n.png')); } catch (e) { nrm = null; }
-      if (nrm) charTex[nm + ':n'] = makeTexture(nrm);
-    }
+    charMesh = await loadCharMesh('player01', {
+      mesh: '/map/player01-mesh',
+      tex: ['/map/tex-hd/', '/map/tex/'],
+      nrm: '/map/texn/' });
+    charTex = charMesh.tex;
 
     // his own shadow map: the same sun, aimed at the dozen units around him
     charShadowTex = gl.createTexture();
@@ -417,6 +399,19 @@ Promise.all([
     if (cs !== gl.FRAMEBUFFER_COMPLETE) console.error('character shadow framebuffer incomplete: 0x' + cs.toString(16));
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   } catch (e) { console.warn('no 3D character:', e.message); }
+
+  // The townsfolk stand on the game's own models too, one mesh each, from the
+  // batch that ran the protagonist's pipeline over the whole set. A model the
+  // batch has not reached yet keeps its picture, so a map still opens while the
+  // rest are being made.
+  await Promise.all(npcs.map(async (npc) => {
+    try {
+      npc.mesh = await loadCharMesh(npc.model, {
+        mesh: `/map/chars/${npc.model}/${npc.model}-mesh`,
+        tex: [`/map/chars/${npc.model}/tex-hd/`, `/map/chars/${npc.model}/tex/`],
+        nrm: `/map/chars/${npc.model}/texn/` });
+    } catch (e) { npc.mesh = null; }
+  }));
 
   ready = true;
   requestAnimationFrame(loop);
@@ -525,6 +520,7 @@ const IDENT = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
 function draw() {
   if (!ready) return;
   const cam = camera();
+  faceTownsfolk(cam);
   const charAt = { x: player.x, z: player.z };
   const charM = charMesh ? charMatrix(cam, charAt) : null;
   if (charM) charLightVP = charLight(charAt);
@@ -553,6 +549,24 @@ function draw() {
     for (const prim of charMesh.prims) {
       if (prim.icount < 3) continue;
       gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
+    }
+    gl.uniformMatrix4fv(shadowProg.loc.uModel, false, IDENT);
+  }
+
+  // the townsfolk cast into the same map shadow map, so their contact shadows
+  // are the sun's as well
+  if (LIGHT.shadow && !FLAT) {
+    gl.uniformMatrix4fv(shadowProg.loc.uModel, false, IDENT);
+    for (const npc of npcs) {
+      if (!npc.mesh) continue;
+      gl.uniformMatrix4fv(shadowProg.loc.uModel, false, charMatrix(cam, npc, npc.mesh, npc.yaw, 0));
+      gl.bindBuffer(gl.ARRAY_BUFFER, npc.mesh.vbo);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, npc.mesh.ibo);
+      gl.vertexAttribPointer(shadowProg.loc.aPos, 3, gl.FLOAT, false, npc.mesh.stride, 0);
+      for (const prim of npc.mesh.prims) {
+        if (prim.icount < 3) continue;
+        gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
+      }
     }
     gl.uniformMatrix4fv(shadowProg.loc.uModel, false, IDENT);
   }
@@ -633,31 +647,12 @@ function draw() {
     gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
   }
 
-  // the one 3D person, in the map's own light and shadow
-  if (charM) {
-    gl.disable(gl.CULL_FACE);
-    gl.uniform1f(mapProg.loc.uCharOn, 0);
-    gl.uniformMatrix4fv(mapProg.loc.uModel, false, charM);
-    gl.bindBuffer(gl.ARRAY_BUFFER, charMesh.vbo);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, charMesh.ibo);
-    gl.vertexAttribPointer(mapProg.loc.aPos, 3, gl.FLOAT, false, charMesh.stride, 0);
-    gl.vertexAttribPointer(mapProg.loc.aUV, 2, gl.FLOAT, false, charMesh.stride, 12);
-    gl.vertexAttribPointer(mapProg.loc.aCol, 4, gl.UNSIGNED_BYTE, true, charMesh.stride, 20);
-    for (const prim of charMesh.prims) {
-      if (prim.icount < 3) continue;
-      const tex = charTex[prim.tex] || whiteTexture();
-      const nrm = charTex[prim.tex + ':n'];
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.uniform1i(mapProg.loc.uTex, 0);
-      gl.activeTexture(gl.TEXTURE2);
-      gl.bindTexture(gl.TEXTURE_2D, nrm || tex);
-      gl.uniform1i(mapProg.loc.uNormalMap, 2);
-      gl.uniform1f(mapProg.loc.uHasNormal, nrm ? 1 : 0);
-      gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
-    }
-    gl.uniformMatrix4fv(mapProg.loc.uModel, false, IDENT);
-    gl.uniform1f(mapProg.loc.uCharOn, FLAT ? 0 : 1);
+  // the people, each in the map's own light and shadow, drawn by one routine so
+  // he and the townsfolk cannot drift apart
+  if (charM) drawBody(charM, charMesh);
+  for (const npc of npcs) {
+    if (!npc.mesh) continue;
+    drawBody(charMatrix(cam, npc, npc.mesh, npc.yaw, 0), npc.mesh);
   }
 
   // the people: camera-facing quads, depth tested, so a building hides them
@@ -682,7 +677,7 @@ function draw() {
   gl.vertexAttribPointer(spriteProg.loc.aCorner, 2, gl.FLOAT, false, 0, 0);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-  const people = npcs.map(n => ({ img: n.img, x: n.x, z: n.z }))
+  const people = npcs.filter(n => !n.mesh).map(n => ({ img: n.img, x: n.x, z: n.z }))
     .concat([{ img: playerImg, x: player.x, z: player.z, skip: !!charMesh }]);
   for (const who of people) {
     if (!who.img || who.skip) continue;
@@ -702,6 +697,92 @@ function draw() {
   gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
   gl.blitFramebuffer(0, 0, W * SS, H * SS, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.LINEAR);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+}
+
+// One mesh per person, loaded once and kept. The file is what the batch wrote:
+// the game's own vertices and parts, and the game's own textures beside it, with
+// the upscaled copy first and the original as the fallback. Nothing is scaled or
+// reshaped here - the model is already in the map's own units.
+const charCache = new Map();
+function loadCharMesh(model, where) {
+  if (!charCache.has(model)) {
+    const job = (async () => {
+      const j = await (await fetch(where.mesh + '.json')).json();
+      const b = await (await fetch(where.mesh + '.bin')).arrayBuffer();
+      const dv = new DataView(b);
+      const hl = dv.getUint32(0, true), stride = dv.getUint32(4, true);
+      const vstart = 8 + hl;
+      const vbo = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+      gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(b, vstart, j.vertexCount * stride), gl.STATIC_DRAW);
+      const ibo = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(b, vstart + j.vertexCount * stride, j.indexCount), gl.STATIC_DRAW);
+      const tex = {};
+      for (const nm of j.textures) {
+        let img = null;
+        for (const dir of where.tex) {
+          try { img = await loadImage(dir + nm); } catch (e) { img = null; }
+          if (img) break;
+        }
+        if (!img) continue;                    // a part with no picture keeps its vertex colours
+        tex[nm] = makeTexture(img);
+        let nrm = null;
+        try { nrm = await loadImage(where.nrm + nm.replace('.png', '-n.png')); } catch (e) { nrm = null; }
+        if (nrm) tex[nm + ':n'] = makeTexture(nrm);
+      }
+      return { vbo, ibo, stride, icount: j.indexCount, prims: j.prims, tex,
+               base: j.bboxMin[1], height: j.bboxMax[1] - j.bboxMin[1] };
+    })();
+    job.catch(() => charCache.delete(model));
+    charCache.set(model, job);
+  }
+  return charCache.get(model);
+}
+
+// One body, in the map's own light: the game's mesh, the game's textures, the
+// map's sun and the map's shadow map. Shared by him and by every townsman.
+function drawBody(m, mesh) {
+  gl.disable(gl.CULL_FACE);
+  gl.uniform1f(mapProg.loc.uCharOn, 0);
+  gl.uniformMatrix4fv(mapProg.loc.uModel, false, m);
+  gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vbo);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+  gl.vertexAttribPointer(mapProg.loc.aPos, 3, gl.FLOAT, false, mesh.stride, 0);
+  gl.vertexAttribPointer(mapProg.loc.aUV, 2, gl.FLOAT, false, mesh.stride, 12);
+  gl.vertexAttribPointer(mapProg.loc.aCol, 4, gl.UNSIGNED_BYTE, true, mesh.stride, 20);
+  for (const prim of mesh.prims) {
+    if (prim.icount < 3) continue;
+    const tex = mesh.tex[prim.tex] || whiteTexture();
+    const nrm = mesh.tex[prim.tex + ':n'];
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.uniform1i(mapProg.loc.uTex, 0);
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, nrm || tex);
+    gl.uniform1i(mapProg.loc.uNormalMap, 2);
+    gl.uniform1f(mapProg.loc.uHasNormal, nrm ? 1 : 0);
+    gl.drawElements(gl.TRIANGLES, prim.icount, gl.UNSIGNED_INT, prim.istart * 4);
+  }
+  gl.uniformMatrix4fv(mapProg.loc.uModel, false, IDENT);
+  gl.uniform1f(mapProg.loc.uCharOn, FLAT ? 0 : 1);
+}
+
+// A townsman turns to face the camera, which is what the picture that stood in
+// his place did. The map's own facing is in its compiled script and is not
+// readable as data, so nothing is made up for it.
+let drawT = 0;
+function faceTownsfolk(cam) {
+  const now = performance.now() / 1000;
+  const dt = drawT ? Math.min(0.05, now - drawT) : 0.016;
+  drawT = now;
+  for (const npc of npcs) {
+    if (!npc.mesh) continue;
+    const want = Math.atan2(cam.eye[0] - npc.x, cam.eye[2] - npc.z);
+    if (npc.yaw === undefined) npc.yaw = want;
+    const turn = Math.atan2(Math.sin(want - npc.yaw), Math.cos(want - npc.yaw));
+    npc.yaw += turn * Math.min(1, dt * 6);
+  }
 }
 
 // Where the one 3D person stands and which way it faces: the townsman's own spot
@@ -735,13 +816,17 @@ function animate(dt) {
   }
 }
 
-function charMatrix(cam, npc) {
-  const c = Math.cos(anim.yaw), s = Math.sin(anim.yaw);
-  const lean = 0.09 * anim.walk, roll = Math.sin(anim.step) * 0.06 * anim.walk;
-  const bob = Math.abs(Math.sin(anim.step)) * 0.55 * anim.walk;
-  const breath = 1 + Math.sin(anim.t * 2.2) * 0.008 * (1 - anim.walk);
+function charMatrix(cam, npc, mesh, yaw, walk) {
+  const m0 = mesh || charMesh;
+  const y = yaw === undefined ? anim.yaw : yaw;
+  const w = walk === undefined ? anim.walk : walk;
+  const step = walk === undefined ? anim.step : 0;
+  const c = Math.cos(y), s = Math.sin(y);
+  const lean = 0.09 * w, roll = Math.sin(step) * 0.06 * w;
+  const bob = Math.abs(Math.sin(step)) * 0.55 * w;
+  const breath = 1 + Math.sin(anim.t * 2.2) * 0.008 * (1 - w);
   const cl = Math.cos(lean), sl = Math.sin(lean), cr = Math.cos(roll), sr = Math.sin(roll);
-  const feet = new Float32Array([1, 0, 0, 0, 0, breath, 0, 0, 0, 0, 1, 0, 0, -charMesh.base * breath, 0, 1]);
+  const feet = new Float32Array([1, 0, 0, 0, 0, breath, 0, 0, 0, 0, 1, 0, 0, -m0.base * breath, 0, 1]);
   const sway = new Float32Array([cr, sr, 0, 0, -sr, cr, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
   const tilt = new Float32Array([1, 0, 0, 0, 0, cl, sl, 0, 0, -sl, cl, 0, 0, 0, 0, 1]);
   const place = new Float32Array([c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, npc.x, bob, npc.z, 1]);
@@ -838,7 +923,7 @@ addEventListener('keyup', (e) => { keys.delete(e.key.length === 1 ? e.key.toLowe
 /* ── what the tests look at ───────────────────────────────── */
 window.__pos = () => ({ x: +player.x.toFixed(2), z: +player.z.toFixed(2) });
 window.__npcs = () => npcs.map(n => ({ model: n.model, x: n.x, z: n.z, lines: n.lines.length,
-  away: +Math.hypot(n.x - player.x, n.z - player.z).toFixed(1) }));
+  mesh: !!n.mesh, away: +Math.hypot(n.x - player.x, n.z - player.z).toFixed(1) }));
 window.__talk = () => (talk ? { model: talk.npc.model, line: talk.line, text: talk.npc.lines[talk.line] } : null);
 window.__near = () => { const n = nearest(); return n ? n.model : null; };
 window.__ready = () => ready;
