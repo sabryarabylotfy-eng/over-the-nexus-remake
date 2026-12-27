@@ -1000,3 +1000,50 @@ window.__dbg = () => ({ keys: [...keys], here: walkableAt(player.x, player.z), g
 window.__keyCount = 0;
 
 document.getElementById('map-duel').addEventListener('click', () => { window.location.href = '/index.html?duel=1'; });
+
+/* ── the story, from this map ───────────────────────────────
+   A chapter's own data names the map it happens on (its "scene"), and the order
+   of the chapters is the order the game's own scripts call them in, which is how
+   story.json was built. What the game does NOT say in anything we can read is
+   what makes a chapter start - the trigger is compiled x86 in the map's .lzws -
+   so nothing here fires by itself. The player opens the chapters that belong to
+   the place they are standing in, and the remake's rule is only that: a list.
+   That limit is recorded in KNOWN-LIMITS.md. */
+const SEEN_KEY = 'ovn.story.seen';
+function storySeen() {
+  try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')); }
+  catch (e) { return new Set(); }
+}
+let storyList = null;
+document.getElementById('map-story').addEventListener('click', async () => {
+  const panel = document.getElementById('map-story-list');
+  if (!panel.hidden) { panel.hidden = true; return; }
+  panel.hidden = false;
+  if (!storyList) {
+    try {
+      storyList = (await (await fetch('/story.json')).json()).chapters;
+    } catch (e) {
+      panel.innerHTML = '<div class="ms-note">The story file did not load: ' + e.message + '</div>';
+      return;
+    }
+  }
+  const seen = storySeen();
+  const here = storyList.map((c, i) => ({ c, i })).filter((x) => x.c.scene === MAP);
+  if (!here.length) {
+    panel.innerHTML = '<div class="ms-note">No chapter of the story happens on this map in the '
+      + 'game\'s own data. Nothing is invented to fill the gap.</div>';
+    return;
+  }
+  const rows = here.map((x) => {
+    const done = seen.has(String(x.i)) ? ' <span class="ms-seen">· seen</span>' : '';
+    return '<button data-ch="' + x.i + '">' + (x.c.title || 'Untitled chapter') + done + '</button>';
+  }).join('');
+  panel.innerHTML = '<div class="ms-note">Chapters the game places on this map, in the order its '
+    + 'own scripts call them. The game\'s trigger for each is compiled, so nothing starts by itself.</div>'
+    + rows;
+  panel.querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      window.location.href = '/index.html?story=' + b.dataset.ch + '&from=' + encodeURIComponent(MAP);
+    });
+  });
+});

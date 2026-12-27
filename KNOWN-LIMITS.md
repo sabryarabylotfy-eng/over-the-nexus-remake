@@ -487,3 +487,22 @@ The criterion that would settle these two is not geometric: it is whether the
 frame shows a place rather than a surface, and the honest way to get it is to
 render the candidates and look, which is what the captures already do. Two maps of
 68 do not justify more of today.
+
+## Story navigation, and the one link the game does not give us
+
+A chapter's own data names the map it happens on - its `scene` - and the order of
+the chapters is the order the game's own scripts call them in, which is how
+story.json was built. Both of those are the game's, not ours.
+
+What the game does not give us in anything readable is what STARTS a chapter. The
+trigger is compiled x86 inside each map's `.lzws`, so no flag, position or duel
+result can be read out of it. Nothing therefore starts by itself: the map offers a
+STORY button that lists the chapters the game places on that map, in script order,
+and the player picks one. That is the whole of the remake's rule, and it is a list
+rather than an invented trigger on purpose.
+
+The rest of the path is the game's own data: when a chapter ends, the next chapter
+in the data either happens on the same map, in which case the story continues in
+place, or on another map, in which case the player is put into the world on that
+map. At the end of the last chapter the player is returned to that chapter's own
+map. Progress is kept in `ovn.story.seen` so a chapter already played is marked.

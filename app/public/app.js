@@ -1092,11 +1092,21 @@ boot();
   show();
   // a duel started from the map opens straight onto the board
   if (/[?&]duel=1/.test(location.search)) { document.body.classList.remove('title-on'); hide(); }
+  // a chapter opened from the map opens straight onto the story, at that chapter
+  // (deferred: the story state is declared further down this file)
+  if (/[?&]story=\d+/.test(location.search)) {
+    document.body.classList.remove('title-on'); hide();
+    setTimeout(() => openStory(), 0);
+  }
   ts.addEventListener('click', (e) => {
     const b = e.target.closest('.ts-item');
     if (!b) return;
     document.body.classList.remove('title-on');
-    if (b.dataset.go === 'story') { openStory(); return; }
+    if (b.dataset.go === 'story') {
+      history.replaceState(null, '', location.pathname);
+      openStory();
+      return;
+    }
     hide();
   });
   document.addEventListener('keydown', (e) => {
@@ -1139,11 +1149,36 @@ function storyRender() {
   else bust.hidden = true;
 }
 
+/* Which map a chapter happens on is in the chapter's own data ("scene"), and the
+   order of the chapters is the order the game's own scripts call them in. What the
+   game does not tell us in anything readable is what starts a chapter - that is
+   compiled into each map's .lzws - so the story never starts by itself. When a
+   chapter ends, the story either stays in the same place or goes to the map the
+   next chapter names, and the player is put back into the world there rather than
+   dropped out of the game. */
+function storyMarkSeen(i) {
+  try {
+    const key = 'ovn.story.seen';
+    const seen = new Set(JSON.parse(localStorage.getItem(key) || '[]'));
+    seen.add(String(i));
+    localStorage.setItem(key, JSON.stringify([...seen]));
+  } catch (e) {}
+}
+
+function storyLeave(scene) {
+  storyClose();
+  if (scene) location.href = '/map.html?map=' + encodeURIComponent(scene);
+}
+
 function storyAdvance() {
   const ch = storyData.chapters[storyCh];
   if (storyLine < ch.lines.length - 1) { storyLine++; storyRender(); return; }
-  if (storyCh < storyData.chapters.length - 1) { storyCh++; storyLine = 0; storyRender(); return; }
-  storyClose();
+  storyMarkSeen(storyCh);
+  const next = storyData.chapters[storyCh + 1];
+  if (!next) { storyLeave(ch.scene); return; }
+  if (next.scene === ch.scene) { storyCh++; storyLine = 0; storyRender(); return; }
+  // the next beat happens somewhere else, so the player goes there
+  storyLeave(next.scene);
 }
 
 function storyClose() {
@@ -1162,13 +1197,16 @@ function openStory() {
     + '<div class="so-box"><div class="so-text"></div><div class="so-arrow">▼</div></div>'
     + '<div class="so-hint">click or space to continue · esc for the title</div>';
   document.getElementById('stage').appendChild(storyOverlay);
+  // ?story=<index> opens one chapter, which is how the map hands the player into
+  // the story; with no index the story starts at the beginning.
+  const want = parseInt(new URLSearchParams(location.search).get('story') || '0', 10) || 0;
   const load = () => {
-    if (storyData) { storyCh = 0; storyLine = 0; storyRender(); return; }
+    if (storyData) { storyCh = Math.min(want, storyData.chapters.length - 1); storyLine = 0; storyRender(); return; }
     fetch('/story.json').then((r) => {
       if (!r.ok) throw new Error(`story.json: HTTP ${r.status}`);
       return r.json();
     }).then((j) => {
-      storyData = j; storyCh = 0; storyLine = 0; storyRender();
+      storyData = j; storyCh = Math.min(want, j.chapters.length - 1); storyLine = 0; storyRender();
     }).catch((e) => {
       storyOverlay.querySelector('.so-text').textContent =
         `The story file did not load (${e.message}). The duel is behind CONTINUE on the title.`;
