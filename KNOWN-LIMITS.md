@@ -313,3 +313,55 @@ vertex colours and 20 triangles. The only other disc art in the ROM is the
 character-maker's 2D menu icons in CharaMake/disc. What the game does with the 3D
 disc is decided in the compiled map scripts, which cannot be read here, so the
 disc is left off rather than coloured by guesswork.
+
+## The people - what stands on a map
+
+Every person on a map is the game's own mesh from `app/public/map/chars/<model>/`,
+drawn with the map's program, the map's sun and the map's shadow map. The loader
+and the body routine are shared with the protagonist, so the two cannot drift
+apart, and a model that is missing keeps its flat picture rather than stopping the
+map. All 235 townsfolk across the 68 maps have a mesh.
+
+They stand in the protagonist's own pose: `tools/map/assemble_char.py` takes the
+same `--rot joint:axis:degrees` that `pose_char.py` takes, and
+`batch_characters.py --pose` gives every character the four turns he wears
+(armL1 -62, armR1 62, armL2 -8, armR2 8). 84 of the 212 characters carry a rig
+with no arm joint at all - body parts and riders - so the pose cannot reach them;
+none of them is placed on any map.
+
+A townsman turns to face the camera, which is what the picture that stood in his
+place did. The facing the game gives each person is decided in its compiled map
+scripts, so it is not read and not guessed.
+
+## What each map still gets wrong
+
+A sweep of all 68 maps at their opening spot, captured at 640x360 and measured for
+mean luminance, found eight maps whose own baked colours are so dark that the
+place cannot be read on screen. Mean luminance out of 255, with the fraction of
+the frame below 12:
+
+    nbd03   7.0   95%      nbd01  10.7   93%
+    spi07   8.6   88%      pit01  10.7   95%
+    crt01  10.4   95%      std04  10.7   95%
+                           man02  11.9   75%
+                           man01  13.6   73%
+
+These are the game's night and interior maps. The game draws them with its own
+lighting, which lives in the compiled map scripts; our outdoor sun and the `day`
+grade cannot lift colours the ROM baked near-black, and `ambient` multiplies them
+rather than adding to them. The lever that can is `exposure`, which is a display
+gain on the map's own colours and not a light of our invention, and `time` already
+has `night` and `indoor` presets per map. Choosing them per map is the next piece
+of work, and the rule has to be measured - the map's own colours against a target
+brightness - not picked by eye, or it becomes a look of ours instead of the game's.
+
+The camera is the other open question. A sweep for "the camera's whole view
+footprint stays inside the map" finds that no map passes at any distance: at the
+opening camera the top of the frame meets the ground hundreds of units away, so
+the test can never hold and the measure is useless. What can be measured is where
+the camera's eye sits: on 28 maps it stands 6 to 44 units past the north edge of
+the map's own geometry, which is small against map depths of 75 to 400 units and
+does not by itself look wrong (crs01 is one of the 28 and reads correctly). So
+per-map cameras need a criterion tied to what is wrong on screen - clipping into a
+wall, a map that reads too close or too far - and not a geometric rule that cannot
+be satisfied.
