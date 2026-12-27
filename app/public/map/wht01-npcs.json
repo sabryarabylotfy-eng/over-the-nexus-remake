@@ -1,0 +1,43 @@
+{
+ "map": "wht01",
+ "title": "",
+ "note": "Lines are the game's own, from wht01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": -301.8,
+  "z": 301.8
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": -273.8,
+   "z": 301.8,
+   "lines": [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -301.8,
+   "z": 329.8,
+   "lines": [
+    "Looks like we lost.\nI suppose the completion of\nthe circuit is impossible now."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -329.8,
+   "z": 301.8,
+   "lines": [
+    "New Domino City has been saved by\nyour hands."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -301.8,
+   "z": 273.8,
+   "lines": [
+    "But what are we going to do about\nthe Ener-D? It's unstable without\nthe circuit."
+   ]
+  }
+ ]
+}

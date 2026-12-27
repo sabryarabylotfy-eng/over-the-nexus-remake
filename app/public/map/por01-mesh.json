@@ -1,0 +1,148 @@
+{
+ "name": "por01",
+ "stride": 24,
+ "bboxMin": [
+  -265.859375,
+  -13.25,
+  -187.78125
+ ],
+ "bboxMax": [
+  300.6875,
+  83.421875,
+  75.171875
+ ],
+ "vertexCount": 2173,
+ "indexCount": 3879,
+ "prims": [
+  {
+   "tex": "port_roo.png",
+   "vstart": 0,
+   "vcount": 34,
+   "istart": 0,
+   "icount": 48
+  },
+  {
+   "tex": "port_dx.png",
+   "vstart": 34,
+   "vcount": 38,
+   "istart": 48,
+   "icount": 60
+  },
+  {
+   "tex": "port_hr1.png",
+   "vstart": 72,
+   "vcount": 34,
+   "istart": 108,
+   "icount": 66
+  },
+  {
+   "tex": "port_bl2.png",
+   "vstart": 106,
+   "vcount": 48,
+   "istart": 174,
+   "icount": 72
+  },
+  {
+   "tex": "port_bl3.png",
+   "vstart": 154,
+   "vcount": 48,
+   "istart": 246,
+   "icount": 72
+  },
+  {
+   "tex": "port_shi1.png",
+   "vstart": 202,
+   "vcount": 37,
+   "istart": 318,
+   "icount": 69
+  },
+  {
+   "tex": "por1_shi.png",
+   "vstart": 239,
+   "vcount": 47,
+   "istart": 387,
+   "icount": 75
+  },
+  {
+   "tex": "port_con.png",
+   "vstart": 286,
+   "vcount": 76,
+   "istart": 462,
+   "icount": 114
+  },
+  {
+   "tex": "por1_ca1.png",
+   "vstart": 362,
+   "vcount": 80,
+   "istart": 576,
+   "icount": 120
+  },
+  {
+   "tex": "por1_gra.png",
+   "vstart": 442,
+   "vcount": 74,
+   "istart": 696,
+   "icount": 114
+  },
+  {
+   "tex": "port_wd.png",
+   "vstart": 516,
+   "vcount": 84,
+   "istart": 810,
+   "icount": 132
+  },
+  {
+   "tex": "por1_wal.png",
+   "vstart": 600,
+   "vcount": 102,
+   "istart": 942,
+   "icount": 168
+  },
+  {
+   "tex": "por1_tra.png",
+   "vstart": 702,
+   "vcount": 130,
+   "istart": 1110,
+   "icount": 258
+  },
+  {
+   "tex": "por1_ca2.png",
+   "vstart": 832,
+   "vcount": 165,
+   "istart": 1368,
+   "icount": 345
+  },
+  {
+   "tex": "por1_flo.png",
+   "vstart": 997,
+   "vcount": 250,
+   "istart": 1713,
+   "icount": 480
+  },
+  {
+   "tex": "port_lig.png",
+   "vstart": 1247,
+   "vcount": 926,
+   "istart": 2193,
+   "icount": 1686
+  }
+ ],
+ "textures": [
+  "por1_ca1.png",
+  "por1_ca2.png",
+  "por1_flo.png",
+  "por1_gra.png",
+  "por1_tra.png",
+  "por1_wal.png",
+  "port_bl2.png",
+  "port_bl3.png",
+  "port_con.png",
+  "port_dx.png",
+  "port_hr1.png",
+  "port_lig.png",
+  "port_roo.png",
+  "port_shi1.png",
+  "por1_shi.png",
+  "port_wd.png"
+ ]
+}   

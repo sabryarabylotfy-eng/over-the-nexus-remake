@@ -1,0 +1,124 @@
+{
+ "name": "bik01",
+ "stride": 24,
+ "bboxMin": [
+  -35.078125,
+  -0.24609375,
+  -65.046875
+ ],
+ "bboxMax": [
+  35.078125,
+  30.0,
+  60.51953125
+ ],
+ "vertexCount": 2437,
+ "indexCount": 4209,
+ "prims": [
+  {
+   "tex": "bik_ami1.png",
+   "vstart": 0,
+   "vcount": 28,
+   "istart": 0,
+   "icount": 42
+  },
+  {
+   "tex": "bik_wall.png",
+   "vstart": 28,
+   "vcount": 42,
+   "istart": 42,
+   "icount": 72
+  },
+  {
+   "tex": "bik_signboard.png",
+   "vstart": 70,
+   "vcount": 52,
+   "istart": 114,
+   "icount": 96
+  },
+  {
+   "tex": "bik_floor2.png",
+   "vstart": 122,
+   "vcount": 41,
+   "istart": 210,
+   "icount": 81
+  },
+  {
+   "tex": "bik_pillar.png",
+   "vstart": 163,
+   "vcount": 150,
+   "istart": 291,
+   "icount": 234
+  },
+  {
+   "tex": "bik_ura.png",
+   "vstart": 313,
+   "vcount": 109,
+   "istart": 525,
+   "icount": 219
+  },
+  {
+   "tex": "bik_hinder.png",
+   "vstart": 422,
+   "vcount": 162,
+   "istart": 744,
+   "icount": 282
+  },
+  {
+   "tex": "bik_parts.png",
+   "vstart": 584,
+   "vcount": 264,
+   "istart": 1026,
+   "icount": 402
+  },
+  {
+   "tex": "bik_box.png",
+   "vstart": 848,
+   "vcount": 262,
+   "istart": 1428,
+   "icount": 414
+  },
+  {
+   "tex": "bik_parts_hat.png",
+   "vstart": 1110,
+   "vcount": 208,
+   "istart": 1842,
+   "icount": 372
+  },
+  {
+   "tex": "bik_moto.png",
+   "vstart": 1318,
+   "vcount": 316,
+   "istart": 2214,
+   "icount": 534
+  },
+  {
+   "tex": "bik_cab.png",
+   "vstart": 1634,
+   "vcount": 425,
+   "istart": 2748,
+   "icount": 657
+  },
+  {
+   "tex": "bik_laptop.png",
+   "vstart": 2059,
+   "vcount": 378,
+   "istart": 3405,
+   "icount": 804
+  }
+ ],
+ "textures": [
+  "bik_ami1.png",
+  "bik_box.png",
+  "bik_cab.png",
+  "bik_floor2.png",
+  "bik_hinder.png",
+  "bik_laptop.png",
+  "bik_moto.png",
+  "bik_parts_hat.png",
+  "bik_parts.png",
+  "bik_pillar.png",
+  "bik_signboard.png",
+  "bik_wall.png",
+  "bik_ura.png"
+ ]
+} 

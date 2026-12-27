@@ -1,0 +1,43 @@
+{
+ "map": "spi07",
+ "title": "",
+ "note": "Lines are the game's own, from spi07_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 46.3,
+  "z": -53.1
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 74.3,
+   "z": -53.1,
+   "lines": [
+    "Show me your human power."
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 46.3,
+   "z": -25.1,
+   "lines": [
+    "How could humans have become\nso powerful?!"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": 18.3,
+   "z": -53.1,
+   "lines": [
+    "The power of humans is the power\nto grow. I cannot predict what\nthe outcome will be next time."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 46.3,
+   "z": -81.1,
+   "lines": [
+    "Mwahaha...\nForgive me. It was so entertaining \nI could not suppress my laughter."
+   ]
+  }
+ ]
+}

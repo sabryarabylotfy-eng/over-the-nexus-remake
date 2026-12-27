@@ -1,0 +1,68 @@
+{
+ "name": "sta02",
+ "stride": 24,
+ "bboxMin": [
+  -52.04296875,
+  -0.9609375,
+  -73.33984375
+ ],
+ "bboxMax": [
+  50.765625,
+  31.0625,
+  84.8046875
+ ],
+ "vertexCount": 1181,
+ "indexCount": 2211,
+ "prims": [
+  {
+   "tex": "sta02_te.png",
+   "vstart": 0,
+   "vcount": 50,
+   "istart": 0,
+   "icount": 84
+  },
+  {
+   "tex": "sta02_wa.png",
+   "vstart": 50,
+   "vcount": 125,
+   "istart": 84,
+   "icount": 207
+  },
+  {
+   "tex": "sta02_cha.png",
+   "vstart": 175,
+   "vcount": 162,
+   "istart": 291,
+   "icount": 258
+  },
+  {
+   "tex": "sta02_tree.png",
+   "vstart": 337,
+   "vcount": 262,
+   "istart": 549,
+   "icount": 576
+  },
+  {
+   "tex": "sta02_ta.png",
+   "vstart": 599,
+   "vcount": 277,
+   "istart": 1125,
+   "icount": 549
+  },
+  {
+   "tex": "sta02_fl.png",
+   "vstart": 876,
+   "vcount": 305,
+   "istart": 1674,
+   "icount": 537
+  }
+ ],
+ "textures": [
+  "sta02_cha.png",
+  "sta02_fl.png",
+  "sta02_ta.png",
+  "sta02_te.png",
+  "sta02_tree.png",
+  "sta02_wa.png"
+ ]
+}   

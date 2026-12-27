@@ -1,0 +1,92 @@
+{
+ "name": "hom03",
+ "stride": 24,
+ "bboxMin": [
+  -35.0,
+  -0.7265625,
+  -39.65625
+ ],
+ "bboxMax": [
+  34.771484375,
+  30.302734375,
+  40.5546875
+ ],
+ "vertexCount": 1854,
+ "indexCount": 3096,
+ "prims": [
+  {
+   "tex": "hom_wape.png",
+   "vstart": 0,
+   "vcount": 8,
+   "istart": 0,
+   "icount": 12
+  },
+  {
+   "tex": "crs_crack.png",
+   "vstart": 8,
+   "vcount": 20,
+   "istart": 12,
+   "icount": 30
+  },
+  {
+   "tex": "crs_mu01.png",
+   "vstart": 28,
+   "vcount": 31,
+   "istart": 42,
+   "icount": 51
+  },
+  {
+   "tex": "hom_bkbox.png",
+   "vstart": 59,
+   "vcount": 106,
+   "istart": 93,
+   "icount": 162
+  },
+  {
+   "tex": "hom_wa02.png",
+   "vstart": 165,
+   "vcount": 178,
+   "istart": 255,
+   "icount": 294
+  },
+  {
+   "tex": "hom_bkparts.png",
+   "vstart": 343,
+   "vcount": 228,
+   "istart": 549,
+   "icount": 396
+  },
+  {
+   "tex": "crs_ce01.png",
+   "vstart": 571,
+   "vcount": 223,
+   "istart": 945,
+   "icount": 519
+  },
+  {
+   "tex": "crs_cp01.png",
+   "vstart": 794,
+   "vcount": 376,
+   "istart": 1464,
+   "icount": 606
+  },
+  {
+   "tex": "dae5_shelfA.png",
+   "vstart": 1170,
+   "vcount": 684,
+   "istart": 2070,
+   "icount": 1026
+  }
+ ],
+ "textures": [
+  "hom_bkbox.png",
+  "hom_bkparts.png",
+  "crs_crack.png",
+  "crs_mu01.png",
+  "hom_wa02.png",
+  "crs_cp01.png",
+  "hom_wape.png",
+  "crs_ce01.png",
+  "dae5_shelfA.png"
+ ]
+}   

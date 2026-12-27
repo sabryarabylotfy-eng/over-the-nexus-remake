@@ -1,0 +1,108 @@
+{
+ "name": "und02",
+ "stride": 24,
+ "bboxMin": [
+  -124.6796875,
+  -0.4921875,
+  -165.9140625
+ ],
+ "bboxMax": [
+  110.203125,
+  39.703125,
+  75.4453125
+ ],
+ "vertexCount": 4700,
+ "indexCount": 8586,
+ "prims": [
+  {
+   "tex": "und2_light.png",
+   "vstart": 0,
+   "vcount": 12,
+   "istart": 0,
+   "icount": 18
+  },
+  {
+   "tex": "und2_dust.png",
+   "vstart": 12,
+   "vcount": 16,
+   "istart": 18,
+   "icount": 24
+  },
+  {
+   "tex": "und2_ca1.png",
+   "vstart": 28,
+   "vcount": 96,
+   "istart": 42,
+   "icount": 144
+  },
+  {
+   "tex": "und1_fl2.png",
+   "vstart": 124,
+   "vcount": 152,
+   "istart": 186,
+   "icount": 228
+  },
+  {
+   "tex": "und2_card.png",
+   "vstart": 276,
+   "vcount": 222,
+   "istart": 414,
+   "icount": 372
+  },
+  {
+   "tex": "und2_ltab01.png",
+   "vstart": 498,
+   "vcount": 198,
+   "istart": 786,
+   "icount": 390
+  },
+  {
+   "tex": "und2_news.png",
+   "vstart": 696,
+   "vcount": 528,
+   "istart": 1176,
+   "icount": 792
+  },
+  {
+   "tex": "und1_lamp.png",
+   "vstart": 1224,
+   "vcount": 634,
+   "istart": 1968,
+   "icount": 1200
+  },
+  {
+   "tex": "und2_ltab.png",
+   "vstart": 1858,
+   "vcount": 996,
+   "istart": 3168,
+   "icount": 1626
+  },
+  {
+   "tex": "und2_wa1.png",
+   "vstart": 2854,
+   "vcount": 758,
+   "istart": 4794,
+   "icount": 1536
+  },
+  {
+   "tex": "und2_carpet.png",
+   "vstart": 3612,
+   "vcount": 1088,
+   "istart": 6330,
+   "icount": 2256
+  }
+ ],
+ "textures": [
+  "und2_ca1.png",
+  "und2_card.png",
+  "und2_carpet.png",
+  "und2_dust.png",
+  "und1_fl2.png",
+  "und1_lamp.png",
+  "und2_light.png",
+  "und2_ltab01.png",
+  "und2_ltab.png",
+  "und2_news.png",
+  "und2_wa1.png"
+ ]
+} 

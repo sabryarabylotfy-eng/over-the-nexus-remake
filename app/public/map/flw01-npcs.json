@@ -1,0 +1,43 @@
+{
+ "map": "flw01",
+ "title": "",
+ "note": "Lines are the game's own, from flw01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": -6.2,
+  "z": 1.4
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 29.8,
+   "z": 1.4,
+   "lines": [
+    "So, you wanna duel me? Okay, sure.\nI'm not doing anything anyway."
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -6.2,
+   "z": 21.4,
+   "lines": [
+    "Hey, I like tough guys. I also like\nguys with a lot of power."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -34.2,
+   "z": 1.4,
+   "lines": [
+    "Did you think you'd actually be\nable to beat me? Ha! Better not\nunderestimate me next time!"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -6.2,
+   "z": -26.6,
+   "lines": [
+    "Oh, what? A draw? I guess you\njust didn't have the guts to\npull off a win."
+   ]
+  }
+ ]
+}

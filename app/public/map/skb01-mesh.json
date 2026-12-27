@@ -1,0 +1,147 @@
+{
+ "name": "skb01",
+ "stride": 24,
+ "bboxMin": [
+  -64.0,
+  -0.5,
+  -41.0
+ ],
+ "bboxMax": [
+  65.0,
+  30.0,
+  48.0
+ ],
+ "vertexCount": 3635,
+ "indexCount": 6687,
+ "prims": [
+  {
+   "tex": "crs_dr04.png",
+   "vstart": 0,
+   "vcount": 6,
+   "istart": 0,
+   "icount": 12
+  },
+  {
+   "tex": "skb_sh03.png",
+   "vstart": 6,
+   "vcount": 8,
+   "istart": 12,
+   "icount": 12
+  },
+  {
+   "tex": "skb_sh02.png",
+   "vstart": 14,
+   "vcount": 34,
+   "istart": 24,
+   "icount": 66
+  },
+  {
+   "tex": "skb_wa01.png",
+   "vstart": 48,
+   "vcount": 40,
+   "istart": 90,
+   "icount": 66
+  },
+  {
+   "tex": "flw_plant.png",
+   "vstart": 88,
+   "vcount": 56,
+   "istart": 156,
+   "icount": 84
+  },
+  {
+   "tex": "skb_obj.png",
+   "vstart": 144,
+   "vcount": 56,
+   "istart": 240,
+   "icount": 84
+  },
+  {
+   "tex": "flw_wood.png",
+   "vstart": 200,
+   "vcount": 42,
+   "istart": 324,
+   "icount": 108
+  },
+  {
+   "tex": "crs_flw_hati.png",
+   "vstart": 242,
+   "vcount": 60,
+   "istart": 432,
+   "icount": 120
+  },
+  {
+   "tex": "hom_fl02.png",
+   "vstart": 302,
+   "vcount": 70,
+   "istart": 552,
+   "icount": 132
+  },
+  {
+   "tex": "skb_juke.png",
+   "vstart": 372,
+   "vcount": 84,
+   "istart": 684,
+   "icount": 144
+  },
+  {
+   "tex": "crs_yane.png",
+   "vstart": 456,
+   "vcount": 196,
+   "istart": 828,
+   "icount": 348
+  },
+  {
+   "tex": "hom_fl01.png",
+   "vstart": 652,
+   "vcount": 174,
+   "istart": 1176,
+   "icount": 354
+  },
+  {
+   "tex": "crs_taru.png",
+   "vstart": 826,
+   "vcount": 232,
+   "istart": 1530,
+   "icount": 558
+  },
+  {
+   "tex": "skb_sake.png",
+   "vstart": 1058,
+   "vcount": 367,
+   "istart": 2088,
+   "icount": 537
+  },
+  {
+   "tex": "skb_count.png",
+   "vstart": 1425,
+   "vcount": 2198,
+   "istart": 2625,
+   "icount": 4044
+  },
+  {
+   "tex": null,
+   "vstart": 3623,
+   "vcount": 12,
+   "istart": 6669,
+   "icount": 18
+  }
+ ],
+ "textures": [
+  "crs_taru.png",
+  "hom_fl01.png",
+  "crs_yane.png",
+  "crs_dr04.png",
+  "crs_flw_hati.png",
+  "skb_juke.png",
+  "flw_plant.png",
+  "skb_obj.png",
+  "skb_sake.png",
+  "skb_sh02.png",
+  "skb_sh03.png",
+  "skb_count.png",
+  "skb_wa01.png",
+  "hom_fl02.png",
+  "flw_wood.png"
+ ]
+} 

@@ -1,0 +1,43 @@
+{
+ "map": "nbd03",
+ "title": "",
+ "note": "Lines are the game's own, from nbd03_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": -26.4,
+  "z": -223.0
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 1.6,
+   "z": -223.0,
+   "lines": [
+    "123456789012345678901234567890123456"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -26.4,
+   "z": -195.0,
+   "lines": [
+    "You may be my benefactor,\nbut I won't go easy on you!"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -54.4,
+   "z": -223.0,
+   "lines": [
+    "Just as I thought...\nI must train harder."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -26.4,
+   "z": -251.0,
+   "lines": [
+    "Is this...happiness I feel?"
+   ]
+  }
+ ]
+}

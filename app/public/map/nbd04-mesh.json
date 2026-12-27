@@ -1,0 +1,291 @@
+{
+ "name": "nbd04",
+ "stride": 24,
+ "bboxMin": [
+  -240.4140625,
+  -1.4375,
+  -240.0
+ ],
+ "bboxMax": [
+  240.03125,
+  148.5625,
+  242.0
+ ],
+ "vertexCount": 4160,
+ "indexCount": 7434,
+ "prims": [
+  {
+   "tex": null,
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "bad_ce01.png",
+   "vstart": 4,
+   "vcount": 8,
+   "istart": 6,
+   "icount": 12
+  },
+  {
+   "tex": "bad_do02.png",
+   "vstart": 12,
+   "vcount": 16,
+   "istart": 18,
+   "icount": 24
+  },
+  {
+   "tex": "nbd_fl02.png",
+   "vstart": 28,
+   "vcount": 17,
+   "istart": 42,
+   "icount": 21
+  },
+  {
+   "tex": "nbd_wa06.png",
+   "vstart": 45,
+   "vcount": 16,
+   "istart": 63,
+   "icount": 30
+  },
+  {
+   "tex": "nbd_grass03.png",
+   "vstart": 61,
+   "vcount": 24,
+   "istart": 93,
+   "icount": 36
+  },
+  {
+   "tex": "bad_wa07.png",
+   "vstart": 85,
+   "vcount": 38,
+   "istart": 129,
+   "icount": 54
+  },
+  {
+   "tex": "nbd_gate.png",
+   "vstart": 123,
+   "vcount": 40,
+   "istart": 183,
+   "icount": 60
+  },
+  {
+   "tex": "nbd_tree.png",
+   "vstart": 163,
+   "vcount": 40,
+   "istart": 243,
+   "icount": 60
+  },
+  {
+   "tex": "bad_ro02.png",
+   "vstart": 203,
+   "vcount": 36,
+   "istart": 303,
+   "icount": 66
+  },
+  {
+   "tex": "nbd_wa07.png",
+   "vstart": 239,
+   "vcount": 38,
+   "istart": 369,
+   "icount": 66
+  },
+  {
+   "tex": "nbd_flw01.png",
+   "vstart": 277,
+   "vcount": 48,
+   "istart": 435,
+   "icount": 72
+  },
+  {
+   "tex": "nbd_do03.png",
+   "vstart": 325,
+   "vcount": 36,
+   "istart": 507,
+   "icount": 84
+  },
+  {
+   "tex": "nbd_wa03.png",
+   "vstart": 361,
+   "vcount": 48,
+   "istart": 591,
+   "icount": 84
+  },
+  {
+   "tex": "nbd_do02.png",
+   "vstart": 409,
+   "vcount": 40,
+   "istart": 675,
+   "icount": 90
+  },
+  {
+   "tex": "nbd_wa02.png",
+   "vstart": 449,
+   "vcount": 62,
+   "istart": 765,
+   "icount": 102
+  },
+  {
+   "tex": "nbd_grass02.png",
+   "vstart": 511,
+   "vcount": 40,
+   "istart": 867,
+   "icount": 108
+  },
+  {
+   "tex": "bad_ro01.png",
+   "vstart": 551,
+   "vcount": 60,
+   "istart": 975,
+   "icount": 108
+  },
+  {
+   "tex": "nbd_wa01.png",
+   "vstart": 611,
+   "vcount": 76,
+   "istart": 1083,
+   "icount": 126
+  },
+  {
+   "tex": "bad_do05.png",
+   "vstart": 687,
+   "vcount": 71,
+   "istart": 1209,
+   "icount": 129
+  },
+  {
+   "tex": "nbd_wa08.png",
+   "vstart": 758,
+   "vcount": 75,
+   "istart": 1338,
+   "icount": 129
+  },
+  {
+   "tex": "nbd_grass01.png",
+   "vstart": 833,
+   "vcount": 70,
+   "istart": 1467,
+   "icount": 132
+  },
+  {
+   "tex": "nbd_saku.png",
+   "vstart": 903,
+   "vcount": 112,
+   "istart": 1599,
+   "icount": 180
+  },
+  {
+   "tex": "nbd_road02.png",
+   "vstart": 1015,
+   "vcount": 93,
+   "istart": 1779,
+   "icount": 153
+  },
+  {
+   "tex": "bad_wa02.png",
+   "vstart": 1108,
+   "vcount": 156,
+   "istart": 1932,
+   "icount": 234
+  },
+  {
+   "tex": "nbd_road01.png",
+   "vstart": 1264,
+   "vcount": 134,
+   "istart": 2166,
+   "icount": 228
+  },
+  {
+   "tex": "nbd_win02.png",
+   "vstart": 1398,
+   "vcount": 116,
+   "istart": 2394,
+   "icount": 252
+  },
+  {
+   "tex": "bad_co02.png",
+   "vstart": 1514,
+   "vcount": 220,
+   "istart": 2646,
+   "icount": 414
+  },
+  {
+   "tex": "bad_wa04.png",
+   "vstart": 1734,
+   "vcount": 299,
+   "istart": 3060,
+   "icount": 435
+  },
+  {
+   "tex": "nbd_plant.png",
+   "vstart": 2033,
+   "vcount": 274,
+   "istart": 3495,
+   "icount": 450
+  },
+  {
+   "tex": "nbd_wood.png",
+   "vstart": 2307,
+   "vcount": 264,
+   "istart": 3945,
+   "icount": 648
+  },
+  {
+   "tex": "nbd_leaf.png",
+   "vstart": 2571,
+   "vcount": 472,
+   "istart": 4593,
+   "icount": 708
+  },
+  {
+   "tex": "nbd_fl01.png",
+   "vstart": 3043,
+   "vcount": 413,
+   "istart": 5301,
+   "icount": 831
+  },
+  {
+   "tex": "nbd_wa05.png",
+   "vstart": 3456,
+   "vcount": 704,
+   "istart": 6132,
+   "icount": 1302
+  }
+ ],
+ "textures": [
+  "bad_ce01.png",
+  "bad_co02.png",
+  "bad_do02.png",
+  "bad_do05.png",
+  "bad_ro01.png",
+  "bad_ro02.png",
+  "bad_wa02.png",
+  "bad_wa04.png",
+  "bad_wa07.png",
+  "nbd_do02.png",
+  "nbd_do03.png",
+  "nbd_fl01.png",
+  "nbd_fl02.png",
+  "nbd_flw01.png",
+  "nbd_gate.png",
+  "nbd_grass01.png",
+  "nbd_grass02.png",
+  "nbd_grass03.png",
+  "nbd_leaf.png",
+  "nbd_plant.png",
+  "nbd_road01.png",
+  "nbd_road02.png",
+  "nbd_saku.png",
+  "nbd_tree.png",
+  "nbd_wa01.png",
+  "nbd_wa02.png",
+  "nbd_wa03.png",
+  "nbd_wa05.png",
+  "nbd_wa06.png",
+  "nbd_wa07.png",
+  "nbd_wa08.png",
+  "nbd_win02.png",
+  "nbd_wood.png"
+ ]
+}  

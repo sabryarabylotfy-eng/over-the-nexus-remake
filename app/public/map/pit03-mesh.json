@@ -1,0 +1,148 @@
+{
+ "name": "pit03",
+ "stride": 24,
+ "bboxMin": [
+  -163.4765625,
+  -2.9140625,
+  -240.0
+ ],
+ "bboxMax": [
+  161.375,
+  25.9609375,
+  150.0
+ ],
+ "vertexCount": 3522,
+ "indexCount": 7116,
+ "prims": [
+  {
+   "tex": "pit_wall.png",
+   "vstart": 0,
+   "vcount": 32,
+   "istart": 0,
+   "icount": 48
+  },
+  {
+   "tex": "pit_du01.png",
+   "vstart": 32,
+   "vcount": 36,
+   "istart": 48,
+   "icount": 54
+  },
+  {
+   "tex": "pit_cnt05.png",
+   "vstart": 68,
+   "vcount": 62,
+   "istart": 102,
+   "icount": 102
+  },
+  {
+   "tex": "pit_cnt02.png",
+   "vstart": 130,
+   "vcount": 62,
+   "istart": 204,
+   "icount": 114
+  },
+  {
+   "tex": "pit_cnt03.png",
+   "vstart": 192,
+   "vcount": 82,
+   "istart": 318,
+   "icount": 144
+  },
+  {
+   "tex": "pit_seat02.png",
+   "vstart": 274,
+   "vcount": 72,
+   "istart": 462,
+   "icount": 144
+  },
+  {
+   "tex": "pit_pc.png",
+   "vstart": 346,
+   "vcount": 108,
+   "istart": 606,
+   "icount": 180
+  },
+  {
+   "tex": "pit_cnt04.png",
+   "vstart": 454,
+   "vcount": 108,
+   "istart": 786,
+   "icount": 168
+  },
+  {
+   "tex": "pit_wall02.png",
+   "vstart": 562,
+   "vcount": 146,
+   "istart": 954,
+   "icount": 210
+  },
+  {
+   "tex": "pit_vertex.png",
+   "vstart": 708,
+   "vcount": 104,
+   "istart": 1164,
+   "icount": 258
+  },
+  {
+   "tex": "pit_boxA.png",
+   "vstart": 812,
+   "vcount": 143,
+   "istart": 1422,
+   "icount": 255
+  },
+  {
+   "tex": "pit_seat.png",
+   "vstart": 955,
+   "vcount": 230,
+   "istart": 1677,
+   "icount": 366
+  },
+  {
+   "tex": "pit_cnt01.png",
+   "vstart": 1185,
+   "vcount": 304,
+   "istart": 2043,
+   "icount": 564
+  },
+  {
+   "tex": "pit_seat03.png",
+   "vstart": 1489,
+   "vcount": 326,
+   "istart": 2607,
+   "icount": 600
+  },
+  {
+   "tex": "pit_floorA.png",
+   "vstart": 1815,
+   "vcount": 547,
+   "istart": 3207,
+   "icount": 1143
+  },
+  {
+   "tex": "pit_fence.png",
+   "vstart": 2362,
+   "vcount": 1160,
+   "istart": 4350,
+   "icount": 2766
+  }
+ ],
+ "textures": [
+  "pit_cnt01.png",
+  "pit_cnt02.png",
+  "pit_cnt03.png",
+  "pit_cnt04.png",
+  "pit_cnt05.png",
+  "pit_boxA.png",
+  "pit_du01.png",
+  "pit_fence.png",
+  "pit_floorA.png",
+  "pit_vertex.png",
+  "pit_pc.png",
+  "pit_seat.png",
+  "pit_seat02.png",
+  "pit_seat03.png",
+  "pit_wall.png",
+  "pit_wall02.png"
+ ]
+}  

@@ -1,0 +1,116 @@
+{
+ "name": "tow04",
+ "stride": 24,
+ "bboxMin": [
+  -207.578125,
+  -10.140625,
+  -226.046875
+ ],
+ "bboxMax": [
+  462.5625,
+  47.578125,
+  150.0
+ ],
+ "vertexCount": 882,
+ "indexCount": 1458,
+ "prims": [
+  {
+   "tex": "tow4_bwal.png",
+   "vstart": 0,
+   "vcount": 8,
+   "istart": 0,
+   "icount": 12
+  },
+  {
+   "tex": "tow4_floo.png",
+   "vstart": 8,
+   "vcount": 12,
+   "istart": 12,
+   "icount": 24
+  },
+  {
+   "tex": "tow4_gate.png",
+   "vstart": 20,
+   "vcount": 28,
+   "istart": 36,
+   "icount": 42
+  },
+  {
+   "tex": "tow04_gate.png",
+   "vstart": 48,
+   "vcount": 38,
+   "istart": 78,
+   "icount": 54
+  },
+  {
+   "tex": "tow4_bbac.png",
+   "vstart": 86,
+   "vcount": 48,
+   "istart": 132,
+   "icount": 84
+  },
+  {
+   "tex": "tow4_bbri.png",
+   "vstart": 134,
+   "vcount": 56,
+   "istart": 216,
+   "icount": 84
+  },
+  {
+   "tex": "town_rebi.png",
+   "vstart": 190,
+   "vcount": 48,
+   "istart": 300,
+   "icount": 84
+  },
+  {
+   "tex": "town_ho21.png",
+   "vstart": 238,
+   "vcount": 64,
+   "istart": 384,
+   "icount": 96
+  },
+  {
+   "tex": "town_ho01.png",
+   "vstart": 302,
+   "vcount": 103,
+   "istart": 480,
+   "icount": 153
+  },
+  {
+   "tex": "town_gras.png",
+   "vstart": 405,
+   "vcount": 94,
+   "istart": 633,
+   "icount": 210
+  },
+  {
+   "tex": "town_fl01.png",
+   "vstart": 499,
+   "vcount": 111,
+   "istart": 843,
+   "icount": 189
+  },
+  {
+   "tex": "town_legw.png",
+   "vstart": 610,
+   "vcount": 272,
+   "istart": 1032,
+   "icount": 426
+  }
+ ],
+ "textures": [
+  "tow04_gate.png",
+  "tow4_bbac.png",
+  "tow4_bbri.png",
+  "tow4_bwal.png",
+  "tow4_floo.png",
+  "tow4_gate.png",
+  "town_fl01.png",
+  "town_gras.png",
+  "town_ho01.png",
+  "town_ho21.png",
+  "town_legw.png",
+  "town_rebi.png"
+ ]
+} 

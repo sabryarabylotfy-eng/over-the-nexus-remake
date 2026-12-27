@@ -1,0 +1,43 @@
+{
+ "map": "skb01",
+ "title": "",
+ "note": "Lines are the game's own, from skb01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 7.9,
+  "z": 3.0
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 35.9,
+   "z": 3.0,
+   "lines": [
+    "What do you want?"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 7.9,
+   "z": 39.0,
+   "lines": [
+    "...Huh? You want to see Malcolm?\nSorry, but nobody can just waltz in\nand see our boss that easily."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -20.1,
+   "z": 3.0,
+   "lines": [
+    "The boss is busy getting ready for\nour daily duels against the Ramon\nGroup."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 7.9,
+   "z": -25.0,
+   "lines": [
+    "But hey...if you can beat me in\na duel, then I guess I could let\nyou meet with him."
+   ]
+  }
+ ]
+}

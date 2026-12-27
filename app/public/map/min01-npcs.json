@@ -1,0 +1,43 @@
+{
+ "map": "min01",
+ "title": "",
+ "note": "Lines are the game's own, from min01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": -56.7,
+  "z": 17.3
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": -28.7,
+   "z": 17.3,
+   "lines": [
+    "We're outside."
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -56.7,
+   "z": 45.3,
+   "lines": [
+    "Huh? They already escaped?"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -84.7,
+   "z": 17.3,
+   "lines": [
+    "...I guess they didn't need help \nafter all?"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -56.7,
+   "z": -10.7,
+   "lines": [
+    "Toru! Misaki!"
+   ]
+  }
+ ]
+}

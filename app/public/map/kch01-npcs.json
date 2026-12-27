@@ -1,0 +1,43 @@
+{
+ "map": "kch01",
+ "title": "",
+ "note": "Lines are the game's own, from kch01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 60.7,
+  "z": -37.4
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 88.7,
+   "z": -37.4,
+   "lines": [
+    "I'm sure you'll have a good time.\nBut it'll take a little bit to get\nready, so wait a few minutes!"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 60.7,
+   "z": -9.4,
+   "lines": [
+    "Okay... How about we duel until\neverything's ready?"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": 32.7,
+   "z": -37.4,
+   "lines": [
+    "Just let me know when you're ready.\nYou can check the Crash Town Style\nrules too, if you want!"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 60.7,
+   "z": -65.4,
+   "lines": [
+    "Don't go easy on me!\nI can hold my own, ya know!"
+   ]
+  }
+ ]
+}

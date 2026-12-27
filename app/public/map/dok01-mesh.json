@@ -1,0 +1,60 @@
+{
+ "name": "dok01",
+ "stride": 24,
+ "bboxMin": [
+  -27.494140625,
+  0.0,
+  -44.109375
+ ],
+ "bboxMax": [
+  27.419921875,
+  30.0,
+  43.0
+ ],
+ "vertexCount": 732,
+ "indexCount": 1212,
+ "prims": [
+  {
+   "tex": "dok_wa01.png",
+   "vstart": 0,
+   "vcount": 8,
+   "istart": 0,
+   "icount": 12
+  },
+  {
+   "tex": "dok_tabl.png",
+   "vstart": 8,
+   "vcount": 116,
+   "istart": 12,
+   "icount": 174
+  },
+  {
+   "tex": "dok_wal02.png",
+   "vstart": 124,
+   "vcount": 108,
+   "istart": 186,
+   "icount": 162
+  },
+  {
+   "tex": "dok_floo.png",
+   "vstart": 232,
+   "vcount": 116,
+   "istart": 348,
+   "icount": 216
+  },
+  {
+   "tex": "dok_bed.png",
+   "vstart": 348,
+   "vcount": 384,
+   "istart": 564,
+   "icount": 648
+  }
+ ],
+ "textures": [
+  "dok_bed.png",
+  "dok_floo.png",
+  "dok_tabl.png",
+  "dok_wa01.png",
+  "dok_wal02.png"
+ ]
+}

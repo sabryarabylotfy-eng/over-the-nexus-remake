@@ -1,0 +1,60 @@
+{
+ "name": "crt01",
+ "stride": 24,
+ "bboxMin": [
+  -597.427734375,
+  -2.281494140625,
+  -597.427734375
+ ],
+ "bboxMax": [
+  597.427734375,
+  87.78828430175781,
+  597.427734375
+ ],
+ "vertexCount": 422,
+ "indexCount": 1002,
+ "prims": [
+  {
+   "tex": "crt_stone.png",
+   "vstart": 0,
+   "vcount": 24,
+   "istart": 0,
+   "icount": 36
+  },
+  {
+   "tex": "crt_floorA.png",
+   "vstart": 24,
+   "vcount": 136,
+   "istart": 36,
+   "icount": 264
+  },
+  {
+   "tex": "crt_floorB.png",
+   "vstart": 160,
+   "vcount": 60,
+   "istart": 300,
+   "icount": 150
+  },
+  {
+   "tex": "crt_floorC.png",
+   "vstart": 220,
+   "vcount": 161,
+   "istart": 450,
+   "icount": 453
+  },
+  {
+   "tex": "crt_wall.png",
+   "vstart": 381,
+   "vcount": 41,
+   "istart": 903,
+   "icount": 99
+  }
+ ],
+ "textures": [
+  "crt_floorA.png",
+  "crt_floorB.png",
+  "crt_floorC.png",
+  "crt_stone.png",
+  "crt_wall.png"
+ ]
+}   

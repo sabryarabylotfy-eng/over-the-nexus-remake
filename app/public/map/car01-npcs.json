@@ -1,0 +1,43 @@
+{
+ "map": "car01",
+ "title": "",
+ "note": "Lines are the game's own, from car01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 7.7,
+  "z": 2.3
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 27.7,
+   "z": 2.3,
+   "lines": [
+    "...Hey, you there!\nAre you interested in a Rental\nDeck Duel? I know you are!"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 7.7,
+   "z": 30.3,
+   "lines": [
+    "You know about the Rental Deck Duel\nTournament we're about to start,\nright? Of course you do!"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -20.3,
+   "z": 2.3,
+   "lines": [
+    "Actually, one of our participants\nhasn't showed up yet, so we were\nwondering if you'd join instead!"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 7.7,
+   "z": -25.7,
+   "lines": [
+    "...You will? Thank you so much!\nNow we can start the tournament!\nJust tell us your name, please."
+   ]
+  }
+ ]
+}

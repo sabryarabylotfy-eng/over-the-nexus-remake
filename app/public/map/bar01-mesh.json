@@ -1,0 +1,100 @@
+{
+ "name": "bar01",
+ "stride": 24,
+ "bboxMin": [
+  -49.94921875,
+  -0.03125,
+  -65.296875
+ ],
+ "bboxMax": [
+  49.94921875,
+  30.95703125,
+  82.4375
+ ],
+ "vertexCount": 2137,
+ "indexCount": 3537,
+ "prims": [
+  {
+   "tex": "bar_ps.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "bar_vt.png",
+   "vstart": 4,
+   "vcount": 10,
+   "istart": 6,
+   "icount": 12
+  },
+  {
+   "tex": "bar_fl.png",
+   "vstart": 14,
+   "vcount": 54,
+   "istart": 18,
+   "icount": 102
+  },
+  {
+   "tex": "bar_ltab.png",
+   "vstart": 68,
+   "vcount": 176,
+   "istart": 120,
+   "icount": 270
+  },
+  {
+   "tex": "bar_wa.png",
+   "vstart": 244,
+   "vcount": 193,
+   "istart": 390,
+   "icount": 309
+  },
+  {
+   "tex": "bar_wo.png",
+   "vstart": 437,
+   "vcount": 215,
+   "istart": 699,
+   "icount": 363
+  },
+  {
+   "tex": "bar_th.png",
+   "vstart": 652,
+   "vcount": 355,
+   "istart": 1062,
+   "icount": 549
+  },
+  {
+   "tex": "bar_sf.png",
+   "vstart": 1007,
+   "vcount": 428,
+   "istart": 1611,
+   "icount": 642
+  },
+  {
+   "tex": "bar_sh.png",
+   "vstart": 1435,
+   "vcount": 316,
+   "istart": 2253,
+   "icount": 522
+  },
+  {
+   "tex": "bar_gls.png",
+   "vstart": 1751,
+   "vcount": 386,
+   "istart": 2775,
+   "icount": 762
+  }
+ ],
+ "textures": [
+  "bar_fl.png",
+  "bar_gls.png",
+  "bar_ps.png",
+  "bar_sf.png",
+  "bar_sh.png",
+  "bar_ltab.png",
+  "bar_th.png",
+  "bar_vt.png",
+  "bar_wa.png",
+  "bar_wo.png"
+ ]
+} 

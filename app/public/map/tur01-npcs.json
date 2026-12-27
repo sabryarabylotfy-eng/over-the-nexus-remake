@@ -1,0 +1,43 @@
+{
+ "map": "tur01",
+ "title": "",
+ "note": "Lines are the game's own, from tur01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 32.5,
+  "z": -1.0
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 60.5,
+   "z": -1.0,
+   "lines": [
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 32.5,
+   "z": 27.0,
+   "lines": [
+    "You want to challenge me to\na duel? What's up? Don't have\nenough losses yet?"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": 4.5,
+   "z": -1.0,
+   "lines": [
+    "What's that? Oh, you wanted to lose?\nSorry, my mistake."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 32.5,
+   "z": -29.0,
+   "lines": [
+    "Just as you wanted. A gift for you,\none more loss to your total."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "name": "flw01",
+ "stride": 24,
+ "bboxMin": [
+  -40.0,
+  -3.45703125,
+  -40.978515625
+ ],
+ "bboxMax": [
+  40.0,
+  30.0,
+  43.0
+ ],
+ "vertexCount": 2954,
+ "indexCount": 5670,
+ "prims": [
+  {
+   "tex": "crs_dr04.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "crs_flw01.png",
+   "vstart": 4,
+   "vcount": 16,
+   "istart": 6,
+   "icount": 24
+  },
+  {
+   "tex": "hom_nu.png",
+   "vstart": 20,
+   "vcount": 12,
+   "istart": 30,
+   "icount": 24
+  },
+  {
+   "tex": "crs_flw02.png",
+   "vstart": 32,
+   "vcount": 20,
+   "istart": 54,
+   "icount": 30
+  },
+  {
+   "tex": "flw_leaf.png",
+   "vstart": 52,
+   "vcount": 44,
+   "istart": 84,
+   "icount": 66
+  },
+  {
+   "tex": "hom_wa01.png",
+   "vstart": 96,
+   "vcount": 36,
+   "istart": 150,
+   "icount": 66
+  },
+  {
+   "tex": "crs_vertex.png",
+   "vstart": 132,
+   "vcount": 36,
+   "istart": 216,
+   "icount": 72
+  },
+  {
+   "tex": "flw_table.png",
+   "vstart": 168,
+   "vcount": 56,
+   "istart": 288,
+   "icount": 102
+  },
+  {
+   "tex": "flw_wood.png",
+   "vstart": 224,
+   "vcount": 42,
+   "istart": 390,
+   "icount": 108
+  },
+  {
+   "tex": "crs_box.png",
+   "vstart": 266,
+   "vcount": 132,
+   "istart": 498,
+   "icount": 198
+  },
+  {
+   "tex": "crs_flw03.png",
+   "vstart": 398,
+   "vcount": 140,
+   "istart": 696,
+   "icount": 210
+  },
+  {
+   "tex": "crs_yane.png",
+   "vstart": 538,
+   "vcount": 150,
+   "istart": 906,
+   "icount": 240
+  },
+  {
+   "tex": "flw_plant.png",
+   "vstart": 688,
+   "vcount": 212,
+   "istart": 1146,
+   "icount": 318
+  },
+  {
+   "tex": "crs_bag.png",
+   "vstart": 900,
+   "vcount": 168,
+   "istart": 1464,
+   "icount": 336
+  },
+  {
+   "tex": "crs_cp01.png",
+   "vstart": 1068,
+   "vcount": 288,
+   "istart": 1800,
+   "icount": 504
+  },
+  {
+   "tex": "hom_wa02.png",
+   "vstart": 1356,
+   "vcount": 246,
+   "istart": 2304,
+   "icount": 558
+  },
+  {
+   "tex": "crs_sabo.png",
+   "vstart": 1602,
+   "vcount": 358,
+   "istart": 2862,
+   "icount": 702
+  },
+  {
+   "tex": "crs_kago.png",
+   "vstart": 1960,
+   "vcount": 448,
+   "istart": 3564,
+   "icount": 912
+  },
+  {
+   "tex": "crs_flw_hati.png",
+   "vstart": 2408,
+   "vcount": 546,
+   "istart": 4476,
+   "icount": 1194
+  }
+ ],
+ "textures": [
+  "crs_flw01.png",
+  "crs_flw02.png",
+  "crs_flw03.png",
+  "crs_bag.png",
+  "crs_box.png",
+  "flw_table.png",
+  "crs_dr04.png",
+  "hom_wa02.png",
+  "crs_flw_hati.png",
+  "flw_leaf.png",
+  "hom_nu.png",
+  "flw_plant.png",
+  "crs_sabo.png",
+  "crs_cp01.png",
+  "crs_vertex.png",
+  "hom_wa01.png",
+  "flw_wood.png",
+  "crs_yane.png",
+  "crs_kago.png"
+ ]
+}

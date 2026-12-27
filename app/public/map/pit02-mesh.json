@@ -1,0 +1,147 @@
+{
+ "name": "pit02",
+ "stride": 24,
+ "bboxMin": [
+  -163.4765625,
+  -2.9140625,
+  -240.0
+ ],
+ "bboxMax": [
+  161.375,
+  26.328125,
+  150.0
+ ],
+ "vertexCount": 3149,
+ "indexCount": 6267,
+ "prims": [
+  {
+   "tex": "pit_cnt02.png",
+   "vstart": 0,
+   "vcount": 28,
+   "istart": 0,
+   "icount": 48
+  },
+  {
+   "tex": "pit_du01.png",
+   "vstart": 28,
+   "vcount": 32,
+   "istart": 48,
+   "icount": 48
+  },
+  {
+   "tex": "pit_wall.png",
+   "vstart": 60,
+   "vcount": 34,
+   "istart": 96,
+   "icount": 54
+  },
+  {
+   "tex": "pit_seat02.png",
+   "vstart": 94,
+   "vcount": 44,
+   "istart": 150,
+   "icount": 90
+  },
+  {
+   "tex": "pit_cnt03.png",
+   "vstart": 138,
+   "vcount": 72,
+   "istart": 240,
+   "icount": 144
+  },
+  {
+   "tex": "pit_cnt04.png",
+   "vstart": 210,
+   "vcount": 84,
+   "istart": 384,
+   "icount": 144
+  },
+  {
+   "tex": "pit_cnt05.png",
+   "vstart": 294,
+   "vcount": 106,
+   "istart": 528,
+   "icount": 174
+  },
+  {
+   "tex": "pit_pc.png",
+   "vstart": 400,
+   "vcount": 108,
+   "istart": 702,
+   "icount": 180
+  },
+  {
+   "tex": "pit_wall02.png",
+   "vstart": 508,
+   "vcount": 108,
+   "istart": 882,
+   "icount": 156
+  },
+  {
+   "tex": "pit_boxA.png",
+   "vstart": 616,
+   "vcount": 156,
+   "istart": 1038,
+   "icount": 288
+  },
+  {
+   "tex": "pit_seat.png",
+   "vstart": 772,
+   "vcount": 230,
+   "istart": 1326,
+   "icount": 366
+  },
+  {
+   "tex": null,
+   "vstart": 1002,
+   "vcount": 158,
+   "istart": 1692,
+   "icount": 402
+  },
+  {
+   "tex": "pit_seat03.png",
+   "vstart": 1160,
+   "vcount": 326,
+   "istart": 2094,
+   "icount": 600
+  },
+  {
+   "tex": "pit_cnt01.png",
+   "vstart": 1486,
+   "vcount": 362,
+   "istart": 2694,
+   "icount": 672
+  },
+  {
+   "tex": "pit_floorA.png",
+   "vstart": 1848,
+   "vcount": 369,
+   "istart": 3366,
+   "icount": 813
+  },
+  {
+   "tex": "pit_fence.png",
+   "vstart": 2217,
+   "vcount": 932,
+   "istart": 4179,
+   "icount": 2088
+  }
+ ],
+ "textures": [
+  "pit_cnt01.png",
+  "pit_cnt02.png",
+  "pit_cnt03.png",
+  "pit_cnt04.png",
+  "pit_cnt05.png",
+  "pit_boxA.png",
+  "pit_du01.png",
+  "pit_fence.png",
+  "pit_floorA.png",
+  "pit_pc.png",
+  "pit_seat.png",
+  "pit_seat02.png",
+  "pit_seat03.png",
+  "pit_wall.png",
+  "pit_wall02.png"
+ ]
+}

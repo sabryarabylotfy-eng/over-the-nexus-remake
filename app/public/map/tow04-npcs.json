@@ -1,0 +1,43 @@
+{
+ "map": "tow04",
+ "title": "",
+ "note": "Lines are the game's own, from tow04_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": -85.4,
+  "z": 77.5
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": -57.4,
+   "z": 77.5,
+   "lines": [
+    "Don't hold anything back!\nGet out there and burn some rubber!"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -85.4,
+   "z": 105.5,
+   "lines": [
+    "...Train, and you'll get faster."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -113.4,
+   "z": 77.5,
+   "lines": [
+    "...?"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -85.4,
+   "z": 49.5,
+   "lines": [
+    "...Was that a...Ghost?"
+   ]
+  }
+ ]
+}

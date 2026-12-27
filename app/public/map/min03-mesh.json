@@ -1,0 +1,91 @@
+{
+ "name": "min03",
+ "stride": 24,
+ "bboxMin": [
+  -180.9375,
+  -72.5546875,
+  -146.8984375
+ ],
+ "bboxMax": [
+  155.6875,
+  31.1015625,
+  117.90625
+ ],
+ "vertexCount": 1150,
+ "indexCount": 2322,
+ "prims": [
+  {
+   "tex": "min02_wallA.png",
+   "vstart": 0,
+   "vcount": 30,
+   "istart": 0,
+   "icount": 72
+  },
+  {
+   "tex": "min02_box01.png",
+   "vstart": 30,
+   "vcount": 52,
+   "istart": 72,
+   "icount": 78
+  },
+  {
+   "tex": "min02_wallB.png",
+   "vstart": 82,
+   "vcount": 42,
+   "istart": 150,
+   "icount": 120
+  },
+  {
+   "tex": "min02_wood.png",
+   "vstart": 124,
+   "vcount": 78,
+   "istart": 270,
+   "icount": 132
+  },
+  {
+   "tex": "min02_rail.png",
+   "vstart": 202,
+   "vcount": 104,
+   "istart": 402,
+   "icount": 180
+  },
+  {
+   "tex": "min02_drum01.png",
+   "vstart": 306,
+   "vcount": 97,
+   "istart": 582,
+   "icount": 213
+  },
+  {
+   "tex": "min02_objC.png",
+   "vstart": 403,
+   "vcount": 186,
+   "istart": 795,
+   "icount": 306
+  },
+  {
+   "tex": "min02_floor1.png",
+   "vstart": 589,
+   "vcount": 151,
+   "istart": 1101,
+   "icount": 315
+  },
+  {
+   "tex": "min02_wallA.png",
+   "vstart": 740,
+   "vcount": 410,
+   "istart": 1416,
+   "icount": 906
+  }
+ ],
+ "textures": [
+  "min02_floor1.png",
+  "min02_objC.png",
+  "min02_wallA.png",
+  "min02_wallB.png",
+  "min02_rail.png",
+  "min02_box01.png",
+  "min02_drum01.png",
+  "min02_wood.png"
+ ]
+} 

@@ -1,0 +1,68 @@
+{
+ "name": "std04",
+ "stride": 24,
+ "bboxMin": [
+  -486.625,
+  -24.69970703125,
+  -3245.625
+ ],
+ "bboxMax": [
+  2570.486572265625,
+  451.875,
+  3236.5888671875
+ ],
+ "vertexCount": 1454,
+ "indexCount": 2604,
+ "prims": [
+  {
+   "tex": "d_bg02a_fl3.png",
+   "vstart": 0,
+   "vcount": 20,
+   "istart": 0,
+   "icount": 48
+  },
+  {
+   "tex": "d_bg02a_fl2.png",
+   "vstart": 20,
+   "vcount": 108,
+   "istart": 48,
+   "icount": 162
+  },
+  {
+   "tex": "d_bg02a_1.png",
+   "vstart": 128,
+   "vcount": 120,
+   "istart": 210,
+   "icount": 180
+  },
+  {
+   "tex": "d_bg02a_fl.png",
+   "vstart": 248,
+   "vcount": 216,
+   "istart": 390,
+   "icount": 324
+  },
+  {
+   "tex": "d_bg02a_wa1.png",
+   "vstart": 464,
+   "vcount": 438,
+   "istart": 714,
+   "icount": 738
+  },
+  {
+   "tex": "d_bg02a_wa2.png",
+   "vstart": 902,
+   "vcount": 552,
+   "istart": 1452,
+   "icount": 1152
+  }
+ ],
+ "textures": [
+  "d_bg02a_1.png",
+  "d_bg02a_fl2.png",
+  "d_bg02a_fl3.png",
+  "d_bg02a_fl.png",
+  "d_bg02a_wa1.png",
+  "d_bg02a_wa2.png"
+ ]
+}

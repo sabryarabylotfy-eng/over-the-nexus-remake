@@ -1,0 +1,84 @@
+{
+ "name": "krm01",
+ "stride": 24,
+ "bboxMin": [
+  -43.166015625,
+  -0.138671875,
+  -49.966796875
+ ],
+ "bboxMax": [
+  42.9765625,
+  30.0,
+  43.43359375
+ ],
+ "vertexCount": 647,
+ "indexCount": 1173,
+ "prims": [
+  {
+   "tex": "krm_fl01.png",
+   "vstart": 0,
+   "vcount": 255,
+   "istart": 0,
+   "icount": 501
+  },
+  {
+   "tex": "krm_bo02.png",
+   "vstart": 255,
+   "vcount": 23,
+   "istart": 501,
+   "icount": 39
+  },
+  {
+   "tex": "krm_ch01.png",
+   "vstart": 278,
+   "vcount": 46,
+   "istart": 540,
+   "icount": 78
+  },
+  {
+   "tex": "krm_bo01.png",
+   "vstart": 324,
+   "vcount": 68,
+   "istart": 618,
+   "icount": 102
+  },
+  {
+   "tex": "krm_dr01.png",
+   "vstart": 392,
+   "vcount": 40,
+   "istart": 720,
+   "icount": 90
+  },
+  {
+   "tex": "krm_wi01.png",
+   "vstart": 432,
+   "vcount": 8,
+   "istart": 810,
+   "icount": 12
+  },
+  {
+   "tex": "kry_wa02.png",
+   "vstart": 440,
+   "vcount": 49,
+   "istart": 822,
+   "icount": 93
+  },
+  {
+   "tex": "krm_wa01.png",
+   "vstart": 489,
+   "vcount": 158,
+   "istart": 915,
+   "icount": 258
+  }
+ ],
+ "textures": [
+  "krm_bo01.png",
+  "krm_bo02.png",
+  "krm_ch01.png",
+  "krm_dr01.png",
+  "krm_fl01.png",
+  "krm_wa01.png",
+  "kry_wa02.png",
+  "krm_wi01.png"
+ ]
+} 

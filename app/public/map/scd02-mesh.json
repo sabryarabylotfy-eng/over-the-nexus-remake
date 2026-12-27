@@ -1,0 +1,60 @@
+{
+ "name": "scd02",
+ "stride": 24,
+ "bboxMin": [
+  -34.478515625,
+  0.0,
+  -33.837890625
+ ],
+ "bboxMax": [
+  33.9609375,
+  45.0,
+  45.0
+ ],
+ "vertexCount": 519,
+ "indexCount": 879,
+ "prims": [
+  {
+   "tex": "scd_carpet.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "scd_card1.png",
+   "vstart": 4,
+   "vcount": 12,
+   "istart": 6,
+   "icount": 18
+  },
+  {
+   "tex": "scd_card.png",
+   "vstart": 16,
+   "vcount": 24,
+   "istart": 24,
+   "icount": 36
+  },
+  {
+   "tex": "scd_floor.png",
+   "vstart": 40,
+   "vcount": 36,
+   "istart": 60,
+   "icount": 84
+  },
+  {
+   "tex": "scd_drawer1.png",
+   "vstart": 76,
+   "vcount": 443,
+   "istart": 144,
+   "icount": 735
+  }
+ ],
+ "textures": [
+  "scd_card1.png",
+  "scd_card.png",
+  "scd_carpet.png",
+  "scd_drawer1.png",
+  "scd_floor.png"
+ ]
+}   

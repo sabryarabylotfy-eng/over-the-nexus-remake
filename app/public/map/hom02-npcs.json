@@ -1,0 +1,43 @@
+{
+ "map": "hom02",
+ "title": "",
+ "note": "Lines are the game's own, from hom02_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 20.4,
+  "z": -12.0
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 48.4,
+   "z": -12.0,
+   "lines": [
+    "Oh, thanks for going shopping for\nme yesterday."
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 20.4,
+   "z": 16.0,
+   "lines": [
+    "I was gonna stop by at your place\nlater on, but yeah, you dropping by\nworks, too."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -7.6,
+   "z": -12.0,
+   "lines": [
+    "Um, isn't this a little different\nfrom the one I asked for?"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 20.4,
+   "z": -32.0,
+   "lines": [
+    "...Hm?\n...Hmmm?"
+   ]
+  }
+ ]
+}

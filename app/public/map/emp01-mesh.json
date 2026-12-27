@@ -1,0 +1,90 @@
+{
+ "name": "emp01",
+ "stride": 24,
+ "bboxMin": [
+  -749.6875,
+  -170.00341796875,
+  -749.6875
+ ],
+ "bboxMax": [
+  749.6875,
+  529.99658203125,
+  749.6875
+ ],
+ "vertexCount": 974,
+ "indexCount": 1728,
+ "prims": [
+  {
+   "tex": "emp_vertex.png",
+   "vstart": 0,
+   "vcount": 144,
+   "istart": 0,
+   "icount": 216
+  },
+  {
+   "tex": "emp_chairA.png",
+   "vstart": 144,
+   "vcount": 150,
+   "istart": 216,
+   "icount": 252
+  },
+  {
+   "tex": "emp_chairB.png",
+   "vstart": 294,
+   "vcount": 354,
+   "istart": 468,
+   "icount": 660
+  },
+  {
+   "tex": "emp_chairC.png",
+   "vstart": 648,
+   "vcount": 202,
+   "istart": 1128,
+   "icount": 354
+  },
+  {
+   "tex": "emp_circuit.png",
+   "vstart": 850,
+   "vcount": 4,
+   "istart": 1482,
+   "icount": 6
+  },
+  {
+   "tex": "emp_cloudA.png",
+   "vstart": 854,
+   "vcount": 60,
+   "istart": 1488,
+   "icount": 150
+  },
+  {
+   "tex": "emp_tow.png",
+   "vstart": 914,
+   "vcount": 20,
+   "istart": 1638,
+   "icount": 30
+  },
+  {
+   "tex": "emp_tow.png",
+   "vstart": 934,
+   "vcount": 20,
+   "istart": 1668,
+   "icount": 30
+  },
+  {
+   "tex": "emp_tow.png",
+   "vstart": 954,
+   "vcount": 20,
+   "istart": 1698,
+   "icount": 30
+  }
+ ],
+ "textures": [
+  "emp_vertex.png",
+  "emp_chairA.png",
+  "emp_chairB.png",
+  "emp_chairC.png",
+  "emp_circuit.png",
+  "emp_cloudA.png",
+  "emp_tow.png"
+ ]
+}  

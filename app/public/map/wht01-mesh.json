@@ -1,0 +1,50 @@
+{
+ "name": "wht01",
+ "stride": 24,
+ "bboxMin": [
+  -408.109375,
+  -46.109375,
+  -408.109375
+ ],
+ "bboxMax": [
+  408.109375,
+  116.0,
+  408.109375
+ ],
+ "vertexCount": 808,
+ "indexCount": 1572,
+ "prims": [
+  {
+   "tex": null,
+   "vstart": 0,
+   "vcount": 10,
+   "istart": 0,
+   "icount": 24
+  },
+  {
+   "tex": "wht01_floorA.png",
+   "vstart": 10,
+   "vcount": 120,
+   "istart": 24,
+   "icount": 300
+  },
+  {
+   "tex": "wht01_fog.png",
+   "vstart": 130,
+   "vcount": 182,
+   "istart": 324,
+   "icount": 504
+  },
+  {
+   "tex": null,
+   "vstart": 312,
+   "vcount": 496,
+   "istart": 828,
+   "icount": 744
+  }
+ ],
+ "textures": [
+  "wht01_floorA.png",
+  "wht01_fog.png"
+ ]
+} 

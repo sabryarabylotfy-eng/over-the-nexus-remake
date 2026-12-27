@@ -1,0 +1,36 @@
+{
+ "name": "min01",
+ "stride": 24,
+ "bboxMin": [
+  -145.796875,
+  -0.546875,
+  -157.0859375
+ ],
+ "bboxMax": [
+  134.640625,
+  53.921875,
+  161.875
+ ],
+ "vertexCount": 1304,
+ "indexCount": 2640,
+ "prims": [
+  {
+   "tex": "min01_floor1.png",
+   "vstart": 0,
+   "vcount": 177,
+   "istart": 0,
+   "icount": 411
+  },
+  {
+   "tex": "min01_wallA.png",
+   "vstart": 177,
+   "vcount": 1127,
+   "istart": 411,
+   "icount": 2229
+  }
+ ],
+ "textures": [
+  "min01_floor1.png",
+  "min01_wallA.png"
+ ]
+} 

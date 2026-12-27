@@ -1,0 +1,68 @@
+{
+ "name": "und01",
+ "stride": 24,
+ "bboxMin": [
+  -38.42578125,
+  -26.28515625,
+  -84.4296875
+ ],
+ "bboxMax": [
+  37.67578125,
+  36.15625,
+  49.34765625
+ ],
+ "vertexCount": 1907,
+ "indexCount": 3831,
+ "prims": [
+  {
+   "tex": "und1_door.png",
+   "vstart": 0,
+   "vcount": 38,
+   "istart": 0,
+   "icount": 66
+  },
+  {
+   "tex": "und1_fl01.png",
+   "vstart": 38,
+   "vcount": 92,
+   "istart": 66,
+   "icount": 192
+  },
+  {
+   "tex": "und1_carpet.png",
+   "vstart": 130,
+   "vcount": 244,
+   "istart": 258,
+   "icount": 546
+  },
+  {
+   "tex": "und1_fl2.png",
+   "vstart": 374,
+   "vcount": 330,
+   "istart": 804,
+   "icount": 552
+  },
+  {
+   "tex": "und1_lamp.png",
+   "vstart": 704,
+   "vcount": 448,
+   "istart": 1356,
+   "icount": 864
+  },
+  {
+   "tex": "und1_wa0.png",
+   "vstart": 1152,
+   "vcount": 755,
+   "istart": 2220,
+   "icount": 1611
+  }
+ ],
+ "textures": [
+  "und1_carpet.png",
+  "und1_door.png",
+  "und1_fl01.png",
+  "und1_fl2.png",
+  "und1_wa0.png",
+  "und1_lamp.png"
+ ]
+}   

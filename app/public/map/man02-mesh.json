@@ -1,0 +1,100 @@
+{
+ "name": "man02",
+ "stride": 24,
+ "bboxMin": [
+  -125.125,
+  -4.6484375,
+  -68.296875
+ ],
+ "bboxMax": [
+  125.28515625,
+  30.0,
+  30.0390625
+ ],
+ "vertexCount": 1035,
+ "indexCount": 2007,
+ "prims": [
+  {
+   "tex": "man_wall.png",
+   "vstart": 0,
+   "vcount": 8,
+   "istart": 0,
+   "icount": 12
+  },
+  {
+   "tex": "man_thmay.png",
+   "vstart": 8,
+   "vcount": 26,
+   "istart": 12,
+   "icount": 48
+  },
+  {
+   "tex": "man_chair.png",
+   "vstart": 34,
+   "vcount": 36,
+   "istart": 60,
+   "icount": 66
+  },
+  {
+   "tex": "man_box01.png",
+   "vstart": 70,
+   "vcount": 48,
+   "istart": 126,
+   "icount": 72
+  },
+  {
+   "tex": "man_box02.png",
+   "vstart": 118,
+   "vcount": 56,
+   "istart": 198,
+   "icount": 84
+  },
+  {
+   "tex": "man_sofa.png",
+   "vstart": 174,
+   "vcount": 54,
+   "istart": 282,
+   "icount": 96
+  },
+  {
+   "tex": "man_picture.png",
+   "vstart": 228,
+   "vcount": 174,
+   "istart": 378,
+   "icount": 378
+  },
+  {
+   "tex": "man_wall02.png",
+   "vstart": 402,
+   "vcount": 195,
+   "istart": 756,
+   "icount": 303
+  },
+  {
+   "tex": "man_chuachay.png",
+   "vstart": 597,
+   "vcount": 238,
+   "istart": 1059,
+   "icount": 546
+  },
+  {
+   "tex": "man_floor.png",
+   "vstart": 835,
+   "vcount": 200,
+   "istart": 1605,
+   "icount": 402
+  }
+ ],
+ "textures": [
+  "man_box01.png",
+  "man_box02.png",
+  "man_chair.png",
+  "man_chuachay.png",
+  "man_floor.png",
+  "man_picture.png",
+  "man_sofa.png",
+  "man_thmay.png",
+  "man_wall02.png",
+  "man_wall.png"
+ ]
+}  

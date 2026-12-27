@@ -1,0 +1,132 @@
+{
+ "name": "car01",
+ "stride": 24,
+ "bboxMin": [
+  -35.34375,
+  0.0,
+  -65.05859375
+ ],
+ "bboxMax": [
+  35.34765625,
+  30.0,
+  60.51953125
+ ],
+ "vertexCount": 1318,
+ "indexCount": 2634,
+ "prims": [
+  {
+   "tex": "car_label.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "car_desk1.png",
+   "vstart": 4,
+   "vcount": 12,
+   "istart": 6,
+   "icount": 18
+  },
+  {
+   "tex": "car_carpet.png",
+   "vstart": 16,
+   "vcount": 10,
+   "istart": 24,
+   "icount": 24
+  },
+  {
+   "tex": "car_desk.png",
+   "vstart": 26,
+   "vcount": 24,
+   "istart": 48,
+   "icount": 36
+  },
+  {
+   "tex": "car_showcase.png",
+   "vstart": 50,
+   "vcount": 24,
+   "istart": 84,
+   "icount": 36
+  },
+  {
+   "tex": "car_sofa.png",
+   "vstart": 74,
+   "vcount": 16,
+   "istart": 120,
+   "icount": 36
+  },
+  {
+   "tex": "car_laptop.png",
+   "vstart": 90,
+   "vcount": 32,
+   "istart": 156,
+   "icount": 48
+  },
+  {
+   "tex": "car_window.png",
+   "vstart": 122,
+   "vcount": 78,
+   "istart": 204,
+   "icount": 126
+  },
+  {
+   "tex": "car_cuonter.png",
+   "vstart": 200,
+   "vcount": 97,
+   "istart": 330,
+   "icount": 201
+  },
+  {
+   "tex": "car_ura.png",
+   "vstart": 297,
+   "vcount": 126,
+   "istart": 531,
+   "icount": 276
+  },
+  {
+   "tex": "car_wall.png",
+   "vstart": 423,
+   "vcount": 144,
+   "istart": 807,
+   "icount": 270
+  },
+  {
+   "tex": "car_floor.png",
+   "vstart": 567,
+   "vcount": 147,
+   "istart": 1077,
+   "icount": 261
+  },
+  {
+   "tex": "car_column.png",
+   "vstart": 714,
+   "vcount": 216,
+   "istart": 1338,
+   "icount": 528
+  },
+  {
+   "tex": "car_lamp.png",
+   "vstart": 930,
+   "vcount": 388,
+   "istart": 1866,
+   "icount": 768
+  }
+ ],
+ "textures": [
+  "car_desk1.png",
+  "car_ura.png",
+  "car_column.png",
+  "car_cuonter.png",
+  "car_desk.png",
+  "car_carpet.png",
+  "car_floor.png",
+  "car_label.png",
+  "car_lamp.png",
+  "car_laptop.png",
+  "car_showcase.png",
+  "car_sofa.png",
+  "car_wall.png",
+  "car_window.png"
+ ]
+}  

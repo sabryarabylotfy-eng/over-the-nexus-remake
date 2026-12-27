@@ -1,0 +1,100 @@
+{
+ "name": "scg01",
+ "stride": 24,
+ "bboxMin": [
+  -265.984375,
+  -0.328125,
+  -135.921875
+ ],
+ "bboxMax": [
+  264.09375,
+  124.734375,
+  75.046875
+ ],
+ "vertexCount": 3414,
+ "indexCount": 5742,
+ "prims": [
+  {
+   "tex": "scg_line.png",
+   "vstart": 0,
+   "vcount": 4,
+   "istart": 0,
+   "icount": 6
+  },
+  {
+   "tex": "scg_post.png",
+   "vstart": 4,
+   "vcount": 18,
+   "istart": 6,
+   "icount": 30
+  },
+  {
+   "tex": "scg_floo.png",
+   "vstart": 22,
+   "vcount": 96,
+   "istart": 36,
+   "icount": 174
+  },
+  {
+   "tex": "scg_door.png",
+   "vstart": 118,
+   "vcount": 176,
+   "istart": 210,
+   "icount": 264
+  },
+  {
+   "tex": "scg_stai.png",
+   "vstart": 294,
+   "vcount": 271,
+   "istart": 474,
+   "icount": 519
+  },
+  {
+   "tex": "scg_glas.png",
+   "vstart": 565,
+   "vcount": 304,
+   "istart": 993,
+   "icount": 576
+  },
+  {
+   "tex": "tow_leaf.png",
+   "vstart": 869,
+   "vcount": 600,
+   "istart": 1569,
+   "icount": 900
+  },
+  {
+   "tex": "scg_wall.png",
+   "vstart": 1469,
+   "vcount": 532,
+   "istart": 2469,
+   "icount": 882
+  },
+  {
+   "tex": "scg_gras.png",
+   "vstart": 2001,
+   "vcount": 431,
+   "istart": 3351,
+   "icount": 843
+  },
+  {
+   "tex": "scg_colu.png",
+   "vstart": 2432,
+   "vcount": 982,
+   "istart": 4194,
+   "icount": 1548
+  }
+ ],
+ "textures": [
+  "tow_leaf.png",
+  "scg_colu.png",
+  "scg_door.png",
+  "scg_floo.png",
+  "scg_glas.png",
+  "scg_gras.png",
+  "scg_line.png",
+  "scg_post.png",
+  "scg_stai.png",
+  "scg_wall.png"
+ ]
+} 

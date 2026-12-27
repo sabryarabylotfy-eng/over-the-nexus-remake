@@ -1,0 +1,100 @@
+{
+ "name": "kry01",
+ "stride": 24,
+ "bboxMin": [
+  -148.671875,
+  -0.625,
+  -65.0
+ ],
+ "bboxMax": [
+  148.703125,
+  30.1484375,
+  47.359375
+ ],
+ "vertexCount": 1914,
+ "indexCount": 3330,
+ "prims": [
+  {
+   "tex": "kry_bo02.png",
+   "vstart": 0,
+   "vcount": 36,
+   "istart": 0,
+   "icount": 54
+  },
+  {
+   "tex": "kry_wo01.png",
+   "vstart": 36,
+   "vcount": 60,
+   "istart": 54,
+   "icount": 90
+  },
+  {
+   "tex": "kry_do01.png",
+   "vstart": 96,
+   "vcount": 72,
+   "istart": 144,
+   "icount": 108
+  },
+  {
+   "tex": "kry_wa02.png",
+   "vstart": 168,
+   "vcount": 57,
+   "istart": 252,
+   "icount": 87
+  },
+  {
+   "tex": "kry_bo01.png",
+   "vstart": 225,
+   "vcount": 238,
+   "istart": 339,
+   "icount": 360
+  },
+  {
+   "tex": "kry_co01.png",
+   "vstart": 463,
+   "vcount": 220,
+   "istart": 699,
+   "icount": 408
+  },
+  {
+   "tex": "kry_st01.png",
+   "vstart": 683,
+   "vcount": 213,
+   "istart": 1107,
+   "icount": 321
+  },
+  {
+   "tex": "kry_dr01.png",
+   "vstart": 896,
+   "vcount": 234,
+   "istart": 1428,
+   "icount": 480
+  },
+  {
+   "tex": "kry_wa01.png",
+   "vstart": 1130,
+   "vcount": 263,
+   "istart": 1908,
+   "icount": 405
+  },
+  {
+   "tex": "kry_fl01.png",
+   "vstart": 1393,
+   "vcount": 521,
+   "istart": 2313,
+   "icount": 1017
+  }
+ ],
+ "textures": [
+  "kry_bo01.png",
+  "kry_bo02.png",
+  "kry_co01.png",
+  "kry_do01.png",
+  "kry_dr01.png",
+  "kry_fl01.png",
+  "kry_st01.png",
+  "kry_wa01.png",
+  "kry_wa02.png",
+  "kry_wo01.png"
+ ]
+}   

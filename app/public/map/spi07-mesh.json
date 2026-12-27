@@ -1,0 +1,92 @@
+{
+ "name": "spi07",
+ "stride": 24,
+ "bboxMin": [
+  -141.2109375,
+  -0.1796875,
+  -172.046875
+ ],
+ "bboxMax": [
+  161.28125,
+  43.640625,
+  124.4453125
+ ],
+ "vertexCount": 1952,
+ "indexCount": 3654,
+ "prims": [
+  {
+   "tex": "spi_tr04.png",
+   "vstart": 0,
+   "vcount": 24,
+   "istart": 0,
+   "icount": 54
+  },
+  {
+   "tex": "spi_gr02.png",
+   "vstart": 24,
+   "vcount": 64,
+   "istart": 54,
+   "icount": 126
+  },
+  {
+   "tex": "spi_so01.png",
+   "vstart": 88,
+   "vcount": 72,
+   "istart": 180,
+   "icount": 156
+  },
+  {
+   "tex": "spi_wa08.png",
+   "vstart": 160,
+   "vcount": 128,
+   "istart": 336,
+   "icount": 282
+  },
+  {
+   "tex": "spi_tr03.png",
+   "vstart": 288,
+   "vcount": 205,
+   "istart": 618,
+   "icount": 207
+  },
+  {
+   "tex": "spi_tr05.png",
+   "vstart": 493,
+   "vcount": 230,
+   "istart": 825,
+   "icount": 372
+  },
+  {
+   "tex": "spi_fl06.png",
+   "vstart": 723,
+   "vcount": 210,
+   "istart": 1197,
+   "icount": 474
+  },
+  {
+   "tex": "spi_gd01.png",
+   "vstart": 933,
+   "vcount": 292,
+   "istart": 1671,
+   "icount": 618
+  },
+  {
+   "tex": "spi_fl07.png",
+   "vstart": 1225,
+   "vcount": 727,
+   "istart": 2289,
+   "icount": 1365
+  }
+ ],
+ "textures": [
+  "spi_fl06.png",
+  "spi_fl07.png",
+  "spi_gd01.png",
+  "spi_gr02.png",
+  "spi_so01.png",
+  "spi_tr03.png",
+  "spi_tr04.png",
+  "spi_tr05.png",
+  "spi_wa08.png"
+ ]
+}   

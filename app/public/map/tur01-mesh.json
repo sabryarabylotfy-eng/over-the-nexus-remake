@@ -1,0 +1,60 @@
+{
+ "name": "tur01",
+ "stride": 24,
+ "bboxMin": [
+  -124.92578125,
+  -0.00390625,
+  -56.2890625
+ ],
+ "bboxMax": [
+  124.84765625,
+  30.0078125,
+  42.94140625
+ ],
+ "vertexCount": 1686,
+ "indexCount": 2724,
+ "prims": [
+  {
+   "tex": "tur_wa02.png",
+   "vstart": 0,
+   "vcount": 193,
+   "istart": 0,
+   "icount": 333
+  },
+  {
+   "tex": "tur_broa.png",
+   "vstart": 193,
+   "vcount": 300,
+   "istart": 333,
+   "icount": 570
+  },
+  {
+   "tex": "tur_floo.png",
+   "vstart": 493,
+   "vcount": 223,
+   "istart": 903,
+   "icount": 423
+  },
+  {
+   "tex": "tur_wind.png",
+   "vstart": 716,
+   "vcount": 440,
+   "istart": 1326,
+   "icount": 600
+  },
+  {
+   "tex": "tur_wa01.png",
+   "vstart": 1156,
+   "vcount": 530,
+   "istart": 1926,
+   "icount": 798
+  }
+ ],
+ "textures": [
+  "tur_broa.png",
+  "tur_floo.png",
+  "tur_wa01.png",
+  "tur_wa02.png",
+  "tur_wind.png"
+ ]
+}

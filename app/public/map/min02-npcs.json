@@ -1,0 +1,43 @@
+{
+ "map": "min02",
+ "title": "",
+ "note": "Lines are the game's own, from min02_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": -41.2,
+  "z": 73.8
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": -13.2,
+   "z": 73.8,
+   "lines": [
+    "Why are you in Crash Town?"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -41.2,
+   "z": 101.8,
+   "lines": [
+    "I see... Nico and West did...\nI thought maybe they'd already\nleft town..."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -69.2,
+   "z": 73.8,
+   "lines": [
+    "Sorry to cause so much trouble,\nbut now that I'm here, there's\nnothing to do but work."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -41.2,
+   "z": 45.8,
+   "lines": [
+    "Now that I'm here, there's\nnothing to do but work."
+   ]
+  }
+ ]
+}

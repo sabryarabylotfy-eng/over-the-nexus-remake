@@ -1,0 +1,43 @@
+{
+ "map": "pss01",
+ "title": "",
+ "note": "Lines are the game's own, from pss01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 56.6,
+  "z": 1.2
+ },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 84.6,
+   "z": 1.2,
+   "lines": [
+    "Oh, you don't know the rules for\nTurbo Duels, do you? Do you wanna\ngo through them real quick?"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": 56.6,
+   "z": 29.2,
+   "lines": [
+    "All right.\nThen let's get right on it."
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": 28.6,
+   "z": 1.2,
+   "lines": [
+    "Okay then, I'll show you how to \ndo it, so listen up!"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 56.6,
+   "z": -26.8,
+   "lines": [
+    "...I'm the one who taught Toru."
+   ]
+  }
+ ]
+}
