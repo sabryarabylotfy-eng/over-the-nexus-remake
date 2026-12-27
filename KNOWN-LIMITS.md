@@ -402,3 +402,14 @@ and which no build step reproduces. They are read from
 that builds the characters builds his textures too.
 
 `nbd03`, `nbd01`, `pit01` are still unsorted.
+
+`pit01` was the same placement problem a third time: nothing within 150 units of
+its opening spot. Re-placed with `--geom` it renders its own blue floor and
+railings, 10.7 to 47.3 mean luminance.
+
+`nbd03` and `nbd01` are not. They do have geometry near their spots (15 and 32
+vertices within 60 units) and they do render - standing at the centre of nbd03
+shows a pale green bridge underfoot - but `--geom` moved both into a structure
+where the camera sits inside the geometry, so both were put back. What they need
+is a spot rule that also rejects a cell enclosed by the map's own walls, which is
+not what `--geom` measures. Still open.
