@@ -60,6 +60,14 @@
   /* Where a row of zones starts inside the field: its padding, one pile column
      and one gap. The hands use it to line up with the zones they feed. */
   --row-inset: 124px;
+  /* The rail's band. The phase button is pinned to the bottom of the same
+     column, so the rail has to stop above it: 137 is the button's block (its
+     74px lift, its 55px height and 8px of air) and 318 is what the rail itself
+     needs (prompt 70 + inspector 150 + two 9px gaps + a log worth reading).
+     On a stage shorter than 895 the rail lifts off its usual 440 so the two
+     cannot meet; on a taller one it stays exactly where it has always been. */
+  --rail-below: 137px;
+  --rail-top: min(440px, calc(var(--stage-h) - 455px));
   grid-template-columns: 1fr;
 }
 /* The board is three columns: the corner art's room, the field's own column,
@@ -78,10 +86,13 @@
 .sidebar {
   position: absolute;
   right: 8px;
-  top: 440px;
+  top: var(--rail-top);
   bottom: auto;
   width: var(--rail-w);
-  max-height: none;
+  /* A card in the inspector makes the rail taller than the gap between its top
+     and the phase button. The rail's band is bounded instead, and the log - the
+     one part of it that is built to scroll - gives up the difference. */
+  max-height: calc(var(--stage-h) - var(--rail-top) - var(--rail-below));
   transform: none;
   grid-row: auto;
   grid-column: auto;
