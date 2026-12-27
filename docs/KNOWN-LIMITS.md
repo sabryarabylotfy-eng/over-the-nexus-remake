@@ -285,3 +285,25 @@ relief is our derived data, it exists only where an upscale pass ran, and every 
 renders the game's own pixels flat. Nothing is missing from the ROM; something was never
 generated, and generating it means upscaling first, which the build has off by default
 because the upscaled set lost the floor.
+
+## The portrait number in a display call is a bust id, and it is not always the speaker
+
+Counted across all 97 scripts, the display call (`call 0x1afd`) carries 141 distinct values
+in ax. Most are small - 7 up to 390, which is the range of the bust archive's own numbering
+(`duel2d/BustupR` holds `bu000` to `bu390`-odd) - and 12 are large, with 33068 appearing
+1,254 times on calls whose message text is empty. So ax is a bust id for the ordinary
+dialogue calls, with a large sentinel for the others.
+
+The ids do agree with the art where the text names the character: 206 says "Kneel before the
+King!" and "I heard there was a fake me running around", and `bu206` is Jack in his purple
+coat.
+
+They do not always agree with the speaker. In lan03 the lines "Jack! Are you okay?!",
+"What the heck is this...?! A robot?!" and "Jack?!" all carry id 202, and `bu202` is Jack in
+his red coat - Jack asking whether Jack is all right. That is not a broken extraction and not
+a wrong plate; it is the game's own script showing Jack's bust on those lines. The reading
+that fits is that the bust on screen is the person in the scene rather than the one talking,
+but that is an inference and the engine's rule is not readable yet.
+
+Consequence for our data: story.json's `speaker` field is really "the bust on screen", and
+should be treated and named that way until the engine says otherwise.
