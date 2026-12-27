@@ -140,3 +140,40 @@ cameras can follow.
 
 `tools/map/pick_cam.py` now carries the people condition and reports "no tighter camera
 keeps the map and the people in view" instead of silently taking the least overrun.
+
+## Where the per-map actor records are not
+
+The townsfolk are placed by our own compass rule, and that is the last invented thing on
+the maps: it decides where they stand, how many there are and which line each one speaks.
+The game's own record would fix all three, and would also give the duelist id that the
+deck filenames could be matched against. A pass was made over every place those records
+could plausibly live. None of them holds them:
+
+- **The map's mesh.** crs01's `lznsbmd` decompresses to 105,749 bytes and contains exactly
+  three sections: BMD0, MDL0 and TEX0. There is no actor, node or spawn section.
+- **The extracted data tree.** `RPG3D` holds 1,089 model and animation files, `RPG3D_MAP`
+  460 meshes, `RPG2D` 898 sprite and background files, `RPG_SCRIPT_*` the 97 scripts and
+  their message tables. No folder holds a per-map actor or entity list, and searching the
+  whole tree for a map id turns up only its meshes and its script.
+- **The script as coordinate immediates.** No call site in crs01 has the shape a spawn
+  call would need - the four instructions before the call setting distinct registers with
+  two of the values inside the map's own coordinate range. With a looser window there are
+  764 candidate sites, which is noise, not a table.
+- **The script as a float table.** 343 aligned float32 values fall inside crs01's bbox,
+  scattered through the code with no cluster. An actor table would cluster.
+- **A pointer table in the engine.** Neither arm9 nor any of the 50 overlays contains a run
+  of even 16 consecutive words pointing into the code range, so there is no dispatch or
+  resource table of that shape to follow.
+- **The arm9 string fragments.** " RPG_" at 0x80118 and "/crs01.w" at 0x80123, with binary
+  between them, are the only trace of a script path in the binaries. That region is not an
+  LZ10 or BLZ stream at any start offset in the 4 KB around it, is not a length-prefixed
+  string table, and is not a single-byte XOR of one.
+
+One positive lead, not a claim: crs01's script holds a run of 1,635 signed 16-bit values
+starting at 0x8806 whose values sit in a coordinate-like range. It has not been tied to
+anything and is recorded only so the next pass does not have to find it again.
+
+What is left is the engine's own code: the RPG module must build the script path at run
+time and read the actor list from somewhere, and finding that needs a real disassembly of
+the overlays - an entry-point-aware recursive pass, not a linear sweep from offset zero,
+which is what produced the garbage in this attempt.
