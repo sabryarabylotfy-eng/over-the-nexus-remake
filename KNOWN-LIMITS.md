@@ -522,3 +522,42 @@ holds ReplaySave, SavedataMenu, Structure and RPG_SCRIPT_MES_IDX. MES_IDX is a
 table of message offsets into each map's text file - the same thing story.json
 already uses for its lines - and the others are menus and 2D art. There is no
 story-progress or flag table among them. The trigger stays in the compiled .lzws.
+
+## The WILL script container and its code
+
+A map's script, `RPG_SCRIPT_J/<map>.lzws`, is WILL's own container:
+
+    0x00  32 bytes  "(C)2005 WILL CO.LTD. SCRIPT DATA" and padding
+    0x20  32 bytes  header words; 0x20 holds the file size (47872 for crs01)
+    0x37  ...       the source path the script was compiled from, "src\crs01.ws"
+          ...       zero padding out to the code
+    0x200 ...       16-bit x86
+
+`tools/script/lzws.py` splits those three parts. The code is not a bytecode that
+would need an invented opcode set: it is real 16-bit x86, which is why the earlier
+note about "mov ax = portrait id, call 0x1afd" was able to read anything at all.
+
+`tools/script/disasm.py` decodes it and re-emits every instruction from what it
+parsed, comparing against the original bytes; an instruction whose re-emission
+differs is counted as a gap, not as decoded. Over all 194 scripts that is
+2,899,472 bytes of code and **93.60% round-tripped**, per file between 88.7%
+(duel01) and the high nineties. The 6.4% is the work left: the gaps are concentrated
+in the longest scripts and are where an opcode or an addressing form this decoder
+does not yet cover appears.
+
+What is established about the code, from the data rather than from a name:
+
+- The scripts share one runtime at fixed addresses - the same targets appear at the
+  same addresses in every file - so a call target means the same thing everywhere.
+- `call 0x1afd` is the message display. It is always set up the same way: a
+  constant in ax (0x812c in crs01), the message id in bx, then cx and dx zeroed.
+  That is where story.json's lines come from.
+- `tools/script/calls.py` lists every target a script uses with the immediates
+  loaded into a register just before the call, so each entry point can be identified
+  by the shape of its arguments across many maps.
+
+Not established, and not guessed: which target starts a duel, and where the deck
+number comes from. No script mentions a deck file by name - the 305 deck files are
+never referenced as strings in any of the 194 scripts - so the duel is started with
+a number, and that number has to be identified from the call's behaviour across
+maps. That is the next probe, and until it lands no townsman is given a deck.
