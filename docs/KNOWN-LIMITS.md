@@ -260,3 +260,17 @@ behaviour we care about, find the wrapper, read the number, and collect every si
 it. Second, it settles the actor question in the negative for the scripts: no syscall site in
 any map passes two coordinate-range immediates, so the townsfolk are not spawned by script
 code with a position - their placement is engine data, which is still unlocated.
+
+## The map edge is visible, and the camera cannot be pulled in to hide it
+
+A claim in this file said the camera pulls in so the map's edge is never in frame. At
+1024x768 it is: crs01 shows a hard diagonal boundary with black beyond it across the top
+left, and bad01 shows black past the geometry at the top left and a wedge at the bottom
+right. The claim was wrong and is corrected here.
+
+The camera is not the fix. Pulling the view in far enough to hide the edge crops the
+townsfolk standing near the opening spot - measured on tur01, where the tighter camera left
+two of them cut off at the frame edges - and the townsfolk are there because our compass
+rule put them there. So the honest state is: the edge is visible on maps whose geometry is
+smaller than the default view, and hiding it needs either the game's own NPC placement or a
+decision to trade a wide view for a full one.

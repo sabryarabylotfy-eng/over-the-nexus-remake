@@ -1,11 +1,21 @@
 html, body { margin: 0; height: 100%; background: #05070c; overflow: hidden; font-family: 'DejaVu Sans', system-ui, sans-serif; }
-#map-stage { position: absolute; inset: 0; display: grid; place-items: center; }
-#map-canvas { image-rendering: auto; max-width: 100vw; max-height: 100vh; }
+/* The picture is a fixed 1024x768 frame. Everything drawn on top of it - the title,
+   the buttons and the note - has to sit against that frame, not against the window,
+   or at any other size it lands on the black bars outside the picture. So the stage
+   shrinks to the canvas and the HUD is positioned inside it. */
+body { margin: 0; background: #000; display: grid; place-items: center; min-height: 100vh; }
+#map-stage { position: relative; display: inline-block; }
+#map-canvas { display: block; image-rendering: auto; max-width: 100vw; max-height: 100vh; }
 #map-hud { position: absolute; left: 16px; top: 12px; color: #cfe6ff; text-shadow: 0 2px 6px #000; }
 .mh-title { font-size: 13px; letter-spacing: 3px; }
 .mh-hint { font-size: 10px; letter-spacing: 1px; color: rgba(180, 210, 240, 0.65); margin-top: 4px; }
-#map-note { position: absolute; right: 14px; bottom: 10px; max-width: 44ch; text-align: right; font-size: 9.5px; letter-spacing: 0.5px; color: rgba(160, 190, 220, 0.55); }
-#map-note div + div { margin-top: 3px; }
+/* The note is the one thing that labels our own work, so it is readable: 12px at 88%
+   on its own panel, inside the frame instead of straddling the letterbox bar. */
+#map-note { position: absolute; right: 14px; bottom: 12px; max-width: 46ch; text-align: right;
+  font-size: 12px; line-height: 1.35; letter-spacing: 0.2px; color: rgba(214, 232, 248, 0.88);
+  background: rgba(6, 14, 26, 0.72); border: 1px solid rgba(120, 190, 255, 0.22);
+  border-radius: 6px; padding: 8px 10px; }
+#map-note div + div { margin-top: 4px; }
 #map-dialogue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(560px, 72vw);
   padding: 12px 16px; border-radius: 6px; background: rgba(6, 14, 26, 0.92); border: 1px solid rgba(120, 190, 255, 0.45);
   color: #e8f4ff; font-size: 15px; line-height: 1.45; white-space: pre-line; text-shadow: 0 1px 3px #000; }
