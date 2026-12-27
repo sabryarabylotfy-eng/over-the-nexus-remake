@@ -225,3 +225,38 @@ function prologue, so the file's first byte is not an entry point - overlay 0 st
 (`10 b5` = Thumb `push {r4, lr}`). That fits code with data or a relocation table ahead of
 it rather than a compressed stream, and it means any disassembly has to find entry points
 from the call sites rather than from offset zero.
+
+## How a script talks to the engine: a syscall number at 0x000c
+
+This is the most useful thing found about the scripts so far, and it came out of reading the
+first eighty instructions of crs01 instead of hunting for a dispatch table.
+
+The script bodies are compiled x86-style code with real function prologues and stack frames,
+and every call into the engine goes through a fixed set of globals in the script's own low
+memory:
+
+    0x000c  the syscall number (and 0x000e, always 0 in what has been read)
+    0x0010  argument 1 (with 0x0012 as its high half)
+    0x0014  argument 2 (with 0x0016 as its high half)
+
+A wrapper looks like this, and there are hundreds of them:
+
+    push dx
+    cwd
+    mov [0x0010], ax          ; argument
+    mov word [0x0012], dx
+    mov word [0x000c], 2185   ; syscall number
+    mov word [0x000e], 0
+    mov ax, [0x0110]          ; the result comes back here
+    pop dx
+    ret
+
+Counted across all 97 scripts: **185 distinct syscall numbers at 3,763 call sites.** Syscall 0
+is the most common by far at 1,686 sites and reads as a yield; the rest range from single
+digits to 65535.
+
+Two consequences. First, the interface can be mapped by number instead of guessed at: for any
+behaviour we care about, find the wrapper, read the number, and collect every site that uses
+it. Second, it settles the actor question in the negative for the scripts: no syscall site in
+any map passes two coordinate-range immediates, so the townsfolk are not spawned by script
+code with a position - their placement is engine data, which is still unlocated.
