@@ -26,9 +26,15 @@
      gaps, plus its own 7px padding. 955 is that sum, and it is also the widest
      the field is ever allowed to be. */
   --field-need: 955px;
-  /* The rail: 246 of panel, its 8px inset from the stage edge, and the air
-     between it and the field. */
-  --rail-w: 246px;
+  /* The rail: its panel, its 8px inset from the stage edge, and the air between
+     it and the field. 246 is the panel's full width; 200 is the width its own
+     contents still read at, and it is what the rail drops to when the stage
+     cannot pay for a full one - the field is served first, and the rail gives
+     the difference back to it rather than the field going without. */
+  --rail-w: clamp(200px,
+    calc(var(--stage-w) - var(--field-need) - var(--portrait-min)
+         - 2 * var(--side-gap) - var(--portrait-inset) - var(--rail-edge)),
+    246px);
   --rail-edge: 8px;
   --side-gap: 16px;
   /* The corner art. 208 is the size it has always been; 128 is the floor it
@@ -74,7 +80,7 @@
   right: 8px;
   top: 440px;
   bottom: auto;
-  width: 246px;
+  width: var(--rail-w);
   max-height: none;
   transform: none;
   grid-row: auto;
@@ -101,7 +107,7 @@
      read. Down here the column above it stays clear. */
   bottom: 74px;
   top: auto;
-  width: 246px;
+  width: var(--rail-w);
   z-index: 6;
 }
 
@@ -211,7 +217,7 @@
 /* The far hand belongs to the far side: it is right-aligned in the opponent's
    own strip so it ends at their plate and portrait instead of floating over the
    middle of the board. */
-.opp-hand { justify-content: flex-end; padding: 0 270px 0 12px; }
+.opp-hand { justify-content: flex-end; padding: 0 calc(var(--rail-w) + var(--rail-edge) + var(--side-gap)) 0 12px; }
 /* The near hand is centred over the player's zones, not over the stage, so the
    cards it holds sit under the row they are played into. */
 .you-hand {
