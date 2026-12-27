@@ -90,3 +90,30 @@ BLZ, not zlib, gzip or lzma, and does not decode under any of the LZSS variants 
 (set/clear flag bit, ±1 distance, start offsets 0-7). Until that is cracked, the overlay
 code - which is where the script VM and the per-map actor records most likely live - cannot
 be read. That is an open item, not a wall.
+
+## The overlays are not compressed after all
+
+The note above said the 50 arm9 overlays were compressed by an unidentified scheme and
+that the overlay code was therefore unreadable. That was wrong, and the way it was wrong
+matters: I had taken the overlay table's last word as "compressed size in the low 24 bits,
+compressed flag in bit 24", and since all 50 have that bit set I concluded all 50 were
+compressed. They are not.
+
+The files themselves say so:
+
+- Overlay 41 opens with `push {r4, lr}; ldr r4, [pc, #0x18]; ldr r4, [r4]`, which is a
+  textbook Thumb function prologue, not a token stream.
+- Overlay 3 holds 961 32-bit words that point inside its own RAM range, overlay 41 holds
+  19, overlay 0 holds 3. Literal pools in relocated code look exactly like that; the
+  chance rate for a random 32-bit word landing in a one-megabyte window is about one in
+  four thousand.
+- None of the 50 starts with a compression type byte: no 0x10 or 0x11 (LZ77), no 0x2X
+  (Huffman), no 0x30 (RLE). The first bytes are 0x00, 0x01, 0x05, 0x08, 0x10, 0x11, 0x15
+  and so on, the values you get from code.
+
+So the overlays are plain code, loaded at the RAM address in the table with the rest of
+the region zeroed. The last word's bit 24 is not a compression flag in this title, and
+the gap between file size and RAM size is uninitialized tail, not decompression.
+
+The lesson to keep: a flag that matches a documented meaning on all fifty files still is
+not evidence about the bytes. Look at the bytes.

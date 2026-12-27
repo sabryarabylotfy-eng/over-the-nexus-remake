@@ -144,14 +144,19 @@ class Image:
         return out
 
     def dump_overlay(self, ov):
-        """The overlay's bytes. The table's file id indexes the FAT, not a ROM offset;
-        the flags word carries the compressed size when bit 24 is set."""
+        """The overlay's bytes, as stored.
+
+        The table's file id indexes the FAT, not a ROM offset. The last word looks like
+        "compressed size | 0x01000000 when compressed", and every one of the 50 overlays
+        has that bit set - but the files are not compressed. They carry hundreds of
+        32-bit pointers into their own RAM range (overlay 3 has 961 of them, against a
+        chance rate of a fraction of one), overlay 41 opens with a textbook Thumb
+        prologue (`push {r4, lr}; ldr r4, [pc, #0x18]; ldr r4, [r4]`), and none of them
+        starts with a compression type byte. So the bit is not a compression flag in
+        this title and the file is the code, loaded at the RAM address in the table with
+        the rest of the region zeroed."""
         off, size = self.fat_entries()[ov['file_id']]
-        raw = self.read(off, size)
-        flags = ov['flags']
-        if flags & 0x01000000:
-            return blz(raw) or raw
-        return raw
+        return self.read(off, size)
 
 
 def main():
