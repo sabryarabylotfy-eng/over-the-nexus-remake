@@ -573,3 +573,24 @@ number comes from. No script mentions a deck file by name - the 305 deck files a
 never referenced as strings in any of the 97 scripts - so the duel is started with
 a number, and that number has to be identified from the call's behaviour across
 maps. That is the next probe, and until it lands no townsman is given a deck.
+
+### One call, verified end to end
+
+`tools/script/messages.py` reads a map's own message table
+(RPG_SCRIPT_MES_IDX offsets into RPG_SCRIPT_MES_TXT). With it, the display call is
+no longer just a shape: crs01's chapter "Crash Town, South Gate" opens on the line
+"Leave this one to me! Hurry up and get to the kids!", and that line is message 186
+in crs01's table. The script at 0x34f1 loads ax=205 (the portrait), bx=186 (the
+message), cx=0, dx=1 and calls 0x1afd, and the text it puts on screen is that line.
+So the whole chain - script, call convention, message table, line - is confirmed
+against the game's own data rather than inferred.
+
+### What is still missing
+
+The duel. No script names a deck file, and the first probes did not find it: the
+call targets that appear in ten or more maps take arguments that are not in the
+range of the 305 deck ids, and the calls made just after a message display are
+library routines used everywhere (0x1d27, 0x32c1, 0x314b and friends), not duels.
+The next probe is a systematic one: identify each shared runtime entry point by the
+range and pattern of its arguments across all 97 scripts, then look for the one
+whose argument matches a duelist. Until that lands, no townsman is given a deck.
