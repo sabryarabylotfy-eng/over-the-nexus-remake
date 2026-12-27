@@ -111,7 +111,15 @@ def convert(name):
     return glb
 
 
-def build(name, outroot):
+# The standing pose the protagonist already wears: his arms come down from the
+# bind pose by turning the game's own arm joints. Every character in this ROM
+# shares that skeleton, so every character gets the same four turns - no pose is
+# invented per model, and a rig without one of these joints keeps its own pose
+# for that joint and says so.
+POSE = ["armL1:z:-62", "armR1:z:62", "armL2:z:-8", "armR2:z:8"]
+
+
+def build(name, outroot, pose=False):
     kind, parts = classify(name)
     if kind == "skip":
         return "skip", parts
@@ -119,6 +127,9 @@ def build(name, outroot):
     os.makedirs(outdir, exist_ok=True)
     glbs = [convert(p) for p in parts]
     args = [outdir, name, "--body", glbs[0]]
+    if pose:
+        for r in POSE:
+            args += ["--rot", r]
     for g, p in zip(glbs[1:], parts[1:]):
         # every extra part goes on the body's neck joint, which is where the game
         # joins a head and a face
@@ -155,6 +166,8 @@ def main():
     ap.add_argument("--upscale", action="store_true", help="also upscale the textures")
     ap.add_argument("--only", default="", help="comma separated model names")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--pose", action="store_true",
+                    help="apply the protagonist's standing pose to every character")
     args = ap.parse_args()
 
     os.makedirs(WORK, exist_ok=True)
@@ -169,7 +182,7 @@ def main():
     t0 = time.time()
     for i, name in enumerate(names, 1):
         try:
-            status, why = build(name, args.out)
+            status, why = build(name, args.out, args.pose)
         except Exception as e:
             failed.append((name, str(e)[:200]))
             print("%3d/%d  %-24s FAILED %s" % (i, len(names), name, str(e)[:120]), flush=True)

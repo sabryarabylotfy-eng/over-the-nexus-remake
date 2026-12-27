@@ -44,6 +44,17 @@ mkdir -p "$OUT/runtime"
   copy "$ROOT/runtime/$rel" "$OUT/runtime/$rel" || exit 1
 done
 
+# Every townsman on every map is drawn from the game's own character mesh. Those
+# meshes are built out of the ROM rather than kept in git, so the build makes them
+# here: a build that shipped without them would draw the flat pictures instead,
+# and that is not what this game looks like. If the batch cannot run, the build
+# stops rather than shipping a world with no people in it.
+echo "building the character meshes"
+python3 "$ROOT/tools/map/batch_characters.py" --out "$ROOT/app/public/map/chars" --pose || {
+  echo "the character batch failed: stopping rather than shipping a world drawn with sprites" >&2
+  exit 1
+}
+
 ( cd "$ROOT" && find app -type f ) | while read -r rel; do
   mkdir -p "$OUT/$(dirname "$rel")"
   copy "$ROOT/$rel" "$OUT/$rel" || exit 1
@@ -58,4 +69,14 @@ sed -i '/src="\/demo.js"/d' "$OUT/app/public/index.html"
 find "$OUT" -name "__*.html" -delete
 rm -f "$ZIP"
 ( cd "$OUT" && zip -r -q "$ZIP" . )
+# The zip has to carry the townsfolk, not just claim to. Count what went in
+# against what is on disk, and throw the zip away if it came up short.
+WANT=$(find "$ROOT/app/public/map/chars" -name '*-mesh.json' | wc -l)
+GOT=$(unzip -l "$ZIP" | grep -c 'app/public/map/chars/.*-mesh.json')
+if [ "$WANT" -lt 1 ] || [ "$GOT" -lt "$WANT" ]; then
+  echo "the zip carries $GOT of the $WANT townsman meshes: not shipping it" >&2
+  rm -f "$ZIP"
+  exit 1
+fi
+echo "townsman meshes in the zip: $GOT of $WANT"
 md5sum "$ZIP"; sha256sum "$ZIP"; ls -l "$ZIP"

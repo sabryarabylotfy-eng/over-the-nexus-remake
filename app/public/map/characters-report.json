@@ -1,11 +1,674 @@
 {
- "models_in": 2,
- "models_out": 2,
- "skipped": [],
+ "models_in": 325,
+ "models_out": 212,
+ "skipped": [
+  [
+   "arrow",
+   "not a character model"
+  ],
+  [
+   "arrow_p",
+   "not a character model"
+  ],
+  [
+   "cam_loop_ani",
+   "not a character model"
+  ],
+  [
+   "cha_dami",
+   "not a character model"
+  ],
+  [
+   "ddisk01",
+   "not a character model"
+  ],
+  [
+   "ddisk02",
+   "not a character model"
+  ],
+  [
+   "ddisk03",
+   "not a character model"
+  ],
+  [
+   "ddisk04",
+   "not a character model"
+  ],
+  [
+   "ddisk05",
+   "not a character model"
+  ],
+  [
+   "ddisk06",
+   "not a character model"
+  ],
+  [
+   "ddisk07",
+   "not a character model"
+  ],
+  [
+   "ddisk08",
+   "not a character model"
+  ],
+  [
+   "ddisk09",
+   "not a character model"
+  ],
+  [
+   "ddisk10",
+   "not a character model"
+  ],
+  [
+   "ddisk11",
+   "not a character model"
+  ],
+  [
+   "ddisk12",
+   "not a character model"
+  ],
+  [
+   "ddisk13",
+   "not a character model"
+  ],
+  [
+   "ddisk14",
+   "not a character model"
+  ],
+  [
+   "ddisk15",
+   "not a character model"
+  ],
+  [
+   "ddisk16",
+   "not a character model"
+  ],
+  [
+   "ddisk17",
+   "not a character model"
+  ],
+  [
+   "ddisk18",
+   "not a character model"
+  ],
+  [
+   "ddisk19",
+   "not a character model"
+  ],
+  [
+   "ddisk20",
+   "not a character model"
+  ],
+  [
+   "ddisk21",
+   "not a character model"
+  ],
+  [
+   "ddisk22",
+   "not a character model"
+  ],
+  [
+   "ddisk23",
+   "not a character model"
+  ],
+  [
+   "ddisk24",
+   "not a character model"
+  ],
+  [
+   "ddisk25",
+   "not a character model"
+  ],
+  [
+   "ddisk30",
+   "not a character model"
+  ],
+  [
+   "dw01_5ds",
+   "not a character model"
+  ],
+  [
+   "dw02_5ds",
+   "not a character model"
+  ],
+  [
+   "dw03",
+   "not a character model"
+  ],
+  [
+   "dw04",
+   "not a character model"
+  ],
+  [
+   "dw05",
+   "not a character model"
+  ],
+  [
+   "dw06",
+   "not a character model"
+  ],
+  [
+   "dw07_5ds",
+   "not a character model"
+  ],
+  [
+   "dw11",
+   "not a character model"
+  ],
+  [
+   "dw14",
+   "not a character model"
+  ],
+  [
+   "dw16",
+   "not a character model"
+  ],
+  [
+   "dw17",
+   "not a character model"
+  ],
+  [
+   "dw18",
+   "not a character model"
+  ],
+  [
+   "dw19_an",
+   "not a character model"
+  ],
+  [
+   "dw19_an_npc",
+   "not a character model"
+  ],
+  [
+   "dw19_br",
+   "not a character model"
+  ],
+  [
+   "dw19_br_npc",
+   "not a character model"
+  ],
+  [
+   "dw19_ja",
+   "not a character model"
+  ],
+  [
+   "dw19_ja_npc",
+   "not a character model"
+  ],
+  [
+   "dw20_ha",
+   "not a character model"
+  ],
+  [
+   "dw20_ha_npc",
+   "not a character model"
+  ],
+  [
+   "dw20_he",
+   "not a character model"
+  ],
+  [
+   "dw20_he_npc",
+   "not a character model"
+  ],
+  [
+   "dw20_ni",
+   "not a character model"
+  ],
+  [
+   "dw20_ni_npc",
+   "not a character model"
+  ],
+  [
+   "dw22_br",
+   "not a character model"
+  ],
+  [
+   "dw22_br_npc",
+   "not a character model"
+  ],
+  [
+   "dw22_dr",
+   "not a character model"
+  ],
+  [
+   "dw22_dr_npc",
+   "not a character model"
+  ],
+  [
+   "dw22_ha",
+   "not a character model"
+  ],
+  [
+   "dw22_ha_npc",
+   "not a character model"
+  ],
+  [
+   "dw23",
+   "not a character model"
+  ],
+  [
+   "dw24",
+   "not a character model"
+  ],
+  [
+   "dw25",
+   "not a character model"
+  ],
+  [
+   "dw25_d_npc",
+   "not a character model"
+  ],
+  [
+   "dw27",
+   "not a character model"
+  ],
+  [
+   "dwa",
+   "not a character model"
+  ],
+  [
+   "dwb",
+   "not a character model"
+  ],
+  [
+   "ef_thunder",
+   "not a character model"
+  ],
+  [
+   "fuki01",
+   "not a character model"
+  ],
+  [
+   "fuki02",
+   "not a character model"
+  ],
+  [
+   "fuki03",
+   "not a character model"
+  ],
+  [
+   "fuki04",
+   "not a character model"
+  ],
+  [
+   "fuki05",
+   "not a character model"
+  ],
+  [
+   "fuki06",
+   "not a character model"
+  ],
+  [
+   "hook_dw_1st",
+   "not a character model"
+  ],
+  [
+   "hook_dw_2nd",
+   "not a character model"
+  ],
+  [
+   "item_light",
+   "not a character model"
+  ],
+  [
+   "itembox",
+   "not a character model"
+  ],
+  [
+   "npc02_b",
+   "not a character model"
+  ],
+  [
+   "npc02_body",
+   "part of npc02, assembled under that name"
+  ],
+  [
+   "npc02_disc",
+   "the disc has no texture in the ROM and the game's use of it is unanswered"
+  ],
+  [
+   "npc02_f",
+   "not a character model"
+  ],
+  [
+   "npc02_face",
+   "part of npc02, assembled under that name"
+  ],
+  [
+   "npc02_h",
+   "not a character model"
+  ],
+  [
+   "npc02_head",
+   "part of npc02, assembled under that name"
+  ],
+  [
+   "npc09_sta",
+   "not a character model"
+  ],
+  [
+   "npc105_sta",
+   "not a character model"
+  ],
+  [
+   "npc203_sta",
+   "not a character model"
+  ],
+  [
+   "npc21_sta",
+   "not a character model"
+  ],
+  [
+   "npc234_sta",
+   "not a character model"
+  ],
+  [
+   "npc32_sta",
+   "not a character model"
+  ],
+  [
+   "npc_item01",
+   "not a character model"
+  ],
+  [
+   "npc_item02",
+   "not a character model"
+  ],
+  [
+   "player01_body",
+   "part of player01, assembled under that name"
+  ],
+  [
+   "player01_disc",
+   "the disc has no texture in the ROM and the game's use of it is unanswered"
+  ],
+  [
+   "player01_face",
+   "part of player01, assembled under that name"
+  ],
+  [
+   "player01_head",
+   "part of player01, assembled under that name"
+  ],
+  [
+   "raybox",
+   "not a character model"
+  ],
+  [
+   "save_icon",
+   "not a character model"
+  ],
+  [
+   "shadow",
+   "not a character model"
+  ],
+  [
+   "shadow_cha_l",
+   "not a character model"
+  ],
+  [
+   "shadow_cha_m",
+   "not a character model"
+  ],
+  [
+   "shadow_dw14",
+   "not a character model"
+  ],
+  [
+   "shadow_dw15",
+   "not a character model"
+  ],
+  [
+   "shadow_dw18",
+   "not a character model"
+  ],
+  [
+   "shadow_dw_m",
+   "not a character model"
+  ],
+  [
+   "shadow_dw_s",
+   "not a character model"
+  ],
+  [
+   "shadow_npc111",
+   "not a character model"
+  ],
+  [
+   "shadow_npc240",
+   "not a character model"
+  ],
+  [
+   "shadow_p",
+   "not a character model"
+  ],
+  [
+   "shadow_t",
+   "not a character model"
+  ],
+  [
+   "spi_needle",
+   "not a character model"
+  ],
+  [
+   "sys_spi_needle",
+   "not a character model"
+  ]
+ ],
  "failed": [],
- "seconds": 0.1,
+ "seconds": 1.5,
  "built": [
-  "player01",
-  "npc02"
+  "dw01_5ds_npc205",
+  "dw02_5ds_npc206",
+  "dw02_gst_npc245",
+  "dw03_npc08",
+  "dw03_npc18",
+  "dw04_npc15",
+  "dw05_npc16",
+  "dw06_npc00",
+  "dw06_npc21",
+  "dw07_5ds_npc207",
+  "dw11_npc129",
+  "dw13_npc208",
+  "dw14_npc209",
+  "dw15_npc210",
+  "dw17_npc213",
+  "dw18_npc214",
+  "dw23_npc204",
+  "dw24_npc203",
+  "dw25_npc202",
+  "dw27_npc247",
+  "npc02",
+  "npc07",
+  "npc08",
+  "npc09",
+  "npc10",
+  "npc103",
+  "npc104",
+  "npc105",
+  "npc107",
+  "npc108",
+  "npc110",
+  "npc111",
+  "npc120",
+  "npc123",
+  "npc124",
+  "npc125",
+  "npc128",
+  "npc129",
+  "npc132",
+  "npc134",
+  "npc138",
+  "npc143",
+  "npc144",
+  "npc148",
+  "npc15",
+  "npc16",
+  "npc17",
+  "npc18",
+  "npc19",
+  "npc20",
+  "npc201",
+  "npc202",
+  "npc203",
+  "npc204",
+  "npc205",
+  "npc206",
+  "npc207",
+  "npc208",
+  "npc209",
+  "npc21",
+  "npc210",
+  "npc211",
+  "npc212",
+  "npc213",
+  "npc214",
+  "npc215",
+  "npc216",
+  "npc217",
+  "npc218",
+  "npc219",
+  "npc22",
+  "npc220",
+  "npc221",
+  "npc222",
+  "npc223",
+  "npc224",
+  "npc225",
+  "npc226",
+  "npc227",
+  "npc23",
+  "npc231",
+  "npc232",
+  "npc233",
+  "npc234",
+  "npc235",
+  "npc236",
+  "npc237",
+  "npc238",
+  "npc239",
+  "npc24",
+  "npc240",
+  "npc241",
+  "npc242",
+  "npc245",
+  "npc246",
+  "npc247",
+  "npc248",
+  "npc249",
+  "npc25",
+  "npc250",
+  "npc26",
+  "npc27",
+  "npc28",
+  "npc29",
+  "npc30",
+  "npc31",
+  "npc32",
+  "npc33",
+  "npc34",
+  "npc40",
+  "npc41",
+  "npc43",
+  "npc46",
+  "npc47",
+  "npc56",
+  "npc57",
+  "npc58",
+  "npc62",
+  "npc67",
+  "npc68",
+  "npc69",
+  "pcfb01",
+  "pcfb02",
+  "pcfb03",
+  "pcfb04",
+  "pcfb05",
+  "pcfb06",
+  "pcfb07",
+  "pcfb08",
+  "pcfb09",
+  "pcfb10",
+  "pcfb11",
+  "pcfb12",
+  "pcfb13",
+  "pcfb14",
+  "pcfb15",
+  "pcff01",
+  "pcff02",
+  "pcff03",
+  "pcff04",
+  "pcff05",
+  "pcff06",
+  "pcff07",
+  "pcff08",
+  "pcff09",
+  "pcff10",
+  "pcff11",
+  "pcff12",
+  "pcff13",
+  "pcff14",
+  "pcff15",
+  "pcfh01",
+  "pcfh02",
+  "pcfh03",
+  "pcfh04",
+  "pcfh05",
+  "pcfh06",
+  "pcfh07",
+  "pcfh08",
+  "pcfh09",
+  "pcfh10",
+  "pcfh11",
+  "pcfh12",
+  "pcfh13",
+  "pcfh14",
+  "pcfh15",
+  "pcmb01",
+  "pcmb02",
+  "pcmb03",
+  "pcmb04",
+  "pcmb05",
+  "pcmb06",
+  "pcmb07",
+  "pcmb08",
+  "pcmb09",
+  "pcmb10",
+  "pcmb11",
+  "pcmb12",
+  "pcmb13",
+  "pcmb14",
+  "pcmb15",
+  "pcmf01",
+  "pcmf02",
+  "pcmf03",
+  "pcmf04",
+  "pcmf05",
+  "pcmf06",
+  "pcmf07",
+  "pcmf08",
+  "pcmf09",
+  "pcmf10",
+  "pcmf11",
+  "pcmf12",
+  "pcmf13",
+  "pcmf14",
+  "pcmf15",
+  "pcmh01",
+  "pcmh02",
+  "pcmh03",
+  "pcmh04",
+  "pcmh05",
+  "pcmh06",
+  "pcmh07",
+  "pcmh08",
+  "pcmh09",
+  "pcmh10",
+  "pcmh11",
+  "pcmh12",
+  "pcmh13",
+  "pcmh14",
+  "pcmh15",
+  "player01"
  ]
 }

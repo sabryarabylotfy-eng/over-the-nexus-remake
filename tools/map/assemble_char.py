@@ -19,7 +19,7 @@ part comes from the ROM and every offset comes from the game's own joint chain.
 where the joint is named in the body. The output is the same layout
 export_mesh.py writes for the maps, so map.js reads both with one code path.
 """
-import sys, os, json, struct
+import sys, os, json, struct, math
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -54,13 +54,48 @@ def node_local(node):
     return m
 
 
-def worlds(js):
-    """World matrix of every node in the part's own rest pose."""
+def axis_rotation(axis, deg):
+    """A turn about one axis, in the frame of the joint's parent."""
+    a = math.radians(deg)
+    c, s = math.cos(a), math.sin(a)
+    m = np.eye(4)
+    if axis == 'x':
+        m[1, 1], m[1, 2], m[2, 1], m[2, 2] = c, -s, s, c
+    elif axis == 'y':
+        m[0, 0], m[0, 2], m[2, 0], m[2, 2] = c, s, -s, c
+    else:
+        m[0, 0], m[0, 1], m[1, 0], m[1, 1] = c, -s, s, c
+    return m
+
+
+def extra_turns(js, rots):
+    """The joints named in rots, each turned about its own origin.
+
+    A joint a model does not have is left alone and said so, because the batch
+    runs over every character the ROM holds and their rigs are not identical.
+    """
+    out = {}
     nodes = js['nodes']
+    for spec in rots or ():
+        jname, axis, deg = spec.split(':')
+        hits = [i for i, n in enumerate(nodes) if (n.get('name') or '').lower() == jname.lower()]
+        if not hits:
+            print('  no joint named %r in this model, left alone' % jname)
+            continue
+        for i in hits:
+            out[i] = out.get(i, np.eye(4)) @ axis_rotation(axis, float(deg))
+    return out
+
+
+def worlds(js, rots=None):
+    """World matrix of every node in the part's own rest pose, with any asked-for
+    joint turns applied on the way down, so children follow the way a bone does."""
+    nodes = js['nodes']
+    extra = extra_turns(js, rots)
     out = {}
 
     def walk(i, parent):
-        out[i] = parent @ node_local(nodes[i])
+        out[i] = parent @ node_local(nodes[i]) @ extra.get(i, np.eye(4))
         for ch in nodes[i].get('children', []):
             walk(ch, out[i])
 
@@ -69,18 +104,19 @@ def worlds(js):
     return out
 
 
-def joint_position(js, name):
+def joint_position(js, name, rots=None):
     """Where a named joint sits, in the model's own space."""
     for i, n in enumerate(js['nodes']):
         if (n.get('name') or '').lower() == name.lower():
-            return worlds(js)[i][:3, 3]
+            return worlds(js, rots)[i][:3, 3]
     raise KeyError('no joint named %r' % name)
 
 
-def skinned(glb):
-    """Every primitive of a part, with its own skeleton applied (its bind pose)."""
+def skinned(glb, rots=None):
+    """Every primitive of a part, with its own skeleton applied - its bind pose,
+    and any joint turns asked for on top of it."""
     js, bin_ = load_glb(glb)
-    w = worlds(js)
+    w = worlds(js, rots)
     skin = js['skins'][0]
     joints = skin['joints']
     ibm = accessor(js, bin_, skin['inverseBindMatrices']).astype(np.float64).reshape(-1, 4, 4)
@@ -119,11 +155,17 @@ def main(argv):
     outdir, name = argv[0], argv[1]
     body = None
     parts = []
+    rots = []
     i = 2
     while i < len(argv):
         k = argv[i]
         if k == '--body':
             body = argv[i + 1]
+            i += 2
+        elif k == '--rot':
+            # joint:axis:degrees, the same form pose_char.py takes, so a character
+            # can be given the same standing pose whether it is one part or four
+            rots.append(argv[i + 1])
             i += 2
         elif k == '--part':
             path, joint = argv[i + 1].split(':')
@@ -158,9 +200,9 @@ def main(argv):
 
     verts, indices, prims = [], [], []
 
-    def add(glb, offset):
+    def add(glb, offset, part_rots=None):
         nonlocal vbase
-        js, prims_out = skinned(glb)
+        js, prims_out = skinned(glb, part_rots)
         mapping = textures_for(js, glb)
         materials = js.get('materials', [])
         textures = js.get('textures', [])
@@ -188,10 +230,10 @@ def main(argv):
             vbase += len(pos)
 
     vbase = 0
-    body_js, _ = skinned(body)
-    add(body, np.zeros(3))
+    body_js, _ = skinned(body, rots)
+    add(body, np.zeros(3), rots)
     for path, joint in parts:
-        off = joint_position(body_js, joint)
+        off = joint_position(body_js, joint, rots)
         add(path, off)
 
     vbuf = np.concatenate(verts)
