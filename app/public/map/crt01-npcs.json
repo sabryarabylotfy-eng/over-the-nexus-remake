@@ -8,14 +8,6 @@
  },
  "npcs": [
   {
-   "model": "npc07",
-   "x": 34.2,
-   "z": -6.2,
-   "lines": [
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
-   ]
-  },
-  {
    "model": "npc17",
    "x": 6.2,
    "z": 21.8,
