@@ -20,8 +20,11 @@ own backgrounds and character portraits, rendered from the data, with its dialog
 line by line. Seventy-four scenes so far, from the garage through Crash Town into the WRGP
 stadium and the race, drawn at 4x (the original 1x art ships too, and one value in
 app/public/story.json switches back). The scene moves on to the next one when it ends. Click or press
-space to continue, Esc to go back to the board. (The running order of the scenes is ours,
-not the game's - the game's own chapter order is not in the data we can read.)
+space to continue, Esc to go back to the board. (The running order of the scenes is ours, and the
+chapters carry no names: the game's own 163 scene names and chapter numbering are readable from its
+developer scene select and ship in app/public/story-scenes.json, but nothing readable says which
+scene each of these chapters is, and what is not readable at all is which scene the retail game puts
+behind which story flag.)
 
 DECK EDITOR: the gear at the top of the board opens it (Edit deck). It uses the engine's own card
 table, checks the 40-60 / 15 / 15 / 3-copy rules, and saves straight to app\decks\<name>.ydk through

@@ -1036,7 +1036,11 @@ document.getElementById('map-story').addEventListener('click', async () => {
   }
   const rows = here.map((x) => {
     const done = seen.has(String(x.i)) ? ' <span class="ms-seen">· seen</span>' : '';
-    return '<button data-ch="' + x.i + '">' + (x.c.title || 'Untitled chapter') + done + '</button>';
+    // the chapter's own Japanese area label is the game's text; there is no
+    // English name to show, because nothing readable links this chapter to a
+    // scene of the game's scene list
+    const label = x.c.title || x.c.label_ja || ('scene ' + (x.i + 1));
+    return '<button data-ch="' + x.i + '">' + label + done + '</button>';
   }).join('');
   panel.innerHTML = '<div class="ms-note">Chapters the game places on this map, in the order its '
     + 'own scripts call them. The game\'s trigger for each is compiled, so nothing starts by itself.</div>'

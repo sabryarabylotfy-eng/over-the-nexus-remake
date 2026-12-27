@@ -1143,6 +1143,7 @@ function storyRender() {
   const want = storyArt(ch.background);
   if (bg.getAttribute('src') !== want) bg.src = want;
   cap.textContent = ch.title || '';
+  cap.hidden = !ch.title;
   box.textContent = line.text;
   const src = storyArt(ch.portraits && ch.portraits[String(line.speaker)]);
   if (src) { if (bust.getAttribute('src') !== src) bust.src = src; bust.hidden = false; }

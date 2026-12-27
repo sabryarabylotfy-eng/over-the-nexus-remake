@@ -1,0 +1,1148 @@
+{
+ "source": "RPG_SCRIPT_MES_TXT/system_txt_e.bin, the developer scene select",
+ "note": "The game's own scene names and chapter numbering. This does not say which scene the retail game gates behind which story flag.",
+ "count": 163,
+ "scenes": [
+  {
+   "chapter": 1,
+   "scene": 1,
+   "number": "1-1",
+   "name": "Prologue",
+   "label": "1-1 Prologue"
+  },
+  {
+   "chapter": 1,
+   "scene": 2,
+   "number": "1-2",
+   "name": "Awakening",
+   "label": "1-2 Awakening"
+  },
+  {
+   "chapter": 1,
+   "scene": 3,
+   "number": "1-3",
+   "name": "West & Nico",
+   "label": "1-3 West & Nico"
+  },
+  {
+   "chapter": 1,
+   "scene": 4,
+   "number": "1-4",
+   "name": "Secret Base",
+   "label": "1-4 Secret Base"
+  },
+  {
+   "chapter": 1,
+   "scene": 5,
+   "number": "1-5",
+   "name": "Duel with West",
+   "label": "1-5 Duel with West"
+  },
+  {
+   "chapter": 1,
+   "scene": 6,
+   "number": "1-6",
+   "name": "Duel with Nico",
+   "label": "1-6 Duel with Nico"
+  },
+  {
+   "chapter": 1,
+   "scene": 7,
+   "number": "1-7",
+   "name": "Duel Puzzle",
+   "label": "1-7 Duel Puzzle"
+  },
+  {
+   "chapter": 1,
+   "scene": 8,
+   "number": "1-8",
+   "name": "Toru's Visit",
+   "label": "1-8 Toru's Visit"
+  },
+  {
+   "chapter": 1,
+   "scene": 9,
+   "number": "1-9",
+   "name": "One More Duelist",
+   "label": "1-9 One More Duelist"
+  },
+  {
+   "chapter": 1,
+   "scene": 10,
+   "number": "1-10",
+   "name": "Rental Deck Duel Tournament",
+   "label": "1-10 Rental Deck Duel Tournament"
+  },
+  {
+   "chapter": 1,
+   "scene": 11,
+   "number": "1-11",
+   "name": "RDDT 2nd Match",
+   "label": "1-11 RDDT 2nd Match"
+  },
+  {
+   "chapter": 1,
+   "scene": 12,
+   "number": "1-12",
+   "name": "RDDT 3rd Match",
+   "label": "1-12 RDDT 3rd Match"
+  },
+  {
+   "chapter": 1,
+   "scene": 13,
+   "number": "1-13",
+   "name": "Late arrival",
+   "label": "1-13 Late arrival"
+  },
+  {
+   "chapter": 1,
+   "scene": 14,
+   "number": "1-14",
+   "name": "Schedule for Tomorrow",
+   "label": "1-14 Schedule for Tomorrow"
+  },
+  {
+   "chapter": 1,
+   "scene": 15,
+   "number": "1-15",
+   "name": "Go Shopping",
+   "label": "1-15 Go Shopping"
+  },
+  {
+   "chapter": 2,
+   "scene": 1,
+   "number": "2-1",
+   "name": "Chapter Title",
+   "label": "2-1 Chapter Title"
+  },
+  {
+   "chapter": 2,
+   "scene": 2,
+   "number": "2-2",
+   "name": "Start Shopping",
+   "label": "2-2 Start Shopping"
+  },
+  {
+   "chapter": 2,
+   "scene": 3,
+   "number": "2-3",
+   "name": "Lost Lilie",
+   "label": "2-3 Lost Lilie"
+  },
+  {
+   "chapter": 2,
+   "scene": 4,
+   "number": "2-4",
+   "name": "Duel with Crow",
+   "label": "2-4 Duel with Crow"
+  },
+  {
+   "chapter": 2,
+   "scene": 5,
+   "number": "2-5",
+   "name": "Kind Man",
+   "label": "2-5 Kind Man"
+  },
+  {
+   "chapter": 2,
+   "scene": 6,
+   "number": "2-6",
+   "name": "Buying Duel Runner Parts",
+   "label": "2-6 Buying Duel Runner Parts"
+  },
+  {
+   "chapter": 2,
+   "scene": 7,
+   "number": "2-7",
+   "name": "Tracking a Criminal",
+   "label": "2-7 Tracking a Criminal"
+  },
+  {
+   "chapter": 2,
+   "scene": 8,
+   "number": "2-8",
+   "name": "Crisis",
+   "label": "2-8 Crisis"
+  },
+  {
+   "chapter": 2,
+   "scene": 9,
+   "number": "2-9",
+   "name": "Duel with Gordon",
+   "label": "2-9 Duel with Gordon"
+  },
+  {
+   "chapter": 2,
+   "scene": 10,
+   "number": "2-10",
+   "name": "Self-introduction",
+   "label": "2-10 Self-introduction"
+  },
+  {
+   "chapter": 2,
+   "scene": 11,
+   "number": "2-11",
+   "name": "Returned Duel Runner Parts",
+   "label": "2-11 Returned Duel Runner Parts"
+  },
+  {
+   "chapter": 2,
+   "scene": 12,
+   "number": "2-12",
+   "name": "Thanks Jack",
+   "label": "2-12 Thanks Jack"
+  },
+  {
+   "chapter": 2,
+   "scene": 13,
+   "number": "2-13",
+   "name": "Duel with Kalin",
+   "label": "2-13 Duel with Kalin"
+  },
+  {
+   "chapter": 2,
+   "scene": 14,
+   "number": "2-14",
+   "name": "Duel with Yusei",
+   "label": "2-14 Duel with Yusei"
+  },
+  {
+   "chapter": 2,
+   "scene": 15,
+   "number": "2-15",
+   "name": "Go Home",
+   "label": "2-15 Go Home"
+  },
+  {
+   "chapter": 3,
+   "scene": 1,
+   "number": "3-1",
+   "name": "Chapter Title",
+   "label": "3-1 Chapter Title"
+  },
+  {
+   "chapter": 3,
+   "scene": 2,
+   "number": "3-2",
+   "name": "Next Day of Shopping",
+   "label": "3-2 Next Day of Shopping"
+  },
+  {
+   "chapter": 3,
+   "scene": 3,
+   "number": "3-3",
+   "name": "Toru's Request",
+   "label": "3-3 Toru's Request"
+  },
+  {
+   "chapter": 3,
+   "scene": 4,
+   "number": "3-4",
+   "name": "Satellite Travel Tales",
+   "label": "3-4 Satellite Travel Tales"
+  },
+  {
+   "chapter": 3,
+   "scene": 5,
+   "number": "3-5",
+   "name": "Toru's Duel Runner",
+   "label": "3-5 Toru's Duel Runner"
+  },
+  {
+   "chapter": 3,
+   "scene": 6,
+   "number": "3-6",
+   "name": "Duel Runner Test",
+   "label": "3-6 Duel Runner Test"
+  },
+  {
+   "chapter": 3,
+   "scene": 7,
+   "number": "3-7",
+   "name": "After a Test Ride",
+   "label": "3-7 After a Test Ride"
+  },
+  {
+   "chapter": 3,
+   "scene": 8,
+   "number": "3-8",
+   "name": "Toru Go to City",
+   "label": "3-8 Toru Go to City"
+  },
+  {
+   "chapter": 3,
+   "scene": 9,
+   "number": "3-9",
+   "name": "Where is Nico?",
+   "label": "3-9 Where is Nico?"
+  },
+  {
+   "chapter": 3,
+   "scene": 10,
+   "number": "3-10",
+   "name": "Dangerous Town",
+   "label": "3-10 Dangerous Town"
+  },
+  {
+   "chapter": 3,
+   "scene": 11,
+   "number": "3-11",
+   "name": "Duel with Virgil",
+   "label": "3-11 Duel with Virgil"
+  },
+  {
+   "chapter": 3,
+   "scene": 12,
+   "number": "3-12",
+   "name": "Duel with Jemma",
+   "label": "3-12 Duel with Jemma"
+  },
+  {
+   "chapter": 3,
+   "scene": 13,
+   "number": "3-13",
+   "name": "Protect Nico",
+   "label": "3-13 Protect Nico"
+  },
+  {
+   "chapter": 3,
+   "scene": 14,
+   "number": "3-14",
+   "name": "Duel with Scotch",
+   "label": "3-14 Duel with Scotch"
+  },
+  {
+   "chapter": 3,
+   "scene": 15,
+   "number": "3-15",
+   "name": "Returned Home",
+   "label": "3-15 Returned Home"
+  },
+  {
+   "chapter": 3,
+   "scene": 16,
+   "number": "3-16",
+   "name": "Klaus's Test",
+   "label": "3-16 Klaus's Test"
+  },
+  {
+   "chapter": 3,
+   "scene": 17,
+   "number": "3-17",
+   "name": "Parents",
+   "label": "3-17 Parents"
+  },
+  {
+   "chapter": 3,
+   "scene": 18,
+   "number": "3-18",
+   "name": "Moving Announcement",
+   "label": "3-18 Moving Announcement"
+  },
+  {
+   "chapter": 3,
+   "scene": 19,
+   "number": "3-19",
+   "name": "Ready to Move",
+   "label": "3-19 Ready to Move"
+  },
+  {
+   "chapter": 4,
+   "scene": 1,
+   "number": "4-1",
+   "name": "Chapter Title",
+   "label": "4-1 Chapter Title"
+  },
+  {
+   "chapter": 4,
+   "scene": 2,
+   "number": "4-2",
+   "name": "Encounter with Misaki",
+   "label": "4-2 Encounter with Misaki"
+  },
+  {
+   "chapter": 4,
+   "scene": 3,
+   "number": "4-3",
+   "name": "Toru Garage",
+   "label": "4-3 Toru Garage"
+  },
+  {
+   "chapter": 4,
+   "scene": 4,
+   "number": "4-4",
+   "name": "Reunited with Toru",
+   "label": "4-4 Reunited with Toru"
+  },
+  {
+   "chapter": 4,
+   "scene": 5,
+   "number": "4-5",
+   "name": "Bootleg",
+   "label": "4-5 Bootleg"
+  },
+  {
+   "chapter": 4,
+   "scene": 6,
+   "number": "4-6",
+   "name": "CPU",
+   "label": "4-6 CPU"
+  },
+  {
+   "chapter": 4,
+   "scene": 7,
+   "number": "4-7",
+   "name": "Engine",
+   "label": "4-7 Engine"
+  },
+  {
+   "chapter": 4,
+   "scene": 8,
+   "number": "4-8",
+   "name": "Frame",
+   "label": "4-8 Frame"
+  },
+  {
+   "chapter": 4,
+   "scene": 9,
+   "number": "4-9",
+   "name": "Bolt & Blister",
+   "label": "4-9 Bolt & Blister"
+  },
+  {
+   "chapter": 4,
+   "scene": 10,
+   "number": "4-10",
+   "name": "Bolt's Junk",
+   "label": "4-10 Bolt's Junk"
+  },
+  {
+   "chapter": 4,
+   "scene": 11,
+   "number": "4-11",
+   "name": "Tutorial - Tag Duel",
+   "label": "4-11 Tutorial - Tag Duel"
+  },
+  {
+   "chapter": 4,
+   "scene": 12,
+   "number": "4-12",
+   "name": "Duel Runner Repairs",
+   "label": "4-12 Duel Runner Repairs"
+  },
+  {
+   "chapter": 4,
+   "scene": 13,
+   "number": "4-13",
+   "name": "Closed Today",
+   "label": "4-13 Closed Today"
+  },
+  {
+   "chapter": 4,
+   "scene": 14,
+   "number": "4-14",
+   "name": "Go Garage",
+   "label": "4-14 Go Garage"
+  },
+  {
+   "chapter": 4,
+   "scene": 15,
+   "number": "4-15",
+   "name": "Tutorial - Turbo Duel",
+   "label": "4-15 Tutorial - Turbo Duel"
+  },
+  {
+   "chapter": 4,
+   "scene": 16,
+   "number": "4-16",
+   "name": "Encounter with Breo",
+   "label": "4-16 Encounter with Breo"
+  },
+  {
+   "chapter": 4,
+   "scene": 17,
+   "number": "4-17",
+   "name": "Race with Breo",
+   "label": "4-17 Race with Breo"
+  },
+  {
+   "chapter": 4,
+   "scene": 18,
+   "number": "4-18",
+   "name": "Reunion with Crow",
+   "label": "4-18 Reunion with Crow"
+  },
+  {
+   "chapter": 4,
+   "scene": 19,
+   "number": "4-19",
+   "name": "Reunion with Yusei",
+   "label": "4-19 Reunion with Yusei"
+  },
+  {
+   "chapter": 5,
+   "scene": 1,
+   "number": "5-1",
+   "name": "Chapter Title",
+   "label": "5-1 Chapter Title"
+  },
+  {
+   "chapter": 5,
+   "scene": 2,
+   "number": "5-2",
+   "name": "Nico & West's Request",
+   "label": "5-2 Nico & West's Request"
+  },
+  {
+   "chapter": 5,
+   "scene": 3,
+   "number": "5-3",
+   "name": "Go To Bar",
+   "label": "5-3 Go To Bar"
+  },
+  {
+   "chapter": 5,
+   "scene": 4,
+   "number": "5-4",
+   "name": "Duel with Seluga",
+   "label": "5-4 Duel with Seluga"
+  },
+  {
+   "chapter": 5,
+   "scene": 5,
+   "number": "5-5",
+   "name": "Duel with Malcolm",
+   "label": "5-5 Duel with Malcolm"
+  },
+  {
+   "chapter": 5,
+   "scene": 6,
+   "number": "5-6",
+   "name": "Back from the Bar",
+   "label": "5-6 Back from the Bar"
+  },
+  {
+   "chapter": 5,
+   "scene": 7,
+   "number": "5-7",
+   "name": "Duel Time",
+   "label": "5-7 Duel Time"
+  },
+  {
+   "chapter": 5,
+   "scene": 8,
+   "number": "5-8",
+   "name": "Barbara Trap",
+   "label": "5-8 Barbara Trap"
+  },
+  {
+   "chapter": 5,
+   "scene": 9,
+   "number": "5-9",
+   "name": "Reunion with Sergio",
+   "label": "5-9 Reunion with Sergio"
+  },
+  {
+   "chapter": 5,
+   "scene": 10,
+   "number": "5-10",
+   "name": "Found a Loophole",
+   "label": "5-10 Found a Loophole"
+  },
+  {
+   "chapter": 5,
+   "scene": 11,
+   "number": "5-11",
+   "name": "Farewell Sergio",
+   "label": "5-11 Farewell Sergio"
+  },
+  {
+   "chapter": 5,
+   "scene": 12,
+   "number": "5-12",
+   "name": "Escape from the Mine",
+   "label": "5-12 Escape from the Mine"
+  },
+  {
+   "chapter": 5,
+   "scene": 13,
+   "number": "5-13",
+   "name": "Toru & Misaki",
+   "label": "5-13 Toru & Misaki"
+  },
+  {
+   "chapter": 5,
+   "scene": 14,
+   "number": "5-14",
+   "name": "Silence Before the War",
+   "label": "5-14 Silence Before the War"
+  },
+  {
+   "chapter": 5,
+   "scene": 15,
+   "number": "5-15",
+   "name": "Duel with Ramon",
+   "label": "5-15 Duel with Ramon"
+  },
+  {
+   "chapter": 5,
+   "scene": 16,
+   "number": "5-16",
+   "name": "Encounter with Lawton",
+   "label": "5-16 Encounter with Lawton"
+  },
+  {
+   "chapter": 5,
+   "scene": 17,
+   "number": "5-17",
+   "name": "Duel with Lawton",
+   "label": "5-17 Duel with Lawton"
+  },
+  {
+   "chapter": 5,
+   "scene": 18,
+   "number": "5-18",
+   "name": "You Win by Lawton",
+   "label": "5-18 You Win by Lawton"
+  },
+  {
+   "chapter": 5,
+   "scene": 19,
+   "number": "5-19",
+   "name": "Team Satisfaction",
+   "label": "5-19 Team Satisfaction"
+  },
+  {
+   "chapter": 6,
+   "scene": 1,
+   "number": "6-1",
+   "name": "Chapter Title",
+   "label": "6-1 Chapter Title"
+  },
+  {
+   "chapter": 6,
+   "scene": 2,
+   "number": "6-2",
+   "name": "Yusei's Tools",
+   "label": "6-2 Yusei's Tools"
+  },
+  {
+   "chapter": 6,
+   "scene": 3,
+   "number": "6-3",
+   "name": "Rumors about a Ghost",
+   "label": "6-3 Rumors about a Ghost"
+  },
+  {
+   "chapter": 6,
+   "scene": 4,
+   "number": "6-4",
+   "name": "Outer Rim",
+   "label": "6-4 Outer Rim"
+  },
+  {
+   "chapter": 6,
+   "scene": 5,
+   "number": "6-5",
+   "name": "Turbo Duel against the Ghost",
+   "label": "6-5 Turbo Duel against the Ghost"
+  },
+  {
+   "chapter": 6,
+   "scene": 6,
+   "number": "6-6",
+   "name": "Fear of Ghost",
+   "label": "6-6 Fear of Ghost"
+  },
+  {
+   "chapter": 6,
+   "scene": 7,
+   "number": "6-7",
+   "name": "Crow & Akiza",
+   "label": "6-7 Crow & Akiza"
+  },
+  {
+   "chapter": 6,
+   "scene": 8,
+   "number": "6-8",
+   "name": "Misaki = Yusei ?",
+   "label": "6-8 Misaki = Yusei ?"
+  },
+  {
+   "chapter": 6,
+   "scene": 9,
+   "number": "6-9",
+   "name": "Turbo Duel with Akiza",
+   "label": "6-9 Turbo Duel with Akiza"
+  },
+  {
+   "chapter": 6,
+   "scene": 10,
+   "number": "6-10",
+   "name": "Turbo Duel with Crow",
+   "label": "6-10 Turbo Duel with Crow"
+  },
+  {
+   "chapter": 6,
+   "scene": 11,
+   "number": "6-11",
+   "name": "Race Training (Crow)",
+   "label": "6-11 Race Training (Crow)"
+  },
+  {
+   "chapter": 6,
+   "scene": 12,
+   "number": "6-12",
+   "name": "Mysterious Turbo Duelist",
+   "label": "6-12 Mysterious Turbo Duelist"
+  },
+  {
+   "chapter": 6,
+   "scene": 13,
+   "number": "6-13",
+   "name": "Duel Runner Theft",
+   "label": "6-13 Duel Runner Theft"
+  },
+  {
+   "chapter": 6,
+   "scene": 14,
+   "number": "6-14",
+   "name": "Info about the DR Bandits",
+   "label": "6-14 Info about the DR Bandits"
+  },
+  {
+   "chapter": 6,
+   "scene": 15,
+   "number": "6-15",
+   "name": "Junk Shop",
+   "label": "6-15 Junk Shop"
+  },
+  {
+   "chapter": 6,
+   "scene": 16,
+   "number": "6-16",
+   "name": "Duel with Kuroe",
+   "label": "6-16 Duel with Kuroe"
+  },
+  {
+   "chapter": 6,
+   "scene": 17,
+   "number": "6-17",
+   "name": "Tag Duel with Ida & Kameno",
+   "label": "6-17 Tag Duel with Ida & Kameno"
+  },
+  {
+   "chapter": 6,
+   "scene": 18,
+   "number": "6-18",
+   "name": "Duel with Syd",
+   "label": "6-18 Duel with Syd"
+  },
+  {
+   "chapter": 6,
+   "scene": 19,
+   "number": "6-19",
+   "name": "Solving the Duel Runner Theft",
+   "label": "6-19 Solving the Duel Runner Theft"
+  },
+  {
+   "chapter": 6,
+   "scene": 20,
+   "number": "6-20",
+   "name": "Asking for Bruno's Help",
+   "label": "6-20 Asking for Bruno's Help"
+  },
+  {
+   "chapter": 6,
+   "scene": 21,
+   "number": "6-21",
+   "name": "Duel with Leo",
+   "label": "6-21 Duel with Leo"
+  },
+  {
+   "chapter": 6,
+   "scene": 22,
+   "number": "6-22",
+   "name": "Start Dash Program",
+   "label": "6-22 Start Dash Program"
+  },
+  {
+   "chapter": 6,
+   "scene": 23,
+   "number": "6-23",
+   "name": "Program Test",
+   "label": "6-23 Program Test"
+  },
+  {
+   "chapter": 6,
+   "scene": 24,
+   "number": "6-24",
+   "name": "Turbo Duel with Fake Jack",
+   "label": "6-24 Turbo Duel with Fake Jack"
+  },
+  {
+   "chapter": 6,
+   "scene": 25,
+   "number": "6-25",
+   "name": "Appears Circuit",
+   "label": "6-25 Appears Circuit"
+  },
+  {
+   "chapter": 7,
+   "scene": 1,
+   "number": "7-1",
+   "name": "Chapter Title",
+   "label": "7-1 Chapter Title"
+  },
+  {
+   "chapter": 7,
+   "scene": 2,
+   "number": "7-2",
+   "name": "WRGP 1st Qualifying Round",
+   "label": "7-2 WRGP 1st Qualifying Round"
+  },
+  {
+   "chapter": 7,
+   "scene": 3,
+   "number": "7-3",
+   "name": "VS. Team Unicorn",
+   "label": "7-3 VS. Team Unicorn"
+  },
+  {
+   "chapter": 7,
+   "scene": 4,
+   "number": "7-4",
+   "name": "Misaki VS Breo",
+   "label": "7-4 Misaki VS Breo"
+  },
+  {
+   "chapter": 7,
+   "scene": 5,
+   "number": "7-5",
+   "name": "Misaki VS Andre",
+   "label": "7-5 Misaki VS Andre"
+  },
+  {
+   "chapter": 7,
+   "scene": 6,
+   "number": "7-6",
+   "name": "Player Character VS Andre",
+   "label": "7-6 Player Character VS Andre"
+  },
+  {
+   "chapter": 7,
+   "scene": 7,
+   "number": "7-7",
+   "name": "Player Character VS Jean",
+   "label": "7-7 Player Character VS Jean"
+  },
+  {
+   "chapter": 7,
+   "scene": 8,
+   "number": "7-8",
+   "name": "Break Through the 1st QR",
+   "label": "7-8 Break Through the 1st QR"
+  },
+  {
+   "chapter": 7,
+   "scene": 9,
+   "number": "7-9",
+   "name": "WRGP 2nd Qualifying Round",
+   "label": "7-9 WRGP 2nd Qualifying Round"
+  },
+  {
+   "chapter": 7,
+   "scene": 10,
+   "number": "7-10",
+   "name": "VS. Team Catastrophe",
+   "label": "7-10 VS. Team Catastrophe"
+  },
+  {
+   "chapter": 7,
+   "scene": 11,
+   "number": "7-11",
+   "name": "Toru VS Hermann",
+   "label": "7-11 Toru VS Hermann"
+  },
+  {
+   "chapter": 7,
+   "scene": 12,
+   "number": "7-12",
+   "name": "Toru's Spirit",
+   "label": "7-12 Toru's Spirit"
+  },
+  {
+   "chapter": 7,
+   "scene": 13,
+   "number": "7-13",
+   "name": "Player Character VS Hermann",
+   "label": "7-13 Player Character VS Hermann"
+  },
+  {
+   "chapter": 7,
+   "scene": 14,
+   "number": "7-14",
+   "name": "Player Character VS Nicolas",
+   "label": "7-14 Player Character VS Nicolas"
+  },
+  {
+   "chapter": 7,
+   "scene": 15,
+   "number": "7-15",
+   "name": "Break Through the 2nd QR",
+   "label": "7-15 Break Through the 2nd QR"
+  },
+  {
+   "chapter": 7,
+   "scene": 16,
+   "number": "7-16",
+   "name": "WRGP Final Round",
+   "label": "7-16 WRGP Final Round"
+  },
+  {
+   "chapter": 7,
+   "scene": 17,
+   "number": "7-17",
+   "name": "Crow Worries",
+   "label": "7-17 Crow Worries"
+  },
+  {
+   "chapter": 7,
+   "scene": 18,
+   "number": "7-18",
+   "name": "Race Training 2 (Crow)",
+   "label": "7-18 Race Training 2 (Crow)"
+  },
+  {
+   "chapter": 7,
+   "scene": 19,
+   "number": "7-19",
+   "name": "Beyond the Limits",
+   "label": "7-19 Beyond the Limits"
+  },
+  {
+   "chapter": 7,
+   "scene": 20,
+   "number": "7-20",
+   "name": "Misaki Warning",
+   "label": "7-20 Misaki Warning"
+  },
+  {
+   "chapter": 7,
+   "scene": 21,
+   "number": "7-21",
+   "name": "Training Hard (Toru)",
+   "label": "7-21 Training Hard (Toru)"
+  },
+  {
+   "chapter": 7,
+   "scene": 22,
+   "number": "7-22",
+   "name": "Chasing After the Ghost Army",
+   "label": "7-22 Chasing After the Ghost Army"
+  },
+  {
+   "chapter": 7,
+   "scene": 23,
+   "number": "7-23",
+   "name": "Misaki's True Identity",
+   "label": "7-23 Misaki's True Identity"
+  },
+  {
+   "chapter": 7,
+   "scene": 24,
+   "number": "7-24",
+   "name": "Highway: Survival",
+   "label": "7-24 Highway: Survival"
+  },
+  {
+   "chapter": 7,
+   "scene": 25,
+   "number": "7-25",
+   "name": "Turbo Duel with Primo",
+   "label": "7-25 Turbo Duel with Primo"
+  },
+  {
+   "chapter": 8,
+   "scene": 1,
+   "number": "8-1",
+   "name": "The Three Emperors of Yliaster",
+   "label": "8-1 The Three Emperors of Yliaster"
+  },
+  {
+   "chapter": 8,
+   "scene": 2,
+   "number": "8-2",
+   "name": "Report to Teammates",
+   "label": "8-2 Report to Teammates"
+  },
+  {
+   "chapter": 8,
+   "scene": 3,
+   "number": "8-3",
+   "name": "Merger Team",
+   "label": "8-3 Merger Team"
+  },
+  {
+   "chapter": 8,
+   "scene": 4,
+   "number": "8-4",
+   "name": "WRGP Quarterfinals",
+   "label": "8-4 WRGP Quarterfinals"
+  },
+  {
+   "chapter": 8,
+   "scene": 5,
+   "number": "8-5",
+   "name": "Cheer Squad Arrives",
+   "label": "8-5 Cheer Squad Arrives"
+  },
+  {
+   "chapter": 8,
+   "scene": 6,
+   "number": "8-6",
+   "name": "VS. Team Sherry",
+   "label": "8-6 VS. Team Sherry"
+  },
+  {
+   "chapter": 8,
+   "scene": 7,
+   "number": "8-7",
+   "name": "Player Character VS Elsworth",
+   "label": "8-7 Player Character VS Elsworth"
+  },
+  {
+   "chapter": 8,
+   "scene": 8,
+   "number": "8-8",
+   "name": "Player Character VS Sherry",
+   "label": "8-8 Player Character VS Sherry"
+  },
+  {
+   "chapter": 8,
+   "scene": 9,
+   "number": "8-9",
+   "name": "Break Through the Quarterfinals",
+   "label": "8-9 Break Through the Quarterfinals"
+  },
+  {
+   "chapter": 8,
+   "scene": 10,
+   "number": "8-10",
+   "name": "WRGP Semifinals",
+   "label": "8-10 WRGP Semifinals"
+  },
+  {
+   "chapter": 8,
+   "scene": 11,
+   "number": "8-11",
+   "name": "Yusei's Fate",
+   "label": "8-11 Yusei's Fate"
+  },
+  {
+   "chapter": 8,
+   "scene": 12,
+   "number": "8-12",
+   "name": "VS. Team Ragnarok",
+   "label": "8-12 VS. Team Ragnarok"
+  },
+  {
+   "chapter": 8,
+   "scene": 13,
+   "number": "8-13",
+   "name": "Player Character VS Dragan",
+   "label": "8-13 Player Character VS Dragan"
+  },
+  {
+   "chapter": 8,
+   "scene": 14,
+   "number": "8-14",
+   "name": "Player Character VS Brave",
+   "label": "8-14 Player Character VS Brave"
+  },
+  {
+   "chapter": 8,
+   "scene": 15,
+   "number": "8-15",
+   "name": "Player Character VS Harald",
+   "label": "8-15 Player Character VS Harald"
+  },
+  {
+   "chapter": 8,
+   "scene": 16,
+   "number": "8-16",
+   "name": "Break Through the Semifinals",
+   "label": "8-16 Break Through the Semifinals"
+  },
+  {
+   "chapter": 8,
+   "scene": 17,
+   "number": "8-17",
+   "name": "WRGP Finals",
+   "label": "8-17 WRGP Finals"
+  },
+  {
+   "chapter": 8,
+   "scene": 18,
+   "number": "8-18",
+   "name": "VS. Team New World",
+   "label": "8-18 VS. Team New World"
+  },
+  {
+   "chapter": 8,
+   "scene": 19,
+   "number": "8-19",
+   "name": "Jack VS Primo",
+   "label": "8-19 Jack VS Primo"
+  },
+  {
+   "chapter": 8,
+   "scene": 20,
+   "number": "8-20",
+   "name": "Player Character VS Primo",
+   "label": "8-20 Player Character VS Primo"
+  },
+  {
+   "chapter": 8,
+   "scene": 21,
+   "number": "8-21",
+   "name": "Player Character VS Lester",
+   "label": "8-21 Player Character VS Lester"
+  },
+  {
+   "chapter": 8,
+   "scene": 22,
+   "number": "8-22",
+   "name": "Player Character VS Jakob",
+   "label": "8-22 Player Character VS Jakob"
+  },
+  {
+   "chapter": 8,
+   "scene": 23,
+   "number": "8-23",
+   "name": "Last Words of the 3 Emperors",
+   "label": "8-23 Last Words of the 3 Emperors"
+  },
+  {
+   "chapter": 8,
+   "scene": 24,
+   "number": "8-24",
+   "name": "Winning Run",
+   "label": "8-24 Winning Run"
+  },
+  {
+   "chapter": 8,
+   "scene": 25,
+   "number": "8-25",
+   "name": "The Real Final",
+   "label": "8-25 The Real Final"
+  },
+  {
+   "chapter": 8,
+   "scene": 26,
+   "number": "8-26",
+   "name": "Check Sequel",
+   "label": "8-26 Check Sequel"
+  }
+ ]
+}

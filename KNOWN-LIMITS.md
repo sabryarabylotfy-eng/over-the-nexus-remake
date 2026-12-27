@@ -83,10 +83,28 @@ tested against a recorded view only. Clicking a card in hand opened no action me
 against that recorded view, and we could not establish whether that is the shape of
 the recorded prompt or a real break in the click path.
 
-## Story order is ours
+## Story names and order
 
-The 74 scenes are in an order we chose. The game's own chapter order is not in the
-data that can be read out of the ROM.
+The names that used to be on these 74 chapters were ours, not the game's, and they
+are gone: every chapter now carries no title rather than a plausible one.
+
+The game's own names ARE readable, and this was wrong before. The retail ROM keeps
+the developer's scene select in its system text
+(RPG_SCRIPT_MES_TXT/system_txt_e.bin, from the label "Select Scene" onward): a flat
+run of NUL-terminated ASCII strings, no pointers and no compression, giving 163
+scenes numbered 1-1 to 8-26 across 8 chapters, monotonic with no gap and no
+duplicate - "1-1 Prologue", "1-5 Duel with West", "8-25 The Real Final" and so on.
+`tools/script/scenes.py` reads it and `app/public/story-scenes.json` holds it. The
+French, German, Italian and Spanish builds carry 162 of the 163 and differ by one
+entry in the last chapter; English is the complete list.
+
+What is still not readable is the progression gating: which of those scenes the
+retail game puts behind which story flag lives in the save and the compiled scripts,
+and the scene select itself says nothing about it. So the order the chapters are
+played in is still the remake's, and no chapter borrows a name from the scene list,
+because nothing readable links a scene of that list to the dialogue block a chapter
+was taken from. The Japanese label each chapter carries is the game's own text and
+stays as it is.
 
 ## Card art comes from outside the ROM
 
