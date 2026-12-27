@@ -259,7 +259,7 @@ Promise.all([
     if (typeof n.cam.aim === 'number') CAM.aim = n.cam.aim;
   }
   // a shot can move the camera without editing the map's own numbers
-  for (const k of ['dist', 'height', 'aim']) {
+  for (const k of ['dist', 'height', 'aim', 'climb']) {
     const q = new URLSearchParams(location.search).get(k);
     if (q !== null && !isNaN(+q)) CAM[k] = +q;
   }
@@ -538,7 +538,8 @@ function camera() {
   // as a close-up of his back because the cell behind the camera was not walkable.
   const back = camBack();
   const cut = Math.max(0, CAM.dist - back);
-  const eye = [camAt.x, CAM.height + cut * 0.75, camAt.z + back];
+  const climb = CAM.climb === undefined ? 0.25 : CAM.climb;
+  const eye = [camAt.x, CAM.height + cut * climb, camAt.z + back];
   const target = [camAt.x, CAM.aim, camAt.z];
   const up = [0, 1, 0];
   const view = lookAt(eye, target, up);
@@ -962,7 +963,7 @@ window.__near = () => { const n = nearest(); return n ? n.model : null; };
 window.__ready = () => ready;
 window.__place = (x, z) => { player.x = x; player.z = z; camAt.x = x; camAt.z = z; };
 window.__charAt = (x, z) => { if (npcs[0]) { npcs[0].x = x; npcs[0].z = z; } };
-window.__camera = () => ({ eye: camera().eye, player: window.__pos(), fov: CAM.fov });
+window.__camera = () => ({ eye: camera().eye, player: window.__pos(), fov: CAM.fov, aim: CAM.aim, height: CAM.height, dist: CAM.dist, back: camBack() });
 
 function gridOf(x, z) {
   const [x0, z0] = walk.min, [x1, z1] = walk.max;

@@ -447,3 +447,35 @@ on, and at the new one it measured 0.428, in the same range as crs01.
 Still not right: crs04 opens with the player behind a raised ledge, so his legs are hidden by
 the map's own step. That is a spot problem in a map built on terraces, and it is not fixed
 here.
+
+## The camera climb was too much, and the real fault is elsewhere
+
+The first version climbed by three quarters of the distance the wall took away, and that was
+wrong. Measured off the picture by hiding the player and diffing the two frames, with the
+climb at 0 / 0.25 / 0.75 (shadow off so only the character counts):
+
+    crs04   eye y 50 / 64 / 92     player 87 / 63 / 58 px tall
+    pop03   eye y 50 / 64 / 92     player 148 / 100 / 58 px tall
+    baseline (crs01, camera not cut): eye y 58.8, player 122 px tall
+
+At three quarters the character loses a third to three fifths of his size, because a steep
+look-down foreshortens him. The climb is capped at a quarter now, which keeps the eye near
+its normal height (64 against 92) and the character nearer his normal size.
+
+That still does not make crs04 or pop03 right, and the reason is not the climb: the camera's
+height and aim are absolute world numbers (50 and 6) while the maps do not share a floor.
+crs04's floor is at -8.8, bad03's at -30, pop03's at -48.8 and nbd03's at -30.9, against
+crs01's -2.0. On pop03 the camera therefore sits about 99 units over the player's ground
+instead of 44, which is what makes him a small figure in a big frame. The fix is to put the
+camera's height and aim on the map's own ground, not at world zero; that is the next change
+and it is not attempted here.
+
+Two more things found while measuring, both recorded rather than fixed:
+
+- The opening-spot picker in my earlier passes had x and z swapped (the walk grid is
+  [z][x], the picker read it as [x][z]). The spots it chose are still walkable, but the
+  position it aimed for was the mirror of the one it scored. The corrected picker picks the
+  cell with the most camera room behind it, nearest the map's geometry centre.
+- Even with the corrected picker, both maps have spots that look worse than the ones they
+  had: crs04 opens as a wide shot with the player small, pop03 with him barely in frame. Both
+  were put back to their committed spots rather than shipped as an unverified change.
