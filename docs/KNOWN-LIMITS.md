@@ -177,3 +177,19 @@ What is left is the engine's own code: the RPG module must build the script path
 time and read the actor list from somewhere, and finding that needs a real disassembly of
 the overlays - an entry-point-aware recursive pass, not a linear sweep from offset zero,
 which is what produced the garbage in this attempt.
+
+### The script interpreter is in overlay 31
+
+One thing did come out of the pass: overlay 31 (RAM 0x0215cb20, 178,720 bytes) is the RPG
+module. At 0x16c40 it holds the path string "/RPG/", and around 0x16dd6 the text of its own
+error message, "Illegal operation code", with the pieces split across 0x16dca-0x16de5.
+
+Those strings are not stored as clean runs. Every string in that region is broken by two
+bytes between fragments - "peration" then 01 0a then 79 0e then "lligal" then 02 20 then
+" op code" - the same fragmentation seen in arm9 around 0x80118. So the interpreter's
+string area uses a layout that has not been worked out yet, and that is the thing to settle
+first: read it as a table with a two-byte field before each string, not as plain ASCII.
+
+Overlay 31 is where the next pass starts, and the question it has to answer is how that
+table is laid out, because the same layout is almost certainly what hides the map's actor
+records and the script path list.
