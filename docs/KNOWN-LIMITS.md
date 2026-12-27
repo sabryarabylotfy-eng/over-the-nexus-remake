@@ -66,12 +66,14 @@ The ROM image is on this machine after all:
 `/tmp/romdl/x`. Everything earlier that said the original archive was not available was
 wrong, including the note that the ROM's scene-name offsets could not be checked.
 
-`tools/script/lz.py` is new and restores something the tree had lost: the .lzws files are
-not stored raw, they are Nintendo LZ77 type 0x10 streams. The module that decoded them was
-never committed, so every tool that imports `lz` had been failing since the last rebuild.
-With it back, all 97 scripts decode, 2,899,423 bytes of code in total. Two things in it are
-worth writing down because both cost time: the header is one type byte and a 24-bit size,
-and a **set** flag bit means a back reference, not a literal.
+Correction to what this file said an hour ago: the LZ decoder was never missing. It is
+`tools/lz.py`, committed since 702083a, and it handles both LZ10 and LZ11. What broke was
+my own reading of the error - `import lz` fails from the repo root because the module lives
+in `tools/`, and every tool that worked did so because it put `tools/` on the path first.
+The .lzws files are indeed LZ77 type 0x10 streams (one type byte, a 24-bit size, and a set
+flag bit means a back reference), and with the existing module all 97 scripts decode:
+2,899,423 bytes of code. No new decoder was needed and the duplicate I added has been
+removed.
 
 `tools/rom/nds.py` is also new and reads the image directly. It reports the header, dumps
 arm9 (552,652 bytes, RAM base 0x02000000, entry 0x02000800, stored uncompressed) and lists
