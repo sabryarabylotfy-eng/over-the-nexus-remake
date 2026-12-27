@@ -109,9 +109,17 @@
       The field grows a fifth row that holds nothing but the seam. */
 /* The board's own field, not every element that carries the word: the field
    spell's slot in a pile column is a .zone.field, and a bare .field rule would
-   stretch it across the board. */
+   stretch it across the board.
+
+   The five zone tracks are 1fr, and the field's own width is what caps them at
+   131: the field never grows past 955, which is 104 + 104 piles, five 131 zones
+   and six 13 gaps plus its padding. So the zones reach their measured width
+   exactly where the stage can afford it and give ground evenly where it cannot,
+   instead of a track with a fixed maximum collapsing when the space runs out. */
 .board > .field {
+  grid-template-columns: minmax(80px, 104px) repeat(5, minmax(0, 1fr)) minmax(80px, 104px);
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 34px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 13px;
   /* The field is a column of the board now, not a box centred on it. Its width
      comes from the column's own arithmetic, and it is centred in the room that
      is left between the portrait and the rail. */
@@ -121,6 +129,10 @@
   margin: 0;
   justify-self: center;
 }
+/* One gap everywhere: between two zones, between a zone and a pile column, and
+   between two rows. It is part of the 955 the field is measured on, so it is a
+   number, not a clamp that changes with the viewport. */
+.row, .pile-col { gap: 13px; }
 #opp-st { grid-row: 1; }
 #opp-mz { grid-row: 2; }
 #you-mz { grid-row: 4; }
@@ -285,17 +297,14 @@ html[data-wide="0"] .board > .field { grid-column: 1; width: var(--field-w); }
 .card .c-stats { display: none; }
 .card .c-art { border-radius: 5px; }
 
-/* A zone is measured on its widest case, not on an upright card.
-   A card keeps its own 110:154 shape and is sized off the zone's height, which
-   is the dimension a turned card needs; every zone is at least as wide as it is
-   tall, so the turned card fits at exactly the size the upright one is. Turning
-   a card therefore changes its orientation and nothing else - it does not shrink,
-   and the row does not move. */
-/* The card is sized off the zone's height, because that is the dimension both
-   orientations need: a turned card is exactly as wide as the zone is tall. The
-   cap that keeps a turned card inside its own zone therefore has to be a cap on
-   the HEIGHT, taken from the zone's width. A max-width cannot do this job: on a
-   box with a fixed height and an aspect ratio it squeezes the width without
+/* A zone is measured on its widest case, not on an upright card: a card keeps
+   its own 110:154 shape, is sized off the zone's height, and a turned card is
+   exactly as wide as the zone is tall. Turning a card therefore changes its
+   orientation and nothing else - it does not shrink, and the row does not move.
+
+   The cap that keeps a turned card inside its own zone has to be a cap on the
+   HEIGHT, taken from the zone's width. A max-width cannot do that job: on a box
+   with a fixed height and an aspect ratio it squeezes the width without
    shortening the height, so the card comes out distorted - that is how an
    upright card measured 80.8 x 163.5 (aspect 0.494 against the card's own
    110/154) at a 1920 stage. With the cap on the height the card keeps its own
