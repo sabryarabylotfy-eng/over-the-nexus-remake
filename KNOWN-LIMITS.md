@@ -458,3 +458,32 @@ What these two maps need is a criterion of coverage, not brightness - how much o
 the frame is map geometry at a range, with the player and a townsman in it - and
 then the spot is chosen against that. Both maps keep the spots they had until that
 exists; nothing else was touched.
+
+## Coverage, the criterion that was asked for, and where it stops
+
+`tools/map/coverage.py` scores a spot by what the camera can see from it: the map's
+own vertices are projected into the camera's frustum, the frame is divided into
+32 by 18 screen cells, each cell keeps its nearest sample, and the score is the
+cells whose nearest thing is at a readable distance, weighted by how much the
+distances spread. It reports the sample count, the mean distance, the number of
+cells covered, the nearest distance and the spread.
+
+Its numbers on the two maps, against what the captures actually show:
+
+    nbd03  at  36.7, -46.3   105 cells, nearest  44.6, spread 48.2  -> black frame
+    nbd03  at  -0.1, -26.7   110 cells, nearest  52.4, spread 59.7  -> bright wall
+    nbd03  at  42.0, -41.4   104 cells, nearest  50.4, spread 40.7
+    nbd01  at  44.8,-169.1    69 cells, nearest  41.6, spread 40.2  -> wall in frame
+    nbd01  at   2.4, -35.5    86 cells, nearest  78.9, spread 45.5  -> bright wall
+
+The two spots that render worst and best on nbd03 score 105 and 110. So on these
+maps coverage does not separate a wall filling the frame from a place you can see
+into, and the spread does not either: a flat wall and an open corner come out
+within 20 per cent of each other. Both maps are parked on the spots they had, with
+these numbers written down, and the tool stays for the maps that come after it -
+it is a measurement anyone can run and check, which the guesses before it were not.
+
+The criterion that would settle these two is not geometric: it is whether the
+frame shows a place rather than a surface, and the honest way to get it is to
+render the candidates and look, which is what the captures already do. Two maps of
+68 do not justify more of today.
