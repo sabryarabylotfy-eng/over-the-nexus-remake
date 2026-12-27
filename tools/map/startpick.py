@@ -116,58 +116,70 @@ def main():
     # asked, the spot is scored by how much of the map's own geometry stands near
     # it as well, and that comes before openness, because a spot with nothing
     # around it is a spot with nothing on screen.
-    def camera_blocked(px, pz, dist, height, tall=8.0):
-        """Does a wall stand between the camera and the spot?
-
-        The camera sits dist behind the spot at its own height. A triangle that
-        rises above head height and crosses the ground line between the two is a
-        wall in the way, and a spot behind one renders as a black frame with the
-        map hidden behind it - which is what nbd03 and nbd01 did.
-        """
-        import struct
-        mesh_json = a.geom or a.mesh
-        if not mesh_json:
-            return False
-        j = json.load(open(mesh_json))
-        b = open(mesh_json.replace('.json', '.bin'), 'rb').read()
-        hl, stride = struct.unpack_from('<II', b, 0)
-        start_at = 8 + hl
-        n_v = j['vertexCount']
-        raw = np.frombuffer(b, dtype=np.uint8, count=n_v * stride, offset=start_at).reshape(n_v, stride)
-        vp = raw[:, 0:12].copy().view('<f4').reshape(n_v, 3).astype(float)
-        ic = j['indexCount']
-        idx = np.frombuffer(b, dtype='<u4', count=ic, offset=start_at + n_v * stride).reshape(-1, 3)
-        tri = vp[idx]
-        ylo = vp[:, 1].min()
-        tallm = (tri[:, :, 1] - ylo).max(axis=1) > tall
-        tri = tri[tallm]
-        if not len(tri):
-            return False
-        ex, ez = px, pz + dist
-        # 2D segment against each triangle, in the ground plane
-        ax, az = tri[:, 0, 0], tri[:, 0, 2]
-        bx, bz = tri[:, 1, 0], tri[:, 1, 2]
-        cx, cz = tri[:, 2, 0], tri[:, 2, 2]
-        def cross(ox, oz, px_, pz_):
-            return ox * pz_ - oz * px_
-        d1 = cross(ex - px, ez - pz, ax - px, az - pz)
-        d2 = cross(ex - px, ez - pz, bx - px, bz - pz)
-        d3 = cross(ex - px, ez - pz, cx - px, cz - pz)
-        e1 = cross(ax - ex, az - ez, px - ex, pz - ez)
-        e2 = cross(bx - ex, bz - ez, px - ex, pz - ez)
-        e3 = cross(cx - ex, cz - ez, px - ex, pz - ez)
-        hit = (((d1 > 0) != (d2 > 0)) & ((d2 > 0) != (d3 > 0)) & ((d3 > 0) != (d1 > 0)) &
-               ((e1 > 0) != (e2 > 0)) & ((e2 > 0) != (e3 > 0)) & ((e3 > 0) != (e1 > 0)))
-        return bool(hit.any())
-
     if a.clear:
-        open_spots = []
-        for row in rows:
-            tight, negspill, c, r, px, pz, on, os_, oe, ow, spill = row
-            if not camera_blocked(px, pz, dist, height):
-                open_spots.append(row)
-        if open_spots:
-            rows = open_spots
+        import struct
+        mesh_json = a.geom
+        if mesh_json:
+            j = json.load(open(mesh_json))
+            b = open(mesh_json.replace('.json', '.bin'), 'rb').read()
+            hl, stride = struct.unpack_from('<II', b, 0)
+            start_at = 8 + hl
+            n_v = j['vertexCount']
+            raw = np.frombuffer(b, dtype=np.uint8, count=n_v * stride, offset=start_at).reshape(n_v, stride)
+            vp = raw[:, 0:12].copy().view('<f4').reshape(n_v, 3).astype(float)
+            ic = j['indexCount']
+            idx = np.frombuffer(b, dtype='<u4', count=ic, offset=start_at + n_v * stride).reshape(-1, 3)
+            tri = vp[idx]
+            ylo = vp[:, 1].min()
+            # only triangles that rise above head height can hide the map
+            tri = tri[(tri[:, :, 1] - ylo).max(axis=1) > 8.0]
+            ax, az = tri[:, 0, 0], tri[:, 0, 2]
+            bx, bz = tri[:, 1, 0], tri[:, 1, 2]
+            cx, cz = tri[:, 2, 0], tri[:, 2, 2]
+
+            def in_tri(px, pz):
+                d1 = (bx - ax) * (pz - az) - (bz - az) * (px - ax)
+                d2 = (cx - bx) * (pz - bz) - (cz - bz) * (px - bx)
+                d3 = (ax - cx) * (pz - cz) - (az - cz) * (px - cx)
+                neg = (d1 < 0) | (d2 < 0) | (d3 < 0)
+                pos = (d1 > 0) | (d2 > 0) | (d3 > 0)
+                return bool((~neg | ~pos).all())
+
+            def wall_between(px, pz):
+                """Does a wall stand between the camera and the spot?"""
+                ex, ez = px, pz + dist
+
+                def cr(ox, oz, qx, qz):
+                    return ox * qz - oz * qx
+                d1 = cr(ex - px, ez - pz, ax - px, az - pz)
+                d2 = cr(ex - px, ez - pz, bx - px, bz - pz)
+                d3 = cr(ex - px, ez - pz, cx - px, cz - pz)
+                e1 = cr(ax - ex, az - ez, px - ex, pz - ez)
+                e2 = cr(bx - ex, bz - ez, px - ex, pz - ez)
+                e3 = cr(cx - ex, cz - ez, px - ex, pz - ez)
+                hit = (((d1 > 0) != (d2 > 0)) & ((d2 > 0) != (d3 > 0)) & ((d3 > 0) != (d1 > 0)) &
+                       ((e1 > 0) != (e2 > 0)) & ((e2 > 0) != (e3 > 0)) & ((e3 > 0) != (e1 > 0)))
+                return bool(hit.any())
+
+            def wall_ahead(px, pz, near=14.0, far=70.0):
+                """Is there a wall straight in front of the camera?
+
+                The camera looks north over the spot, so a wall a few dozen units
+                north of it fills the frame with nothing else. That is what nbd03
+                and nbd01 did: the spot was inside a room, and no triangle crossed
+                the line between the camera and the player because both were in
+                the same room.
+                """
+                for t in np.arange(near, far, 6.0):
+                    if in_tri(px, pz - t):
+                        return True
+                return False
+
+            if len(rows) > 400:
+                rows = rows[:400]
+            open_spots = [r for r in rows if not wall_between(r[4], r[5]) and not wall_ahead(r[4], r[5])]
+            if open_spots:
+                rows = open_spots
 
     if a.geom:
         import struct

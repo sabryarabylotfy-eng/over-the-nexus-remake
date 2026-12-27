@@ -57,7 +57,7 @@ TITLES = {
 }
 
 
-def place_start(m, lines, geom=False):
+def place_start(m, lines, geom=False, clear=False):
     """The opening spot from startpick, and one townsfolk per line on open ground."""
     import subprocess
     here = os.path.dirname(os.path.abspath(__file__))
@@ -69,6 +69,8 @@ def place_start(m, lines, geom=False):
             mesh = os.path.join(OUT, '%s-mesh.json' % m)
             if os.path.exists(mesh):
                 cmd += ['--geom', mesh]
+                if clear:
+                    cmd += ['--clear']
         out = subprocess.run(cmd, capture_output=True, text=True, timeout=120).stdout
         for line in out.splitlines():
             parts = line.split()
@@ -102,7 +104,7 @@ def place_start(m, lines, geom=False):
     return start, out_npcs
 
 
-def main(maps, geom=False):
+def main(maps, geom=False, clear=False):
     for m in maps:
         msgs = messages(m)
         lines = []
@@ -116,7 +118,7 @@ def main(maps, geom=False):
         # so a title is only taken where the map's own text states it, and left
         # empty otherwise rather than guessed.
         title = TITLES.get(m, '')
-        start, cells = place_start(m, lines, geom)
+        start, cells = place_start(m, lines, geom, clear)
         doc = {
             'map': m,
             'title': title,
@@ -134,4 +136,4 @@ if __name__ == '__main__':
     # --geom scores the opening spot by the map's own geometry as well, for maps
     # with so little of it that open ground alone can land on an empty corner
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    main(args, geom='--geom' in sys.argv[1:])
+    main(args, geom='--geom' in sys.argv[1:], clear='--clear' in sys.argv[1:])

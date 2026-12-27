@@ -420,7 +420,8 @@ He read as a model holding his arms off his body next to townsfolk who stood
 normally, and it was not the pose. Measured with `tools/map/armpose.py`, the arm
 direction from shoulder to hand is 19.6 degrees from straight down on npc07 and
 20.2 on player01's own body at the same four turns - already the same within
-0.6 degrees. The width came from the file map.js drew: the old hand-posed
+0.6 degrees. The vectors, so this is not re-litigated: npc07 (-0.333, -0.942,
+0.036), player01 (-0.345, -0.938, 0). The width came from the file map.js drew: the old hand-posed
 `/map/player01-mesh` held 74 vertices out to 4.94 units at elbow height, width over
 height 0.66, where the batch's build of the same 680 vertices holds them at 2.52,
 0.34. He is drawn from `app/public/map/chars/player01/` now, beside the townsfolk,
@@ -431,3 +432,15 @@ armR1 68, armL2 +8, armR2 -8, which moves the joint direction to 19.5 degrees
 against their 19.6 - and changes the rendered width not at all, because the
 silhouette at that point is his jacket, not his arm. The batch's shared pose is
 kept rather than adding a per-character override for 0.6 degrees.
+
+The enclosure rule is written and not yet enough. `startpick.py --clear` rejects a
+spot when a wall stands between the camera and the spot, or when a wall rises a few
+dozen units in front of it - the second case is what nbd03 and nbd01 needed,
+because both the camera and the player were inside the same room and no triangle
+crossed the line between them. Applied to those two maps it lifts nbd01 from 10.7
+to 44.1 mean luminance and nbd03 from 7.0 to 13.4, but neither capture is a good
+opening view: nbd01 shows a building wall with the player hidden behind it and
+nbd03 is still nearly black. Both maps were put back to the spots they had, since
+a brighter frame with the player behind a wall is not an improvement, and the rule
+stays in the tool for the next attempt, which has to require the player and the
+view to be in the same open space rather than only an unobstructed line.
