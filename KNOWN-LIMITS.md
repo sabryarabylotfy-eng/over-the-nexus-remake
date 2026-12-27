@@ -539,9 +539,10 @@ note about "mov ax = portrait id, call 0x1afd" was able to read anything at all.
 
 `tools/script/disasm.py` decodes it and re-emits every instruction from what it
 parsed, comparing against the original bytes; an instruction whose re-emission
-differs is counted as a gap, not as decoded. Over all 194 scripts that is
-2,899,472 bytes of code and **93.60% round-tripped**, per file between 88.7%
-(duel01) and the high nineties. The 6.4% is the work left: the gaps are concentrated
+differs is counted as a gap, not as decoded. There are 97 scripts (the 194 files in
+RPG_SCRIPT_J are 97 .lzws and their 97 .lzmes), all 97 open, and between them they
+hold 2,899,472 bytes of code of which **93.60% round-trips**, per file between 88.7%
+(duel01) and the high nineties. 93 of the 97 call the display at 0x1afd. The 6.4% is the work left: the gaps are concentrated
 in the longest scripts and are where an opcode or an addressing form this decoder
 does not yet cover appears.
 
@@ -558,6 +559,6 @@ What is established about the code, from the data rather than from a name:
 
 Not established, and not guessed: which target starts a duel, and where the deck
 number comes from. No script mentions a deck file by name - the 305 deck files are
-never referenced as strings in any of the 194 scripts - so the duel is started with
+never referenced as strings in any of the 97 scripts - so the duel is started with
 a number, and that number has to be identified from the call's behaviour across
 maps. That is the next probe, and until it lands no townsman is given a deck.
