@@ -55,6 +55,11 @@ python3 "$ROOT/tools/map/batch_characters.py" --out "$ROOT/app/public/map/chars"
   exit 1
 }
 
+# The notes the readme points at ship with the build: a readme that names a file
+# which is not in the folder is worse than one that names none.
+mkdir -p "$OUT/docs"
+for f in "$ROOT"/docs/*.md; do copy "$f" "$OUT/docs/$(basename "$f")"; done
+
 ( cd "$ROOT" && find app -type f ) | while read -r rel; do
   mkdir -p "$OUT/$(dirname "$rel")"
   copy "$ROOT/$rel" "$OUT/$rel" || exit 1

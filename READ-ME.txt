@@ -43,12 +43,16 @@ If Defender quarantines it: Windows Security > Virus & threat protection >
 Protection history > Restore. The exe is unsigned, which is what triggers both.
 
 Character themes
-  themes/ folder: one audio file per character, named <key>.<ext>.
-  themes.json lists the keys, music.js plays them. Drop a file in to replace
-  the music for that character. See NOTES-themes.md for where each key and name
-  comes from.
+  themes/ folder: one audio file per character that has one, named <key>.<ext>.
+  Thirteen characters have a track; the rest have none, and a character with no
+  file plays nothing rather than borrowed music. themes.json lists the keys,
+  music.js plays them, and dropping a file in replaces that character's music.
+  See docs/themes.md for where each key and name comes from.
 
 Title screen
-  app/public/title/title-screen.png - the game's own 3D backdrop with the logo
-  lockup and its two ring arcs composed on it, 1920x1080. See
-  NOTES-title-screen.md for the camera, the grading and what is still missing.
+  The title the game shows is app/public/title/title-rest.png with the logo
+  drawn over it; title-logo.png is the game's own logo, decoded from the ROM.
+  title-screen.png is the composed 1920x1080 backdrop kept in the folder as
+  reference art - nothing loads it, so it is described here as reference and not
+  as what you see. See docs/title-screen.md for the camera, the grading and what
+  is still missing.
