@@ -558,3 +558,22 @@ want to duel?"), nbd03, min02, bad03 and spi07 all talk. dae04 and und02 could n
 that far in the headless renderer, which runs those two maps at about 2 frames a second, so
 their talk path is checked only as far as "the townsperson is on ground the player can walk
 to from the opening spot" - not by actually reaching one.
+
+## Reachability is checked on the walk grid, not by watching the player walk
+
+The walk check left two maps unconfirmed, dae04 and und02, because the headless renderer
+runs them at about 2 frames a second and the steering could not cover the distance. That was
+a test problem, not a map problem, and it is answered exactly by splitting the question:
+
+1. Can the player reach the townsperson at all? That is a path question. tools/map/checkreach.py
+   runs a breadth-first search on each map's own walk grid from the opening cell, and counts a
+   townsperson reachable when any cell touching theirs is reachable, because the game talks to
+   whoever is within 16 units. Result: every townsperson on all 68 maps is reachable from that
+   map's opening cell, dae04 and und02 included.
+2. Does the interaction work once he is there? tools/map/checktalk.js puts the player on a
+   walkable cell beside the townsperson and presses E, the key a player presses. Every
+   townsperson on dae04 and und02 opens their line and the text matches their line data.
+
+Together those cover what walking there was meant to prove, and neither depends on the frame
+rate. The one thing they do not cover is the walk itself - that the keyboard moves the player
+the way the path assumes - which the five maps walked end to end already show.
