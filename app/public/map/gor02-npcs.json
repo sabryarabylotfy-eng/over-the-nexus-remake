@@ -3,38 +3,38 @@
  "title": "",
  "note": "Lines are the game's own, from gor02_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
-  "x": 63.9,
-  "z": -20.9
+  "x": -1.4,
+  "z": 52.6
  },
  "npcs": [
   {
    "model": "npc07",
-   "x": 91.9,
-   "z": -20.9,
+   "x": 26.6,
+   "z": 52.6,
    "lines": [
     "A duel challenge must be fought to\nthe very end!"
    ]
   },
   {
    "model": "npc17",
-   "x": 63.9,
-   "z": 7.1,
+   "x": -1.4,
+   "z": 80.6,
    "lines": [
     "Argh! I wasn't ready for that!"
    ]
   },
   {
    "model": "npc22",
-   "x": 35.9,
-   "z": -20.9,
+   "x": -29.4,
+   "z": 52.6,
    "lines": [
     "Brave of you to fight me,\nbut this is the result."
    ]
   },
   {
    "model": "npc24",
-   "x": 63.9,
-   "z": -48.9,
+   "x": -1.4,
+   "z": 24.6,
    "lines": [
     "Well, the duel's over,\nbut there's no winner."
    ]

@@ -31,7 +31,7 @@ def prim_textures(outdir, name, count):
     return (names + [None] * count)[:count]
 
 
-def main(glb, outdir, name, N=96):
+def main(glb, outdir, name, N=96, ceiling=0.5):
     prims = G.load_prims(glb)
     texnames = prim_textures(outdir, name, len(prims))
     allpos = np.vstack([p[0] for p in prims])
@@ -81,7 +81,12 @@ def main(glb, outdir, name, N=96):
         # version compared every cell's ceiling against the map-wide median floor height,
         # which fails on any map whose ground is not flat: pss02 came out with 0 walkable
         # cells of 9,216 and its player could not move at all. The test is local now.
-        walk = (ground < 1e8) & ((height - ground) < 0.5)
+        # "nothing above the floor" means nothing at head height. The threshold was half a
+        # unit, which counts a road's own overhead signs and overpasses as walls: on lan02
+        # the junction came out unwalkable and the road split into four pieces, so the
+        # player was stuck in one quadrant of the highway. A ceiling well above a person
+        # does not stop him walking.
+        walk = (ground < 1e8) & ((height - ground) < ceiling)
 
     # Keep the area he can actually reach: a few cells of decoration (lan02's flame
     # rings float 1,300 units over the road) are not floor. Components smaller than
@@ -110,8 +115,14 @@ def main(glb, outdir, name, N=96):
                         keep[i, j] = True
             walk = keep
 
+    # The grid above is indexed [x][z], because the barycentric test is built that way.
+    # Every reader - the page, the start picker, the townsperson builder - indexes it
+    # [row=z][col=x], the same order as "ground". Writing it untransposed put the
+    # collision grid at right angles to the map: on lan03, whose ground is 693 units
+    # across in x and 9,600 in z, the opening spot landed on a cell with no floor under
+    # it at all and the player stood in mid-air.
     data = {'n': N, 'min': [float(mn[0]), float(mn[2])], 'max': [float(mx[0]), float(mx[2])],
-            'walk': walk.astype(int).tolist(), 'derived': True,
+            'walk': walk.T.astype(int).tolist(), 'derived': True, 'order': 'z,x',
             'note': "Walkable area derived from the map's own floor geometry, not from the game's scripts."}
     os.makedirs(outdir, exist_ok=True)
     path = os.path.join(outdir, name + '-walk.json')
@@ -132,5 +143,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('glb'); ap.add_argument('outdir'); ap.add_argument('name')
     ap.add_argument('--cells', type=int, default=96)
+    ap.add_argument('--ceiling', type=float, default=0.5,
+                    help='how close above the floor a surface must be to block a cell')
     a = ap.parse_args()
-    main(a.glb, a.outdir, a.name, a.cells)
+    main(a.glb, a.outdir, a.name, a.cells, a.ceiling)

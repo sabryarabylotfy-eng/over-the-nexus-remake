@@ -3,38 +3,38 @@
  "title": "",
  "note": "Lines are the game's own, from dae02_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
-  "x": -86.3,
-  "z": -19.1
+  "x": 84.0,
+  "z": -135.8
  },
  "npcs": [
   {
    "model": "npc07",
-   "x": -58.3,
-   "z": -19.1,
+   "x": 112.0,
+   "z": -135.8,
    "lines": [
     "Oh, good timing.\nI came to pick you up."
    ]
   },
   {
    "model": "npc17",
-   "x": -86.3,
-   "z": 8.9,
+   "x": 84.0,
+   "z": -107.8,
    "lines": [
     "I couldn't just sit around\nbefore the duel. I figured I could\ngive you a piece of advice..."
    ]
   },
   {
    "model": "npc22",
-   "x": -114.3,
-   "z": -19.1,
+   "x": 56.0,
+   "z": -135.8,
    "lines": [
     "Overtime!\n...Wait, there's no overtime\nin dueling?"
    ]
   },
   {
    "model": "npc24",
-   "x": -86.3,
-   "z": -47.1,
+   "x": 84.0,
+   "z": -163.8,
    "lines": [
     "Outside the city is a perfect place\nfor a nice jog. Just don't forget\nto drink plenty of water!"
    ]

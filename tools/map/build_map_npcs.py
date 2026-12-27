@@ -145,6 +145,18 @@ def main(maps, geom=False, clear=False, forced=None):
         # empty otherwise rather than guessed.
         title = TITLES.get(m, '')
         start, cells = place_start(m, lines, geom, clear, forced)
+        # Keep whatever the map already says about itself - its light, exposure, time
+        # of day, camera - so re-placing the townsfolk does not quietly undo the
+        # lighting or camera work done by looking at the map's own capture.
+        keep = {}
+        old_path = os.path.join(OUT, '%s-npcs.json' % m)
+        if os.path.exists(old_path):
+            try:
+                prev = json.load(open(old_path))
+                keep = {k: v for k, v in prev.items()
+                        if k not in ('map', 'title', 'note', 'start', 'npcs')}
+            except Exception:
+                keep = {}
         doc = {
             'map': m,
             'title': title,
@@ -154,6 +166,7 @@ def main(maps, geom=False, clear=False, forced=None):
             'start': start,
             'npcs': cells,
         }
+        doc.update(keep)
         print('%s: title %r, %d usable lines' % (m, title, len(lines)))
         json.dump(doc, open(os.path.join(OUT, '%s-npcs.json' % m), 'w'), indent=1)
 

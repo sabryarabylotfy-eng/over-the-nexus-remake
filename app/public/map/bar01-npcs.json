@@ -3,32 +3,40 @@
  "title": "",
  "note": "Lines are the game's own, from bar01_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
-  "x": 15.1,
-  "z": 15.5
+  "x": 4.7,
+  "z": 30.9
  },
  "npcs": [
   {
-   "model": "npc17",
-   "x": 15.1,
-   "z": 43.5,
+   "model": "npc07",
+   "x": 32.7,
+   "z": 30.9,
    "lines": [
     "What can I do for you?"
    ]
   },
   {
-   "model": "npc22",
-   "x": -12.9,
-   "z": 15.5,
+   "model": "npc17",
+   "x": 4.7,
+   "z": 58.9,
    "lines": [
     "Oh, Duel Runner parts, eh?\nWell, I think I might know\nsomething."
    ]
   },
   {
-   "model": "npc24",
-   "x": 15.1,
-   "z": -12.5,
+   "model": "npc22",
+   "x": -23.3,
+   "z": 30.9,
    "lines": [
     "But don't think you can get\nsome good info for free."
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": 4.7,
+   "z": 2.9,
+   "lines": [
+    "Here are 5 duel puzzles.\nIf you get 3 correct, I'll tell\nyou what I know about parts."
    ]
   }
  ]

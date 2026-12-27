@@ -577,3 +577,66 @@ a test problem, not a map problem, and it is answered exactly by splitting the q
 Together those cover what walking there was meant to prove, and neither depends on the frame
 rate. The one thing they do not cover is the walk itself - that the keyboard moves the player
 the way the path assumes - which the five maps walked end to end already show.
+
+## The walk grids were stored at right angles to the maps
+
+Found by looking at lan03, one of the dark maps: it rendered almost black with the player
+and four townsfolk hanging in empty space. The model has no triangle anywhere near his
+position - the spot was simply off the map.
+
+The cause is one line in tools/map/walkgrid.py. The grid it builds is indexed [x][z],
+because the barycentric test is built that way, and it wrote that array straight out. Every
+reader - map.js, startpick.py, build_map_npcs.py, checkreach.py - indexes the grid
+[row=z][col=x], the same order as the ground grid. So collision was consulted at right
+angles to the map.
+
+The measurement: across all 68 maps, 34,030 walkable cells have no floor under them when
+the grid is read the way the readers read it, and 0 when it is read the other way. An
+independent ground recompute on lan03 agrees.
+
+Why it stayed invisible: the ground grid (added for the camera work) was always in the
+correct order, so heights, camera and framing looked right, and most maps are broad and
+roughly square, so a transposed read still lands on walkable cells most of the time. It
+bites hardest where the ground is long and thin. lan03's ground is 693 units across in x
+and 9,600 in z.
+
+What was affected, and only this: the player's own movement (walkableAt), the camera's
+back-off test, which asks whether there is a wall behind him (camBack), the opening spot
+(findStart), and every townsperson's placement. Nothing else reads the walk grid. There are
+no duel or quest trigger zones in the data to be affected, and the talk radius is a plain
+16-unit distance, not a grid lookup.
+
+Fixed by writing the grid [z][x] and turning the 68 existing grids the right way up
+(tools/map/fixwalkorder.py, which marks the file so it cannot run twice). After that no
+walkable cell on any map lacks floor.
+
+Consequence: every opening spot and townsperson position had been picked against the wrong
+bits, so they had to be re-picked. 17 maps had an opening cell that was not walkable at
+all; lan02's road was cut into four pieces by the ceiling rule (see below); the rest were
+re-spotted with tools/map/respot.py.
+
+## The ceiling rule counted a road's own overpass as a wall
+
+A cell was walkable only if the highest surface above its floor was within half a unit, so
+anything overhead - a sign, an overpass, a canopy - made the cell unwalkable. On lan02, a
+highway, this cut the road into four quadrants at the junction and left the player stuck in
+one of them.
+
+walkgrid.py now takes --ceiling, the height above the floor at which a surface stops
+blocking. lan02 is built at 80 units, which is what it takes to walk under its own junction,
+and at 192 cells a side instead of 96, because 96 cells over 7,756 units made a cell 81
+units wide - wider than the road. Every other map keeps the half-unit rule until there is
+evidence it needs otherwise.
+
+## The acceptance test for an opening spot, and where the sweep stands
+
+tools/map/accept.py is the whole test in one place, applied to every map the same way: the
+opening cell is walkable, the map's own floor is under it, there is open ground on all four
+sides, a breadth-first search from it reaches every townsperson, and the frame is not dark.
+The last one still needs eyes - a score cannot tell you whether the player is in the
+picture - so the frame is rendered and looked at for every map that passes the rest.
+
+Standing at this point: 39 of 68 maps pass, 29 fail. The failures are opening spots in a
+pocket (lan01, man04, min01, nbd01, pit02, pit03, pop03, por01, scg01, sta02, tow04, und01),
+townsfolk that cannot be walked to (lan01, min01, pit03, pop03, por01, scg01, skb01, spi07,
+sta02, und01, und02), or both. The sweep continues map by map.

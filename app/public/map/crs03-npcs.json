@@ -3,38 +3,38 @@
  "title": "",
  "note": "Lines are the game's own, from crs03_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
-  "x": -63.0,
-  "z": 116.7
+  "x": -119.8,
+  "z": 27.1
  },
  "npcs": [
   {
    "model": "npc07",
-   "x": -35.0,
-   "z": 116.7,
+   "x": -91.8,
+   "z": 27.1,
    "lines": [
     "You know, I used to be quite\nthe duelist back in the day."
    ]
   },
   {
    "model": "npc17",
-   "x": -63.0,
-   "z": 144.7,
+   "x": -119.8,
+   "z": 55.1,
    "lines": [
     "I cannot believe you have gotten so\nstrong... I lost, but at the same\ntime, I am rather happy for you."
    ]
   },
   {
    "model": "npc22",
-   "x": -91.0,
-   "z": 116.7,
+   "x": -147.8,
+   "z": 27.1,
    "lines": [
     "I suppose I'm still pretty good\nafter all, eh?"
    ]
   },
   {
    "model": "npc24",
-   "x": -63.0,
-   "z": 88.7,
+   "x": -119.8,
+   "z": -0.9,
    "lines": [
     "Well, that was close. I won't lose\nthat easily, though."
    ]

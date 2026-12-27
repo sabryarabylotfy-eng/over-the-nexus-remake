@@ -1,53 +1,45 @@
 {
  "map": "bad02",
- "title": "Crash Town",
+ "title": "",
+ "note": "Lines are the game's own, from bad02_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
+ "start": {
+  "x": 76.1,
+  "z": -188.6
+ },
  "npcs": [
   {
    "model": "npc07",
-   "x": -59.66,
-   "z": 34.48,
+   "x": 104.1,
+   "z": -188.6,
    "lines": [
-    "I'm glad we got here in one piece.",
-    "This isn't a very safe part of town. Watch yourself.",
-    "We'll meet up here when you're finished shopping, okay?"
+    "I'm glad we got here\nin one piece."
    ]
   },
   {
    "model": "npc17",
-   "x": -10.92,
-   "z": 23.6,
+   "x": 76.1,
+   "z": -160.6,
    "lines": [
-    "Hey, you over there. Come over here.",
-    "Have you seen Crow around?",
-    "Huh? You don't know Crow? He's got orange pointy hair."
+    "You've come to buy the Duel Runner\nparts that Toru requested, right?"
    ]
   },
   {
    "model": "npc22",
-   "x": -80.55,
-   "z": 34.48,
+   "x": 48.1,
+   "z": -188.6,
    "lines": [
-    "That's the direction I came from! Crow isn't over there!",
-    "What are we going to do outside? Crow's gotta be somewhere in the town!",
-    "Oh, what, seriously...?"
+    "This isn't a very safe part of town.\nWatch yourself."
    ]
   },
   {
    "model": "npc24",
-   "x": -10.92,
-   "z": 1.84,
+   "x": 76.1,
+   "z": -216.6,
    "lines": [
-    "You don't see many duelists as good as me.",
-    "That looked like an awesome duel! I just can't help myself when I see something like that... ",
-    "It's been a long time since I had such a tense duel! Yeah, I'm completely satisfied!"
+    "We'll meet up here when you're\nfinished shopping, okay?"
    ]
   }
  ],
- "note": "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own.",
- "start": {
-  "x": -35.29,
-  "z": 72.6
- },
  "cam": {
   "dist": 72,
   "height": 34,

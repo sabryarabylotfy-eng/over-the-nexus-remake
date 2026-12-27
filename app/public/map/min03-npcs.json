@@ -3,38 +3,38 @@
  "title": "",
  "note": "Lines are the game's own, from min03_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
-  "x": -35.4,
-  "z": 22.7
+  "x": 34.7,
+  "z": -32.4
  },
  "npcs": [
   {
    "model": "npc07",
-   "x": -7.4,
-   "z": 22.7,
+   "x": 62.7,
+   "z": -32.4,
    "lines": [
     "Be careful not to slip.\nIf you fall..."
    ]
   },
   {
    "model": "npc17",
-   "x": -35.4,
-   "z": 50.7,
+   "x": 34.7,
+   "z": -4.4,
    "lines": [
     "Watch out!"
    ]
   },
   {
    "model": "npc22",
-   "x": -63.4,
-   "z": 22.7,
+   "x": 6.7,
+   "z": -32.4,
    "lines": [
     "Old man!"
    ]
   },
   {
    "model": "npc24",
-   "x": -35.4,
-   "z": -5.3,
+   "x": 34.7,
+   "z": -60.4,
    "lines": [
     "Gah..."
    ]
