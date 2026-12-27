@@ -352,8 +352,21 @@ Promise.all([
   // upscaled set is still in the build behind ?hd=1, off, because it lost the floor.
   const texNames = header.textures;
   const HD = /[?&]hd=1/.test(location.search);
-  const base = HD ? '/map/tex-hd/' : '/map/tex/';
-  const imgs = await Promise.all(texNames.map(nm => loadImage(base + nm)));
+  // The upscaled set exists for one map. Asking for it on a map that has none used to
+  // reject the whole load and report "The map did not load: undefined", so hd is tried
+  // as a set: all of it or none of it, and the map falls back to the game's own pixels
+  // instead of failing. A missing texture in the standard set now says which one.
+  let imgs = null;
+  if (HD) {
+    try { imgs = await Promise.all(texNames.map(nm => loadImage('/map/tex-hd/' + nm))); }
+    catch (e) { imgs = null; }
+  }
+  if (!imgs) {
+    imgs = await Promise.all(texNames.map((nm) =>
+      loadImage('/map/tex/' + nm).catch(() => {
+        throw new Error('texture ' + nm + ' is missing from /map/tex/');
+      })));
+  }
   // A normal map is a nicety, not a requirement: a map that has not been through
   // the upscale pass has none, and a missing one must leave the map drawing its
   // own texture rather than refusing to open at all.
