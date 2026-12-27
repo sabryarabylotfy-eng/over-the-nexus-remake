@@ -193,3 +193,28 @@ first: read it as a table with a two-byte field before each string, not as plain
 Overlay 31 is where the next pass starts, and the question it has to answer is how that
 table is laid out, because the same layout is almost certainly what hides the map's actor
 records and the script path list.
+
+### Two things the interpreter pass established, and one caveat about the scripts
+
+First the caveat, because it has been assumed for days: **a 100% round-trip does not show
+that the script bodies are 16-bit x86.** x86 decodes almost any byte sequence into
+*something*, so a decoder that never fails proves only that the decoder is deterministic.
+What the scripts really are is a bytecode whose encoding follows x86 closely - the display
+call is always `mov ax,<portrait>; mov bx,<message>; xor cx,cx; xor dx,dx; call 0x1afd`,
+which is far too regular to be accidental, but the same regularity would come from a
+bytecode designed to look like x86. Everything measured about call targets and arguments
+stands; the name "x86" is an interpretation.
+
+Second, what overlay 31 looks like from the inside, measured rather than guessed:
+
+- Its strings are not fragmented or encoded. They are plain ASCII sitting between Thumb
+  instructions - the bytes between "lligal" and " op code" are `02 20`, which is Thumb
+  `movs r0, #2`. The earlier note calling this an unsettled layout was wrong.
+- Code does reference those strings PC-relatively: 39 `adr` instructions in the 0x02172b20
+  - 0x02173f20 range point into the string area.
+- There is no dispatch table to follow. No run of even 16 consecutive words in overlay 31
+  or in any other overlay points into the code range, and the densest cluster of
+  compare-immediate instructions in the whole overlay is 15 within 256 bytes. So whatever
+  the interpreter's dispatch looks like, it is not a 256-entry table and not a long
+  comparison chain - which is itself a constraint worth having: a small opcode set, or a
+  dispatcher reached some other way.
