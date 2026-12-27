@@ -365,3 +365,34 @@ does not by itself look wrong (crs01 is one of the 28 and reads correctly). So
 per-map cameras need a criterion tied to what is wrong on screen - clipping into a
 wall, a map that reads too close or too far - and not a geometric rule that cannot
 be satisfied.
+
+## The dark maps, one at a time
+
+Sorted by looking at each capture rather than by a rule, because the eight turned
+out not to be one problem.
+
+`man01` is a night alley, not an interior: a vertical ray from its opening spot
+finds nothing overhead even reaching 400 units up, so the dark is the map's own.
+Its map is 69 by 119 units, smaller than the camera's own 78-unit distance, so the
+default camera stood outside it; with `cam` at 26/16 the player and the alley read
+on screen (mean luminance 15.8 against 13.6 at the default). Kept.
+
+`man02` has a ceiling at 30 units and `spi07` at 28.6, so both are interiors by
+measurement. Both were tried with `time: "indoor"` and both were reverted after
+their captures: man02's frame fills with the underside of the ceiling slab and no
+one is in it (17.4 mean, but the place is unreadable), and spi07 came out darker
+than before (6.8 against 8.6). A ceiling over the opening spot is not by itself a
+reason to change the lighting - what the camera sees from that spot is, and on
+these two the preset made it worse.
+
+`crt01` has 422 vertices, the smallest map of the 68, and its capture is an empty
+black frame with three townsfolk standing in it. Its colours are bright (mean
+vertex colour 138, 129, 121) and it has something 82 units overhead, so neither
+exposure nor an interior preset is the answer: the geometry is not in front of the
+camera. Still open.
+
+`std04` is the same shape of problem from the other end: its vertex colours are
+almost pure white (254) and it renders at 10.7, over a map 3057 by 6482 units with
+1454 vertices. Still open.
+
+`nbd03`, `nbd01`, `pit01` are still unsorted.
