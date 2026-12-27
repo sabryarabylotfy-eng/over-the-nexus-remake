@@ -3,7 +3,7 @@
  "title": "",
  "note": "Lines are the game's own, from crs04_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
-  "x": 13.82,
+  "x": -13.08,
   "z": 22.89
  },
  "npcs": [

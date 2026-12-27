@@ -532,7 +532,13 @@ function camBack() {
 }
 
 function camera() {
-  const eye = [camAt.x, CAM.height, camAt.z + camBack()];
+  // When a wall behind him cuts the camera's distance, the camera climbs instead of
+  // closing in: it keeps roughly the same distance from him and looks further down, so
+  // he stays the same size in frame instead of filling it. bad03, crs04 and pop03 opened
+  // as a close-up of his back because the cell behind the camera was not walkable.
+  const back = camBack();
+  const cut = Math.max(0, CAM.dist - back);
+  const eye = [camAt.x, CAM.height + cut * 0.75, camAt.z + back];
   const target = [camAt.x, CAM.aim, camAt.z];
   const up = [0, 1, 0];
   const view = lookAt(eye, target, up);

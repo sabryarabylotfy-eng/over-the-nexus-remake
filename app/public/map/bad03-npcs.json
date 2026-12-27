@@ -45,8 +45,8 @@
  ],
  "note": "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own. bad03 is an interior, so it is lit as one: no sun, its own uniform light, which is why it is readable now.",
  "start": {
-  "x": -102.16,
-  "z": -93.67
+  "x": -4.62,
+  "z": -15.22
  },
  "time": "indoor",
  "cam": {
@@ -57,6 +57,6 @@
  "light": {
   "shadow": false,
   "cull": false,
-  "exposure": 1.9
+  "exposure": 1.0
  }
 }

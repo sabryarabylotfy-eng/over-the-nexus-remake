@@ -426,3 +426,24 @@ and it needs its own fix rather than a per-map number.
 
 Untouched from the list and still to look at: und01, lan03, bad10, sta01, bar01, man03,
 bad02, crs02, skb01.
+
+## The camera climbs instead of closing in
+
+bad03, crs04 and pop03 opened as a close-up of the player's back, or with him out of the
+picture, because the cell behind the camera was not walkable and camBack cut the distance to
+its 22-unit floor. The camera now keeps its distance by climbing instead: when the retreat is
+cut by a wall, the eye rises by three quarters of what it lost, so the player stays the same
+size in frame and the picture does not jump to a close-up. Maps with room behind them are
+unchanged (cut is zero, so the eye does not move), which is why crs01 and nbd03 look exactly
+as before.
+
+The three maps also moved to a spot with room behind it for the camera, chosen the same way
+as the other opening spots but requiring the cell about 46 units behind him to be walkable
+too.
+
+bad03's exposure went back to 1.0: its 1.9 was compensating for the dark spot it used to open
+on, and at the new one it measured 0.428, in the same range as crs01.
+
+Still not right: crs04 opens with the player behind a raised ledge, so his legs are hidden by
+the map's own step. That is a spot problem in a map built on terraces, and it is not fixed
+here.
