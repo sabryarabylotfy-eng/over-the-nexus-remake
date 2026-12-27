@@ -4,8 +4,8 @@
  "npcs": [
   {
    "model": "npc07",
-   "x": -121.67,
-   "z": -118.78,
+   "x": -2.6,
+   "z": -5.8,
    "lines": [
     "Come on now... Can you be any more stereotypical?",
     "What?! What the heck is a team Whatchamacallit?!",
@@ -14,8 +14,8 @@
   },
   {
    "model": "npc17",
-   "x": -82.65,
-   "z": -118.78,
+   "x": -4.6,
+   "z": 36.8,
    "lines": [
     "Did you catch the guy you were after?",
     "It's a common trick in this town. Well, the important thing is that you got your parts back.",
@@ -24,8 +24,8 @@
   },
   {
    "model": "npc22",
-   "x": -134.68,
-   "z": -118.78,
+   "x": -32.6,
+   "z": -15.2,
    "lines": [
     "Hey you! You're chasing the guy that came inside, right? Go on, we got it here!",
     "Well, come on then. Let's go!",
@@ -34,8 +34,8 @@
   },
   {
    "model": "npc24",
-   "x": -95.66,
-   "z": -118.78,
+   "x": -4.6,
+   "z": -67.2,
    "lines": [
     "Is it all right if I took a look at the Duel Runner parts you bought?",
     "...This is bad, and it was made this way intentionally.",
@@ -45,8 +45,8 @@
  ],
  "note": "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own. bad03 is an interior, so it is lit as one: no sun, its own uniform light, which is why it is readable now.",
  "start": {
-  "x": -4.62,
-  "z": -15.22
+  "x": -30.63,
+  "z": -5.81
  },
  "time": "indoor",
  "cam": {

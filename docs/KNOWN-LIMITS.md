@@ -533,3 +533,28 @@ sideways swing.
 
 So the branch camera-side-swing is deleted rather than merged. A camera that turns a narrow
 alley into a side view is worse than a small player, and there is no map that needs it.
+
+## The end-to-end check found three more things a four-direction test could not
+
+Pressing the four directions at the opening spot is not enough. Walking out of it and trying
+to reach a townsperson turned up three faults:
+
+1. Some opening spots sat in a pocket only a few cells wide, so the player moved a step or
+   two and stopped. crs04 had one cell open to its east and west, dae04 none to its west.
+   Seven maps were re-picked requiring at least eight cells of open ground on every side
+   (bad03, crs04, dae04, min02, pit01, spi07, und02). lan02 has no such cell - it is a road -
+   so it keeps its spot.
+2. Moving the opening spot left the townsfolk behind: on bad03, crs04, dae04, min02, nbd03
+   and pit01 the nearest of them was 94 to 226 units away, out of sight of where the player
+   now starts. They are re-placed with the same rule the build uses - the four points of the
+   compass, 20 to 52 units out, on walkable ground - and only on cells the player can
+   actually walk to from the opening spot.
+3. dae04's new spot rendered a black frame: walkable, with room behind it, and nothing to
+   see. It went back to the courtyard spot it had, which was picked by rendering candidates
+   and looking, and its townsfolk moved with it.
+
+Verified by walking to a townsperson and pressing E, which opens their line: crs04 ("Y-you
+want to duel?"), nbd03, min02, bad03 and spi07 all talk. dae04 and und02 could not be walked
+that far in the headless renderer, which runs those two maps at about 2 frames a second, so
+their talk path is checked only as far as "the townsperson is on ground the player can walk
+to from the opening spot" - not by actually reaching one.

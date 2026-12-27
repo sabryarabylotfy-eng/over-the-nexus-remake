@@ -3,22 +3,22 @@
  "title": "",
  "note": "Lines are the game's own, from crs04_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
-  "x": -2.32,
-  "z": -27.98
+  "x": 35.33,
+  "z": -17.81
  },
  "npcs": [
   {
    "model": "npc07",
-   "x": 176.3,
-   "z": -134.8,
+   "x": 25.7,
+   "z": -28.0,
    "lines": [
     "Y-you want to duel?\nUhhh, sure... Okay then."
    ]
   },
   {
    "model": "npc17",
-   "x": 148.3,
-   "z": -106.8,
+   "x": -2.3,
+   "z": 0.0,
    "lines": [
     "S-see? You won.\nAre you happy now?"
    ]
@@ -33,8 +33,8 @@
   },
   {
    "model": "npc24",
-   "x": 148.3,
-   "z": -162.8,
+   "x": -2.3,
+   "z": -56.0,
    "lines": [
     "S-see? A draw.\nAre you happy now?"
    ]

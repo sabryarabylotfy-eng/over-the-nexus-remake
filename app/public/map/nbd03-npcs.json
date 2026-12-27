@@ -9,24 +9,24 @@
  "npcs": [
   {
    "model": "npc17",
-   "x": -26.4,
-   "z": -195.0,
+   "x": 196.2,
+   "z": -80.7,
    "lines": [
     "You may be my benefactor,\nbut I won't go easy on you!"
    ]
   },
   {
    "model": "npc22",
-   "x": -54.4,
-   "z": -223.0,
+   "x": 168.2,
+   "z": -52.7,
    "lines": [
     "Just as I thought...\nI must train harder."
    ]
   },
   {
    "model": "npc24",
-   "x": -26.4,
-   "z": -251.0,
+   "x": 140.2,
+   "z": -80.7,
    "lines": [
     "Is this...happiness I feel?"
    ]
