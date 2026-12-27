@@ -218,3 +218,10 @@ Second, what overlay 31 looks like from the inside, measured rather than guessed
   the interpreter's dispatch looks like, it is not a 256-entry table and not a long
   comparison chain - which is itself a constraint worth having: a small opcode set, or a
   dispatcher reached some other way.
+
+One more measurement about the overlay files themselves: most of them do not begin with a
+function prologue, so the file's first byte is not an entry point - overlay 0 starts with
+`b9 1e`, overlay 2 with `f8 81`, overlay 31 with `f0 29`. Overlay 41 does begin with one
+(`10 b5` = Thumb `push {r4, lr}`). That fits code with data or a relocation table ahead of
+it rather than a compressed stream, and it means any disassembly has to find entry points
+from the call sites rather than from offset zero.
