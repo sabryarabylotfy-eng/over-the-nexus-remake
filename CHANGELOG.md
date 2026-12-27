@@ -2,6 +2,17 @@
 
 One entry per build, newest first. Each line is a change, not a task.
 
+## Build 35
+- The world is whole: all 68 maps are built from the game's own geometry and textures, up from one.
+- Every person in that world stands on the game's own character model, posed by the same batch that poses the protagonist, so the townsfolk and the player stand the same way.
+- The protagonist is drawn from that same batch. The file he was drawn from before held his elbows 4.9 units out from his body where the game holds them at 2.5, which is why his arms read wrong next to everyone else.
+- Walking into a chapter and back out of it works: a map leads into its story scene and the scene returns to the map, and a save resumes the chapter it was left in.
+- The story only puts the player into the world where the world exists. Thirteen of the scenes are background and text with no map mesh, and they now play without pretending to be a place.
+- Opening spots are chosen by measurement rather than by walking out from the middle: crt01 and std04 were opening in empty corners, pit01 on its own wall, and man01 needed a camera that fits its own size.
+- The board's rail stops above the phase button instead of running under it, and gives 46px back to the field when the stage is short.
+- The 74 invented chapter titles are gone. The game's own list of 163 scene names is in the repository and the chapters show their number until a name can be established from the game, because a wrong name is worse than a number.
+- The build refuses to finish if the character meshes are missing, so no build can ship a world drawn with flat pictures.
+
 ## Build 34
 - Clicking a card in your hand always opens the command menu now, even when only one move is legal. It used to play the card straight away in that case, so a click meant to look at the options summoned the monster or activated the spell instead.
 - The board writes a log next to the exe: what the engine answered, how many cards its card table held, when the duel stream dropped, and any error in the page itself. A duel that breaks now leaves a file to read instead of a description to ask for.
