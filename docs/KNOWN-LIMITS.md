@@ -405,3 +405,24 @@ own textures start to wash out.
 
 Still open on bad03: the camera pulls in tight behind the player in that spot, so he fills
 the frame. That is the camera's wall-avoidance, not the grade, and it is not fixed here.
+
+## The next five: three graded, two that were showing the wrong thing
+
+Re-measured with the current build, the fourteen maps left on the dark list sat between 0.065
+and 0.151, which is dim rather than black. Rendered and looked at:
+
+- kry01 1.3, krm01 1.3, min02 1.3 - dark rooms that keep their mood at 1.3; 1.7 starts to
+  flatten them.
+- crs04 and pop03 were not dark, they were showing the wrong place: the player was not in the
+  picture at all. Both moved to the opening spot rule (walkable cell nearest the geometry
+  centre). crs04 0.101 -> 0.315, pop03 0.143 -> 0.209.
+- min02 also moved its spot, because its old one put a rock face across most of the frame;
+  it now opens in the cavern.
+
+Still open, and the same fault on three maps: bad03, crs04 and pop03 open with the camera
+pulled in tight, so the player sits low in the frame. That is the camera's wall-avoidance
+(camBack shrinking to its 22-unit floor when the cell behind is not walkable), not a grade,
+and it needs its own fix rather than a per-map number.
+
+Untouched from the list and still to look at: und01, lan03, bad10, sta01, bar01, man03,
+bad02, crs02, skb01.
