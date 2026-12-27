@@ -594,3 +594,12 @@ library routines used everywhere (0x1d27, 0x32c1, 0x314b and friends), not duels
 The next probe is a systematic one: identify each shared runtime entry point by the
 range and pattern of its arguments across all 97 scripts, then look for the one
 whose argument matches a duelist. Until that lands, no townsman is given a deck.
+
+The systematic probe has been run once, with a negative result worth recording: of
+the 56 shared targets that take small immediate arguments, none takes values
+spanning a deck-like range. The widest are 0x16ba (values to 180) and 0x16e8 (to
+120), both of which look like timers, and the rest top out between 3 and 99 with a
+dense low run that reads as a mode or an index into a small table. So the duelist
+number is probably not passed as an immediate to a shared entry point at all: it is
+either set in a global the engine reads, or read from a table in the script's own
+data. That is where the next probe starts.
