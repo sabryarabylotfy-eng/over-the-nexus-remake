@@ -6,16 +6,69 @@
    distinctions the mockup asks for live here; the theme keeps its colours.
    ========================================================================== */
 
-/* 1. The play area is centred on the stage. The sidebar is lifted out of the
-      stage grid and floats on the right edge, so its width can no longer pull
-      the field off centre. */
+/* 1. THE FIELD OWNS A COLUMN.
+
+      The field is the one thing on this board that has a size of its own: two
+      pile columns, five zones and six gaps. Everything that stands beside it -
+      the corner portraits, the rail that carries the prompt, the inspector and
+      the log, the hands - is measured from that column instead of from the
+      stage's edges. That is the whole point of this block: widening the field
+      pushes those pieces out of its way, and narrowing it brings them back in,
+      and no piece can end up sitting on a zone because its position came from
+      the stage instead.
+
+      Priority when the stage is short of width, in order: the field first, the
+      rail second (the log is where the demo's own note lives, so the rail does
+      not fold away), the corner portraits last - they are decoration, and they
+      give ground before either of the other two. */
 #stage {
+  /* What the field needs: 104 + 104 pile columns, five 131 zones and six 13
+     gaps, plus its own 7px padding. 955 is that sum, and it is also the widest
+     the field is ever allowed to be. */
+  --field-need: 955px;
+  /* The rail: 246 of panel, its 8px inset from the stage edge, and the air
+     between it and the field. */
+  --rail-w: 246px;
+  --rail-edge: 8px;
+  --side-gap: 16px;
+  /* The corner art. 208 is the size it has always been; 128 is the floor it
+     keeps before the field gives ground instead, because below that it stops
+     reading as a character. The portrait sits 34px in from the stage edge -
+     its plate's own padding plus the lean of the plate's skew - so that inset
+     is part of the room it takes. */
+  --portrait-max: 208px;
+  --portrait-min: 128px;
+  --portrait-inset: 34px;
+  --portrait-w: clamp(var(--portrait-min),
+    calc(var(--stage-w) - var(--rail-w) - var(--rail-edge) - var(--field-need)
+         - 2 * var(--side-gap) - var(--portrait-inset)),
+    var(--portrait-max));
+  /* The room between the portrait and the rail, and the field inside it. */
+  --field-room: calc(var(--stage-w)
+    - (var(--portrait-inset) + var(--portrait-w) + var(--side-gap))
+    - (var(--rail-w) + var(--rail-edge) + var(--side-gap)));
+  --field-w: min(var(--field-need), var(--field-room));
+  --field-left: calc(var(--portrait-inset) + var(--portrait-w) + var(--side-gap)
+    + (var(--field-room) - var(--field-w)) / 2);
+  --field-right: calc(var(--field-left) + var(--field-w));
+  /* Where a row of zones starts inside the field: its padding, one pile column
+     and one gap. The hands use it to line up with the zones they feed. */
+  --row-inset: 124px;
   grid-template-columns: 1fr;
 }
-/* The board's second column held a phase strip that no longer lives there; the
-   chain strip and attack beat are absolutely placed, so the field can have the
-   full width and land exactly on the stage's centre line. */
-.board { grid-template-columns: 1fr; }
+/* The board is three columns: the corner art's room, the field's own column,
+   and the rail's. The gaps between them are part of the columns, so the board's
+   own gap is zero and its horizontal padding is zero: the columns are measured
+   from the stage's edges. */
+.board {
+  grid-template-columns:
+    calc(var(--portrait-inset) + var(--portrait-w) + var(--side-gap))
+    minmax(0, var(--field-room))
+    calc(var(--rail-w) + var(--rail-edge) + var(--side-gap));
+  gap: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
 .sidebar {
   position: absolute;
   right: 8px;
@@ -54,8 +107,19 @@
 
 /* 2. A clear band between the opponent's two rows and the player's two rows.
       The field grows a fifth row that holds nothing but the seam. */
-.field {
+/* The board's own field, not every element that carries the word: the field
+   spell's slot in a pile column is a .zone.field, and a bare .field rule would
+   stretch it across the board. */
+.board > .field {
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 34px minmax(0, 1fr) minmax(0, 1fr);
+  /* The field is a column of the board now, not a box centred on it. Its width
+     comes from the column's own arithmetic, and it is centred in the room that
+     is left between the portrait and the rail. */
+  grid-column: 2;
+  width: var(--field-w);
+  max-width: none;
+  margin: 0;
+  justify-self: center;
 }
 #opp-st { grid-row: 1; }
 #opp-mz { grid-row: 2; }
@@ -108,10 +172,13 @@
 }
 
 /* 4. Portraits sit fully inside the frame. The diagonal is a chamfer cut on one
-      outer corner, so the cut lands on background and never across the face. */
+      outer corner, so the cut lands on background and never across the face.
+      Their width is the room the field column leaves them, so a narrow stage
+      gives a smaller portrait rather than a portrait lying over the board. */
 .plate .portrait {
-  width: 208px;
-  height: 236px;
+  width: var(--portrait-w);
+  height: auto;
+  aspect-ratio: 208 / 236;
   object-fit: cover;
   object-position: 50% 12%;
 }
@@ -133,7 +200,12 @@
    own strip so it ends at their plate and portrait instead of floating over the
    middle of the board. */
 .opp-hand { justify-content: flex-end; padding: 0 270px 0 12px; }
-.you-hand { padding: 0 208px 0 208px; }
+/* The near hand is centred over the player's zones, not over the stage, so the
+   cards it holds sit under the row they are played into. */
+.you-hand {
+  padding-left: calc(var(--field-left) + var(--row-inset));
+  padding-right: calc(var(--stage-w) - var(--field-right) + var(--row-inset));
+}
 
 /* 7. Banish pile: same slot language as the other piles, so a count reads at a
       glance. The count is the engine's banished length. */
@@ -165,6 +237,14 @@ html[data-wide="0"] .you-hand { padding: 0 8px; }
 /* narrow: the stage keeps its second column for the floating right column, so
    the board already stops before it. Nothing else to reserve. */
 html[data-wide="0"] .field { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) 18px minmax(0, 1fr) minmax(0, 1fr); }
+/* narrow: the side art is in the plates and the rail is a stage column, so the
+   board is one column again and the field takes what it can of it. */
+html[data-wide="0"] #stage {
+  --portrait-w: 0px; --portrait-inset: 0px; --field-room: 100%;
+  --field-w: min(var(--field-need), 100%);
+}
+html[data-wide="0"] .board { grid-template-columns: minmax(0, 1fr); }
+html[data-wide="0"] .board > .field { grid-column: 1; width: var(--field-w); }
 
 /* The card back carries no wordmark of ours. The theme wrote "5D's" across it as
    text; that name is ours, not the game's, so it comes off. The back art itself
