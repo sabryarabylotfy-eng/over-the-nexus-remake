@@ -2,3 +2,12 @@
 /tmp/
 node_modules/
 /runtime/
+
+# build output and generated art: the release zips and the launcher exes are
+# attached to their GitHub releases, and map/chars is regenerated from the ROM by
+# tools/map/batch_characters.py (212 files, 223 MB, not source).
+/OverTheNexus-build*.zip
+/OverTheNexus*.exe
+__pycache__/
+*.pyc
+/app/public/map/chars/
