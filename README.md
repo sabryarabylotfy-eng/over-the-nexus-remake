@@ -93,6 +93,20 @@ cannot duel. `tools/start.bat` and `tools/diagnose.bat` are the Windows helpers.
 ## Making the build zip
 
     tools/make_build.sh 30        # the number is the build
+    tools/make_build.sh --check   # only say whether a build could be made here
+
+A clean clone of this repository cannot make the zip on its own, and this is the
+whole list of why:
+
+- `OverTheNexus-core.exe`, the duel engine, is built around the ygopro core and its
+  source is not in this repository. It has to be supplied.
+- `runtime/electron.exe`, the window the game is drawn in, is not in git either;
+  `tools/fetch_runtime.sh` downloads it once.
+- `OverTheNexus.exe` is built from `tools/launcher` by `tools/build_launcher.sh`.
+
+Everything else a build needs - `OverTheNexus.vbs`, `READ-ME.txt`, `app/data.tar.xz`
+- is tracked here. `--check` names whichever of these is missing and stops before
+anything is copied.
 
 It copies the exe, the vbs, the icon, `tools/`, `app/` (with `data.tar.xz`
 unpacked into `app/data` and `app/engine`) and the README into a staging folder,

@@ -8,6 +8,7 @@
 # Every copy is retried: this volume throws a transient "Input/output error" on a
 # file now and then, and a build that dies halfway is worse than a slow one.
 set -e
+if [ "$1" = "--check" ]; then CHECK=1; shift; fi
 N=${1:?usage: tools/make_build.sh <build number>}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 OUT=/tmp/otn-build-$N
@@ -22,6 +23,31 @@ copy() { # copy one file, retrying on a read error
   done
   echo "FAILED to copy $src" >&2; return 1
 }
+
+# What a build needs that this repository does not carry, and what produces it. A fresh
+# clone cannot build on its own: the engine and the Electron runtime are not in git, so
+# say which one is missing instead of failing halfway through a copy.
+missing=""
+need() {
+  if [ ! -e "$ROOT/$1" ]; then
+    missing="$missing\n  $1  <- $2"
+  fi
+}
+need OverTheNexus.exe          "tools/build_launcher.sh (Go, source in tools/launcher)"
+need OverTheNexus-core.exe     "built from the ygopro core; its source is not in this repository"
+need OverTheNexus.vbs          "tracked in this repository"
+need READ-ME.txt               "tracked in this repository"
+need runtime/electron.exe      "tools/fetch_runtime.sh (downloads Electron once)"
+need app/data.tar.xz           "tracked in this repository; unpacked into app/data and app/engine"
+if [ -n "$missing" ]; then
+  echo "cannot make a build, these are missing:" >&2
+  printf "%b\n" "$missing" >&2
+  exit 1
+fi
+if [ -n "$CHECK" ]; then
+  echo "every input a build needs is present"
+  exit 0
+fi
 
 rm -rf "$OUT"; mkdir -p "$OUT"
 for f in OverTheNexus.exe OverTheNexus-core.exe OverTheNexus.vbs READ-ME.txt; do copy "$ROOT/$f" "$OUT/$f"; done
