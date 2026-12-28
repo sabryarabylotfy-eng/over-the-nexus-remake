@@ -22,12 +22,30 @@ CARDS = {
 }
 ANSWERED = []
 
+# A prompt to stand in for the engine's, chosen on the command line, so a prompt the
+# page has to answer can be tested without the engine: sortChain and sortCard are
+# "put these in an order", counter is "choose how many".
+PENDING_KIND = os.environ.get('MOCK_PENDING', 'idle')
+HAND = [{'code': 89631139, 'index': 0, 'position': 1, 'name': 'Blue-Eyes White Dragon'},
+        {'code': 46986414, 'index': 1, 'position': 1, 'name': 'Dark Magician'}]
+
+
+def pending():
+    if PENDING_KIND in ('sortCard', 'sortChain'):
+        return {'kind': PENDING_KIND, 'player': 0, 'msg': 'Put these in order.',
+                'cards': [dict(c) for c in HAND]}
+    if PENDING_KIND == 'counter':
+        return {'kind': 'counter', 'player': 0, 'msg': 'Place a counter.', 'count': 1,
+                'candidates': [dict(HAND[0])]}
+    return {'kind': 'idle', 'player': 0, 'toBattle': True, 'toEnd': True,
+            'summonable': [], 'spSummon': [], 'mset': [], 'sset': [],
+            'activatable': [], 'reposition': [], 'msg': 'Main Phase 1'}
+
+
 def state():
     return {
         'state': {'turn': 1, 'turnPlayer': 0, 'phase': 0, 'ended': False,
-                  'pending': {'kind': 'idle', 'player': 0, 'toBattle': True, 'toEnd': True,
-                              'summonable': [], 'spSummon': [], 'mset': [], 'sset': [],
-                              'activatable': [], 'reposition': [], 'msg': 'Main Phase 1'}},
+                  'pending': pending()},
         'snapshot': [
             {'lp': 8000, 'deckCount': 35, 'extra': [], 'grave': [], 'banished': [],
              'hand': [{'code': 89631139, 'position': 1}, {'code': 46986414, 'position': 1}],

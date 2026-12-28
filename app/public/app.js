@@ -36,6 +36,19 @@ let view = null;
 let picked = [];       // indices picked for a multi-card prompt
 let counterPut = {};    // counters being placed, by candidate index
 let orderPick = [];     // indices chosen so far for a sort prompt
+let promptKey = '';     // which prompt the picks above belong to
+
+// The engine streams its state continuously, and every message used to empty the
+// picks. Any prompt that needs more than one click - order the chain, pick tributes,
+// place counters - was cleared before the second click, so it could never be
+// answered. The picks are kept while the same prompt stays on screen, and dropped
+// only when the prompt itself changes.
+function keyOfPending(p) {
+  if (!p) return '';
+  const ids = (p.cards ?? p.candidates ?? p.list ?? p.options ?? [])
+    .map((c) => (c && (c.index ?? c.code)) ?? '?').join(',');
+  return [p.kind, p.msg ?? '', p.count ?? '', p.min ?? '', p.max ?? '', ids].join('|');
+}
 let ws = null;
 const zoneMap = new Map();   // "side:loc:seq" -> zone element
 const pileMap = new Map();   // "side:kind" -> pile element
@@ -1003,10 +1016,10 @@ async function boot() {
   const es = new EventSource('/api/events');
   es.onmessage = (ev) => {
     try {
-      view = buildView(JSON.parse(ev.data));
-      picked = [];
-      counterPut = {};
-      orderPick = [];
+      const nextView = buildView(JSON.parse(ev.data));
+      const k = keyOfPending(nextView.pending);
+      if (k !== promptKey) { promptKey = k; picked = []; counterPut = {}; orderPick = []; }
+      view = nextView;
       streamDrops = 0;
       render();
     } catch (err) {

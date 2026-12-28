@@ -688,3 +688,28 @@ one on bar01).
 It also finds 56 story lines that differ from the ROM by colour and italic tags (\\coNN,
 \\ItNN) that the story screen does not implement, so they are stripped. Restoring them is
 not a text fix: the story renderer has to draw the colours first, which is not done.
+
+## The prompts that needed two clicks could never be answered
+
+The audit said the counter, sortCard and sortChain prompts had no answer path. The screens
+and the send path were there; the defect was one line in the state handler. The engine
+streams its state continuously, and every message emptied the picks:
+
+    picked = []; counterPut = {}; orderPick = [];
+
+Any prompt that takes more than one click - order the chain, choose tributes, place
+counters - was cleared before the second click landed. On screen the buttons looked alive
+and the CONFIRM button never became enabled, which reads exactly like "no answer path".
+
+The picks are now kept while the same prompt stays on screen and dropped only when the
+prompt itself changes, keyed on its kind, its message and the cards it offers.
+
+Checked against tools/test/mock_engine.py, which now stands in for those three prompts
+(MOCK_PENDING=sortChain|sortCard|counter), so this can be re-run without the engine:
+
+- sortChain: clicking both cards gives "1. Blue-Eyes White Dragon", "2. Dark Magician",
+  CONFIRM (2/2) enabled, and the engine receives {"order": [0, 1]}.
+- counter: clicking the card gives "(1)", CONFIRM (1/1) enabled, and the engine receives
+  {"counter": 1}.
+
+Not checked: the same prompts against the real engine, which is his to bring in.
