@@ -729,3 +729,18 @@ Standing now: 41 of 68 maps pass, 27 fail - opening spots in a pocket (the room 
 maps still to look at. The pocket spots are being judged by rendering them and looking, not
 by the rule alone: dae04's courtyard is the case where the rule and the eye disagree, and
 the eye wins.
+
+## Two unknowns about the character models
+
+Written down so they are not rediscovered as surprises.
+
+1. It is not verified file by file that all 212 built character folders were baked with
+   --pose. tools/map/batch_characters.py applies the four arm-joint turns only when it is
+   run with --pose, and that is how tools/make_build.sh runs it, but nothing checks the
+   folders already in the tree. A folder baked without it keeps the bind pose, which reads
+   as arms held out from the body.
+
+2. No character has been compared against the real game's screen. The materials have been
+   inspected only as far as "the texture comes from the ROM, is upscaled 4x, and a normal
+   map is generated from the upscaled pixels". Whether the result matches what the game
+   draws - colour, specular, the order the parts draw in - is unmeasured.
