@@ -16,22 +16,6 @@
    ]
   },
   {
-   "model": "npc17",
-   "x": -56.7,
-   "z": 45.3,
-   "lines": [
-    "Huh? They already escaped?"
-   ]
-  },
-  {
-   "model": "npc22",
-   "x": -84.7,
-   "z": 17.3,
-   "lines": [
-    "...I guess they didn't need help \nafter all?"
-   ]
-  },
-  {
    "model": "npc24",
    "x": -56.7,
    "z": -10.7,

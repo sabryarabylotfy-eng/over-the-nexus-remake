@@ -8,14 +8,6 @@
  },
  "npcs": [
   {
-   "model": "npc07",
-   "x": 48.5,
-   "z": -834.4,
-   "lines": [
-    "Hey, both of ya!\nLet's get started already!"
-   ]
-  },
-  {
    "model": "npc17",
    "x": 20.5,
    "z": -806.4,

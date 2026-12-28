@@ -9,32 +9,32 @@
  "npcs": [
   {
    "model": "npc07",
-   "x": 74.3,
-   "z": -53.1,
+   "x": 39.6,
+   "z": -16.1,
    "lines": [
     "Show me your human power."
    ]
   },
   {
    "model": "npc17",
-   "x": 46.3,
-   "z": -25.1,
+   "x": 11.6,
+   "z": 11.9,
    "lines": [
     "How could humans have become\nso powerful?!"
    ]
   },
   {
    "model": "npc22",
-   "x": 18.3,
-   "z": -53.1,
+   "x": -16.4,
+   "z": -16.1,
    "lines": [
     "The power of humans is the power\nto grow. I cannot predict what\nthe outcome will be next time."
    ]
   },
   {
    "model": "npc24",
-   "x": 46.3,
-   "z": -81.1,
+   "x": 11.6,
+   "z": -44.1,
    "lines": [
     "Mwahaha...\nForgive me. It was so entertaining \nI could not suppress my laughter."
    ]

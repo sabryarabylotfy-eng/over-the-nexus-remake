@@ -9,7 +9,7 @@
  "npcs": [
   {
    "model": "npc07",
-   "x": 148.7,
+   "x": 172.7,
    "z": 24.5,
    "lines": [
     "Today we got 2 vehicles.\nSimple as pie."
@@ -18,7 +18,7 @@
   {
    "model": "npc17",
    "x": 120.7,
-   "z": 52.5,
+   "z": 44.5,
    "lines": [
     "One of them is an ex-King's Duel\nRunner, so it should get a pretty\ngood price from the hardcore fans."
    ]

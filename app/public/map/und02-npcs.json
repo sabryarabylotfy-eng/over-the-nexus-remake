@@ -9,32 +9,32 @@
  "npcs": [
   {
    "model": "npc07",
-   "x": 58.7,
-   "z": -96.8,
+   "x": 36.7,
+   "z": -28.9,
    "lines": [
     "Duel Runner parts?\nHow would I know?!"
    ]
   },
   {
    "model": "npc17",
-   "x": 30.7,
-   "z": -68.8,
+   "x": 8.7,
+   "z": -0.9,
    "lines": [
     "Everything around here was\nthrown out by someone."
    ]
   },
   {
    "model": "npc22",
-   "x": 2.7,
-   "z": -96.8,
+   "x": -19.3,
+   "z": -28.9,
    "lines": [
     "If you find something you can use,\nI'm sure you can take it."
    ]
   },
   {
    "model": "npc24",
-   "x": 30.7,
-   "z": -124.8,
+   "x": 8.7,
+   "z": -48.9,
    "lines": [
     "Oh, don't waste time thanking me.\nI'm not interested! Now, go away!"
    ]

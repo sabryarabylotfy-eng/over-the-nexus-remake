@@ -8,14 +8,6 @@
  },
  "npcs": [
   {
-   "model": "npc07",
-   "x": 35.4,
-   "z": 6.6,
-   "lines": [
-    "Eheeheehee!\nI'll show you what a circus-trained\nduelist can do!"
-   ]
-  },
-  {
    "model": "npc17",
    "x": 7.4,
    "z": 34.6,
@@ -25,7 +17,7 @@
   },
   {
    "model": "npc22",
-   "x": -20.6,
+   "x": -12.6,
    "z": 6.6,
    "lines": [
     "Look, son! Look at what your father\nhas achieved! You will grow up to\nbe just as great as me one day!"

@@ -22,22 +22,6 @@
    "lines": [
     "Just as I thought, I'm no match\nfor you."
    ]
-  },
-  {
-   "model": "npc22",
-   "x": 67.7,
-   "z": -66.7,
-   "lines": [
-    "I'm not hanging around Mr. Atlas\nfor nothing."
-   ]
-  },
-  {
-   "model": "npc24",
-   "x": 95.7,
-   "z": -94.7,
-   "lines": [
-    "For me, even a draw is a valuable\nresult."
-   ]
   }
  ]
 }

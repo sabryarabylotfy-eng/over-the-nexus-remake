@@ -713,3 +713,19 @@ Checked against tools/test/mock_engine.py, which now stands in for those three p
   {"counter": 1}.
 
 Not checked: the same prompts against the real engine, which is his to bring in.
+
+## Batch 2, in progress
+
+Eleven maps had townsfolk the player could not walk to, with the opening spot left as it
+was: lan01, min01, pit03, pop03, por01, scg01, skb01, spi07, sta02, und01, und02. Their
+townsfolk are re-placed around the existing spot, so nothing that had been looked at moved.
+
+pop03 is re-spotted as well. It passed the mechanical test but its frame was nearly black
+with the player cut off at the right edge, because its spot had been chosen against the
+transposed grid. Candidates were rendered and looked at; (12.8, 10.0) shows him centred on
+the lit floor with his shadow under him and three townsfolk in frame, mean luminance 0.148.
+
+Standing now: 41 of 68 maps pass, 27 fail - opening spots in a pocket (the room rule) and
+maps still to look at. The pocket spots are being judged by rendering them and looking, not
+by the rule alone: dae04's courtyard is the case where the rule and the eye disagree, and
+the eye wins.

@@ -8,14 +8,6 @@
  },
  "npcs": [
   {
-   "model": "npc07",
-   "x": 37.5,
-   "z": -23.8,
-   "lines": [
-    "You want to challenge me...?\nThat shows courage."
-   ]
-  },
-  {
    "model": "npc17",
    "x": 9.5,
    "z": 4.2,
@@ -34,7 +26,7 @@
   {
    "model": "npc24",
    "x": 9.5,
-   "z": -51.8,
+   "z": -43.8,
    "lines": [
     "You've proven yourself, but this is\nas far as you will go, I suppose..."
    ]
