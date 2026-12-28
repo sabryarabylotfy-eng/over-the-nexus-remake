@@ -239,7 +239,7 @@
       "id": "pop01",
       "order": 34,
       "file": "ar/pop01.json",
-      "title": "Fountain Square",
+      "title": "Fountain Plaza",
       "lines": 12
     },
     {
@@ -309,7 +309,7 @@
       "id": "bad03",
       "order": 44,
       "file": "ar/bad03.json",
-      "title": "Daidalos Bridge (South)",
+      "title": "Daedalus Bridge (South)",
       "lines": 12
     },
     {
@@ -414,7 +414,7 @@
       "id": "nbd01",
       "order": 59,
       "file": "ar/nbd01.json",
-      "title": "New Daidalos Bridge (North)",
+      "title": "New Daedalus Bridge (North)",
       "lines": 12
     },
     {
@@ -428,7 +428,7 @@
       "id": "nbd03",
       "order": 61,
       "file": "ar/nbd03.json",
-      "title": "New Daidalos Bridge (South)",
+      "title": "New Daedalus Bridge (South)",
       "lines": 5
     },
     {

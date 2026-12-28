@@ -661,3 +661,30 @@ stops, written down so it can be picked up without guessing.
   luminance 0.066; after, he stands on the road with his shadow under him, 0.422.
 - Build 36 (release v36) contains the transposed collision. It must not be given to anyone
   as the current build. No build has been cut since.
+
+## The names, checked against the ROM's own place list
+
+The game's place names are a list in its own system text (system_txt_e.bin, entries 474 to
+485), and it is short: Satisfaction Town, Mine, Stadium, Mountain Pass, DAIMON Area,
+Satellite, Port, Outer Rim, Bay Parking, Fountain Plaza, New Satellite.
+
+Three names we were printing are not in it. Fountain Square is Fountain Plaza. Daidalos is
+spelled Daedalus, as the game writes it in its own sign text ("This is Daedalus Bridge built
+by a legendary man"). And Crash Town is not a place name at all: the game's sign text says
+the town's entrance sign used to read Crash Town and now reads Satisfaction Town. Every map
+opened with "Crash Town" in the browser tab, because map.html had it written into the title
+tag; the tab now carries the map's own name, or the game's own map id where the game does
+not name the map. bad03 was titled Crash Town and its own text is someone's living room, so
+it now carries no title.
+
+## Twelve lines were not the game's lines
+
+tools/script/verify_lines.py checks every line the game can show against every message in
+the ROM's own tables. It found twelve townsfolk lines whose text had been collapsed onto one
+line - the game's own line breaks are part of what the text box shows - and
+tools/script/restore_lines.py put the ROM's exact text back on all twelve (eleven on bad03,
+one on bar01).
+
+It also finds 56 story lines that differ from the ROM by colour and italic tags (\\coNN,
+\\ItNN) that the story screen does not implement, so they are stripped. Restoring them is
+not a text fix: the story renderer has to draw the colours first, which is not done.

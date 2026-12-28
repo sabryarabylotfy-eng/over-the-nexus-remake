@@ -1,15 +1,15 @@
 {
  "map": "bad03",
- "title": "Crash Town",
+ "title": "",
  "npcs": [
   {
    "model": "npc07",
    "x": -2.6,
    "z": -5.8,
    "lines": [
-    "Come on now... Can you be any more stereotypical?",
-    "What?! What the heck is a team Whatchamacallit?!",
-    "You've never heard of us? Well, we're going to have to teach you, aren't we?"
+    "Come on now...\nCan you be any more stereotypical?",
+    "What?!\nWhat the heck is a team\nWhatchamacallit?!",
+    "You've never heard of us?\nWell, we're going to have to\nteach you, aren't we?"
    ]
   },
   {
@@ -17,9 +17,9 @@
    "x": -4.6,
    "z": 36.8,
    "lines": [
-    "Did you catch the guy you were after?",
-    "It's a common trick in this town. Well, the important thing is that you got your parts back.",
-    "Exactly. Oh, I haven't introduced myself yet. My name is Yusei Fudo."
+    "Did you catch the guy\nyou were after?",
+    "It's a common trick in this town.\nWell, the important thing is that\nyou got your parts back.",
+    "Exactly. Oh, I haven't introduced\nmyself yet. My name is Yusei Fudo."
    ]
   },
   {
@@ -27,9 +27,9 @@
    "x": -32.6,
    "z": -15.2,
    "lines": [
-    "Hey you! You're chasing the guy that came inside, right? Go on, we got it here!",
+    "Hey you! You're chasing the guy\nthat came inside, right? Go on,\nwe got it here!",
     "Well, come on then. Let's go!",
-    "That's the direction I came from! Crow isn't over there!"
+    "That's the direction I came from!\nCrow isn't over there!"
    ]
   },
   {
@@ -37,9 +37,9 @@
    "x": -4.6,
    "z": -67.2,
    "lines": [
-    "Is it all right if I took a look at the Duel Runner parts you bought?",
-    "...This is bad, and it was made this way intentionally.",
-    "Yeah, as far as I can see, it's just junk stuck together."
+    "Is it all right if I took a look at\nthe Duel Runner parts you bought?",
+    "...This is bad, and it was made\nthis way intentionally.",
+    "Yeah, as far as I can see,\nit's just junk stuck together."
    ]
   }
  ],

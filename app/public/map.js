@@ -290,6 +290,10 @@ Promise.all([
     if (n.title) title.textContent = n.title;
     else title.style.display = 'none';
   }
+  // The tab used to read "Crash Town" on every map, because map.html had it written
+  // into the title tag. It now carries the map's own name, or the game's own map id
+  // where the game does not name the map - an id is not a name we made up.
+  document.title = n.title ? 'Over the Nexus \u2014 ' + n.title : 'Over the Nexus \u2014 ' + MAP;
   const start = findStart();
   player.x = start.x; player.z = start.z;
   camAt.x = player.x; camAt.z = player.z;
