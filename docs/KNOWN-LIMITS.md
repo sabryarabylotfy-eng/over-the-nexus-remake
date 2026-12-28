@@ -744,3 +744,30 @@ Written down so they are not rediscovered as surprises.
    inspected only as far as "the texture comes from the ROM, is upscaled 4x, and a normal
    map is generated from the upscaled pixels". Whether the result matches what the game
    draws - colour, specular, the order the parts draw in - is unmeasured.
+
+## Handover: paused again, mid-sweep
+
+State of the opening-spot sweep when work stopped.
+
+Done and pushed earlier today: the transposed walk grids fixed and migrated; the ROM place
+names corrected; twelve townsfolk lines restored verbatim; the prompt answer path fixed and
+proved against the mock engine; the build's missing inputs documented and checked.
+
+Done in this last stretch, not yet pushed to main: the townsperson placer now requires a
+townsperson to be reachable from the opening spot by breadth-first search, not merely to
+stand on walkable ground. That one change fixed eleven maps whose townsfolk stood behind a
+railing: bad03, bad04, bad10, bik01, car01, dae05, dok01, flw01, hom01, hom02, hom03, skb01.
+The acceptance test went from 41 of 68 maps passing to 52.
+
+Half done: the 16 maps that still fail are all "opening spot in a pocket" - crs01, dae03,
+dae04, lan01, man04, min01, nbd01, pit02, pit03, por01, scg01, sta02, tow04, und01, plus
+bad03 and bad04, which fail the room rule on one side each. Candidates were rendered for
+crs01, dae03, lan01 and man04 but not looked at; the frames are scratch and will be gone, so
+re-render them. The candidates were:
+  crs01 (163.6, -151.9)  dae03 (-82.2, 165.1)  lan01 (-14.4, -1135.0)  man04 (-0.6, 15.6)
+
+What I would do first on return: render those four candidates, look at them, take the one
+that holds the player fully in frame with his feet on the floor, and then go map by map
+through the remaining twelve the same way - render candidates, look, pick, re-run
+tools/map/accept.py. Do not trust the room rule alone: dae04's courtyard is the case where
+the rule and the eye disagree.

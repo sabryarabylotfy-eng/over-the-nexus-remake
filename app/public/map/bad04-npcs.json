@@ -24,14 +24,6 @@
    ]
   },
   {
-   "model": "npc22",
-   "x": -45.8,
-   "z": 133.7,
-   "lines": [
-    "If you're not leaving, I guess I'll\nhave to teach you a thing or two\nabout my strength..."
-   ]
-  },
-  {
    "model": "npc24",
    "x": -17.8,
    "z": 105.7,

@@ -1,53 +1,45 @@
 {
  "map": "bad03",
  "title": "",
- "npcs": [
-  {
-   "model": "npc07",
-   "x": -2.6,
-   "z": -5.8,
-   "lines": [
-    "Come on now...\nCan you be any more stereotypical?",
-    "What?!\nWhat the heck is a team\nWhatchamacallit?!",
-    "You've never heard of us?\nWell, we're going to have to\nteach you, aren't we?"
-   ]
-  },
-  {
-   "model": "npc17",
-   "x": -4.6,
-   "z": 36.8,
-   "lines": [
-    "Did you catch the guy\nyou were after?",
-    "It's a common trick in this town.\nWell, the important thing is that\nyou got your parts back.",
-    "Exactly. Oh, I haven't introduced\nmyself yet. My name is Yusei Fudo."
-   ]
-  },
-  {
-   "model": "npc22",
-   "x": -32.6,
-   "z": -15.2,
-   "lines": [
-    "Hey you! You're chasing the guy\nthat came inside, right? Go on,\nwe got it here!",
-    "Well, come on then. Let's go!",
-    "That's the direction I came from!\nCrow isn't over there!"
-   ]
-  },
-  {
-   "model": "npc24",
-   "x": -4.6,
-   "z": -67.2,
-   "lines": [
-    "Is it all right if I took a look at\nthe Duel Runner parts you bought?",
-    "...This is bad, and it was made\nthis way intentionally.",
-    "Yeah, as far as I can see,\nit's just junk stuck together."
-   ]
-  }
- ],
- "note": "Character positions on this map are placed by the remake, not taken from the game's scripts. The models and the dialogue are the game's own. bad03 is an interior, so it is lit as one: no sun, its own uniform light, which is why it is readable now.",
+ "note": "Lines are the game's own, from bad03_txt_e.bin, used exactly as written; lines carrying a player-name or colour tag were skipped rather than substituted. Positions are the remake's.",
  "start": {
   "x": -30.63,
   "z": -5.81
  },
+ "npcs": [
+  {
+   "model": "npc07",
+   "x": 21.4,
+   "z": -5.8,
+   "lines": [
+    "Hey, what do you think you're doing,\nwandering into someone's house\nwithout permission!"
+   ]
+  },
+  {
+   "model": "npc17",
+   "x": -30.6,
+   "z": 22.2,
+   "lines": [
+    "Huh? A dude with a bowl cut,\na toothbrush moustache, and a pink\nshirt? I haven't seen him!"
+   ]
+  },
+  {
+   "model": "npc22",
+   "x": -58.6,
+   "z": -5.8,
+   "lines": [
+    "Stop accusing me of such stupid\nstuff! Now, get outta here!"
+   ]
+  },
+  {
+   "model": "npc24",
+   "x": -30.6,
+   "z": -33.8,
+   "lines": [
+    "If you're not leaving, I guess I'll\nhave to teach you a thing or two\nabout my strength..."
+   ]
+  }
+ ],
  "time": "indoor",
  "cam": {
   "dist": 34,

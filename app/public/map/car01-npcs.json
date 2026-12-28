@@ -8,14 +8,6 @@
  },
  "npcs": [
   {
-   "model": "npc07",
-   "x": 27.7,
-   "z": 2.3,
-   "lines": [
-    "...Hey, you there!\nAre you interested in a Rental\nDeck Duel? I know you are!"
-   ]
-  },
-  {
    "model": "npc17",
    "x": 7.7,
    "z": 30.3,

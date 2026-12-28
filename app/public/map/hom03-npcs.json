@@ -8,17 +8,9 @@
  },
  "npcs": [
   {
-   "model": "npc07",
-   "x": 32.6,
-   "z": 5.0,
-   "lines": [
-    "This was your father's. He had an\naccident while riding it and died\nalong with your mother."
-   ]
-  },
-  {
    "model": "npc17",
    "x": 12.6,
-   "z": 25.0,
+   "z": 33.0,
    "lines": [
     "That's why I didn't want you\ngetting involved with any of this\nDuel Runner stuff..."
    ]
@@ -34,7 +26,7 @@
   {
    "model": "npc24",
    "x": 12.6,
-   "z": -23.0,
+   "z": -15.0,
    "lines": [
     "You know, Toru's parents died\nin the same accident, too."
    ]

@@ -30,14 +30,6 @@
    "lines": [
     "The boss is busy getting ready for\nour daily duels against the Ramon\nGroup."
    ]
-  },
-  {
-   "model": "npc24",
-   "x": 7.9,
-   "z": -25.0,
-   "lines": [
-    "But hey...if you can beat me in\na duel, then I guess I could let\nyou meet with him."
-   ]
   }
  ]
 }
